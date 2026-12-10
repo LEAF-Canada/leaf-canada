@@ -156,7 +156,7 @@ LAYOUT = """<!DOCTYPE html>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Nunito+Sans:wght@300;400;700;800&display=swap">
-<link rel="stylesheet" href="{R}assets/site.css">
+<link rel="stylesheet" href="{R}assets/site.css?v={cssv}">
 {schema}
 </head>
 <body>
@@ -210,12 +210,15 @@ def build_app_home():
 
 
 def build():
+    global CSSV
+    import hashlib
+    CSSV = hashlib.md5(read("site.css").encode()).hexdigest()[:8]
     header, footer = read("header.html"), read("footer.html")
     urls = []
     for pid, (folder, title, desc) in PAGES.items():
         R = "../" if folder else ""
         body = render_dynamic(read(f"pages/{pid}.html"))
-        page = LAYOUT.format(title=e(title), desc=e(desc), url=SITE + "/" + folder, site=SITE, R=R, pid=pid,
+        page = LAYOUT.format(cssv=CSSV, title=e(title), desc=e(desc), url=SITE + "/" + folder, site=SITE, R=R, pid=pid,
                              schema=schema(pid), header=header, body=body, footer=footer,
                              extra=HASH_FWD if pid == "home" else "")
         page = links(page, R)
