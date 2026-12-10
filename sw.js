@@ -1,5 +1,5 @@
 // LEAF Canada app: keeps pages available offline, always prefers the latest version online.
-const CACHE = "leaf-v2";
+const CACHE = "leaf-v3";
 const CORE = ["./", "app/home/", "assets/site.css", "assets/logo.webp", "assets/icon-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {

@@ -21,7 +21,7 @@ Give this file to Claude (upload it to a Claude Project) so any Claude account c
 - The site is an installable web app (no app store). People install it from **/app/** (Android: Install button; iPhone: Safari → Share → Add to Home Screen).
 - Files: `manifest.webmanifest` (name, colours, icons), `sw.js` (offline support), icons in `assets/icon-*.png`. The app always shows the latest website content, so there is nothing to update separately.
 - The installed app opens a **simplified phone screen at /app/home/** with four tabs: Home (service times + next event), Events, Zoom (WhatsApp link requests), Contact (map, phone numbers, e-Transfer). Its layout is in **`src/app.html`**; events come from `src/data.json` automatically. A link at the bottom opens the full website.
-- When you change which pages the app saves for offline use in `sw.js`, raise the version in `const CACHE = "leaf-v2"` so phones pick it up.
+- When you change which pages the app saves for offline use in `sw.js`, raise the version in `const CACHE = "leaf-v3"` so phones pick it up.
 
 ## How to make a change (works with a free Claude account)
 1. Ask Claude for the change, e.g. "Add an Easter service on April 5, 2027 at 4 PM to the events."
