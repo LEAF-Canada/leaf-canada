@@ -16,7 +16,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="CA-ON"><meta name="geo.placename" content="Brampton">
 <link rel="icon" href="../assets/favicon.png">
-<link rel="apple-touch-icon" href="../assets/logo.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#1C6D17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LEAF Canada">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Nunito+Sans:wght@300;400;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
@@ -39,25 +44,25 @@
           </ul>
         </li>
         <li><a href="../donate/">Donate</a></li>
-        <li><a href="../visit-us/">Visit Us</a></li>
+        <li><a class="cta" href="../visit-us/">Plan Your Visit</a></li>
       </ul>
     </nav>
   </div>
 </header>
 <main>
 <section class="page on" id="visit">
-<div class="hero small"><div class="photo"><img src="https://images.unsplash.com/photo-1478147427282-58a87a120781?auto=format&fit=crop&w=1800&q=60" alt=""></div><div class="in"><h1>Visit us</h1></div></div>
+<div class="hero small"><div class="photo"><img src="https://images.unsplash.com/photo-1478147427282-58a87a120781?auto=format&fit=crop&w=1800&q=60" alt=""></div><div class="in"><h1>Visit Us</h1><p class="sub">Sundays at 4:00 PM · 1989 North Park Dr., Brampton</p></div></div>
   <div class="band">
     <div class="wrap split">
       <div>
-        <h2>Sunday services</h2>
+        <h2>Sunday Services</h2>
         <p style="font-size:22px;font-weight:800;color:var(--g);margin-bottom:.3em">Every Sunday at 4:00 PM</p>
         <p>Our Sunday and weekly prayer services are for <b>worshippers of all ages</b>. We meet in the <b>Main Sanctuary</b> of Brampton Community Baptist Church.</p>
         <p><b>Address</b><br>Brampton Community Baptist Church<br>1989 North Park Dr.<br>Brampton, ON L6S 5X5</p>
         <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=1989+North+Park+Dr+Brampton+ON+L6S+5X5" target="_blank" rel="noopener">Get Directions</a><a class="btn line" href="tel:6477086815">Call Us</a></p>
       </div>
       <div style="background:var(--mint);border-radius:20px;padding:clamp(22px,4vw,40px)">
-        <h2>Contact us</h2>
+        <h2>Contact Us</h2>
         <p><b>Phone</b><br><a href="tel:6477086815">647-708-6815</a></p>
         <p><b>Email</b><br><a href="mailto:robinwasti@leafcanada.org">robinwasti@leafcanada.org</a></p>
         <p><b>Facebook</b><br><a href="https://www.facebook.com/people/LEAF-Canada/100076973430224/" target="_blank" rel="noopener">LEAF Canada on Facebook</a></p>
@@ -77,16 +82,35 @@
   <div class="cols">
     <div>
       <div class="logo"><img src="../assets/logo.webp" alt=""><h3 style="margin:0">Life Eternal Asian Fellowship Canada</h3></div>
-      <p>1989 North Park Dr.<br>Brampton, ON L6S 5X5</p>
+      <p>Brampton Community Baptist Church<br>1989 North Park Dr.<br>Brampton, ON L6S 5X5</p>
+      <p><a class="appbtn" href="../app/">Get the LEAF Canada App</a></p>
     </div>
     <div>
+      <h3>Join Us</h3>
+      <p>Sundays 4:00 PM · Worship<br>Thursdays 8:00 PM · Prayer (Zoom)</p>
       <h3>Contact</h3>
       <p><a href="tel:6477086815">647-708-6815</a><br><a href="mailto:robinwasti@leafcanada.org" style="overflow-wrap:anywhere">robinwasti@leafcanada.org</a></p>
-      <p><a href="https://www.facebook.com/people/LEAF-Canada/100076973430224/" target="_blank" rel="noopener">Facebook</a> · <a href="https://wa.me/16477086815" target="_blank" rel="noopener">WhatsApp</a></p>
     </div>
     <div>
-      <h3>Join us</h3>
-      <p>Sundays 4:00 PM · Worship<br>Thursdays 8:00 PM · Prayer (Zoom)</p>
+      <h3>Explore</h3>
+      <ul class="flinks">
+        <li><a href="../about-us/">About Us</a></li>
+        <li><a href="../events/">Events</a></li>
+        <li><a href="../our-ministries/">Our Ministries</a></li>
+        <li><a href="../sunday-service/">Sunday Service</a></li>
+        <li><a href="../prayer-meetings/">Prayer Meetings</a></li>
+        <li><a href="../children-youth/">Children &amp; Youth</a></li>
+        <li><a href="../donate/">Donate</a></li>
+        <li><a href="../visit-us/">Visit Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Follow Us</h3>
+      <ul class="flinks">
+        <li><a href="https://www.facebook.com/people/LEAF-Canada/100076973430224/" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.instagram.com/leaf.youth/" target="_blank" rel="noopener">Instagram (LEAF Youth)</a></li>
+        <li><a href="https://wa.me/16477086815" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
     </div>
   </div>
   <div class="fine">© <span id="yr"></span> Life Eternal Asian Fellowship Canada (LEAF Canada)</div>
@@ -104,6 +128,11 @@ document.querySelectorAll(".ev[data-date]").forEach(ev=>{if(ev.dataset.date<toda
   else if(past){ev.classList.add("past");ev.classList.remove("big");past.prepend(ev)}}});
 if(up&&!up.querySelector(".ev"))up.innerHTML='<div class="empty">No events posted right now. Join us any Sunday at 4:00 PM.</div>';
 document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied!"}catch(e){b.textContent="Select and copy the email above"}setTimeout(()=>b.textContent="Copy Email",2500)}));
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../sw.js").catch(()=>{}));
+let deferred=null;addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();deferred=ev});
+const ib=document.getElementById("install");
+if(ib)ib.addEventListener("click",async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else document.getElementById("install-help").hidden=false});
+if(matchMedia("(display-mode: standalone)").matches||navigator.standalone){const i=document.getElementById("installed");if(i)i.hidden=false;document.querySelectorAll(".appbtn").forEach(a=>a.closest("p").hidden=true)}
 
 }
 </script>

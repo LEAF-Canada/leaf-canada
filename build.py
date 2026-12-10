@@ -38,6 +38,8 @@ PAGES = {
     "visit": ("visit-us/", "Visit Us | LEAF Canada – 1989 North Park Dr., Brampton",
               "Visit LEAF Canada on Sundays at 4:00 PM at Brampton Community Baptist Church, 1989 North Park Dr., Brampton, ON L6S 5X5. Call 647-708-6815."),
 }
+PAGES["app"] = ("app/", "Get the LEAF Canada App | LEAF Canada, Brampton",
+                 "Add LEAF Canada to your phone's home screen for quick access to service times, events, giving and directions. Free, with no app store needed.")
 # Old pages that now live elsewhere
 REDIRECTS = {"youth-ministry/": "children-youth/"}
 
@@ -64,7 +66,8 @@ def event_html(ev, past):
     cls = "ev" + (" past" if past else "") + (" big" if poster else "")
     return (f'<div class="{cls}" data-date="{ev["date"]}"><div class="d"><b>{d}</b><span>{MON[m-1]} {y}</span></div>'
             f'<div><h3>{e(ev["title"])}<span class="up-only">{badge}</span></h3>'
-            f'<div class="meta">{day} · {e(ev["time"])} · {e(ev["place"])}</div>{text}<div class="up-only">{contacts}</div></div>'
+            f'<div class="meta">{day} · {e(ev["time"])} · {e(ev["place"])}</div>{text}<div class="up-only">{contacts}'
+            f'<a class="btn line sm" href="https://www.google.com/maps/search/?api=1&amp;query={quote(ev["place"])}" target="_blank" rel="noopener">Get Directions</a></div></div>'
             f'<div class="up-only">{poster}</div></div>')
 
 
@@ -144,7 +147,12 @@ LAYOUT = """<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="CA-ON"><meta name="geo.placename" content="Brampton">
 <link rel="icon" href="{R}assets/favicon.png">
-<link rel="apple-touch-icon" href="{R}assets/logo.png">
+<link rel="apple-touch-icon" href="{R}assets/apple-touch-icon.png">
+<link rel="manifest" href="{R}manifest.webmanifest">
+<meta name="theme-color" content="#1C6D17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LEAF Canada">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Nunito+Sans:wght@300;400;700;800&display=swap">
 <link rel="stylesheet" href="{R}assets/site.css">
@@ -171,6 +179,11 @@ document.querySelectorAll(".ev[data-date]").forEach(ev=>{{if(ev.dataset.date<tod
   else if(past){{ev.classList.add("past");ev.classList.remove("big");past.prepend(ev)}}}}}});
 if(up&&!up.querySelector(".ev"))up.innerHTML='<div class="empty">No events posted right now. Join us any Sunday at 4:00 PM.</div>';
 document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{{try{{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied!"}}catch(e){{b.textContent="Select and copy the email above"}}setTimeout(()=>b.textContent="Copy Email",2500)}}));
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("{R}sw.js").catch(()=>{{}}));
+let deferred=null;addEventListener("beforeinstallprompt",ev=>{{ev.preventDefault();deferred=ev}});
+const ib=document.getElementById("install");
+if(ib)ib.addEventListener("click",async()=>{{if(deferred){{deferred.prompt();await deferred.userChoice;deferred=null}}else document.getElementById("install-help").hidden=false}});
+if(matchMedia("(display-mode: standalone)").matches||navigator.standalone){{const i=document.getElementById("installed");if(i)i.hidden=false;document.querySelectorAll(".appbtn").forEach(a=>a.closest("p").hidden=true)}}
 {extra}
 }}
 </script>

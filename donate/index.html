@@ -16,7 +16,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="CA-ON"><meta name="geo.placename" content="Brampton">
 <link rel="icon" href="../assets/favicon.png">
-<link rel="apple-touch-icon" href="../assets/logo.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#1C6D17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LEAF Canada">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Nunito+Sans:wght@300;400;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
@@ -39,18 +44,18 @@
           </ul>
         </li>
         <li><a href="../donate/">Donate</a></li>
-        <li><a href="../visit-us/">Visit Us</a></li>
+        <li><a class="cta" href="../visit-us/">Plan Your Visit</a></li>
       </ul>
     </nav>
   </div>
 </header>
 <main>
 <section class="page on" id="donate">
-<div class="hero small"><div class="photo"><img src="https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?auto=format&fit=crop&w=1800&q=60" alt=""></div><div class="in"><h1>Donate</h1></div></div>
+<div class="hero small"><div class="photo"><img src="https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?auto=format&fit=crop&w=1800&q=60" alt=""></div><div class="in"><h1>Donate</h1><p class="sub">Support the work of LEAF Canada by e-Transfer or in person.</p></div></div>
   <div class="band">
     <div class="wrap">
       <div style="max-width:760px">
-        <h2>How you can help our church</h2>
+        <h2>How You Can Help Our Church</h2>
         <p>Your tithes and offerings support our church, our community and the people of Brampton.</p>
         <p style="font-weight:700;color:var(--g)">“Honor the Lord with your wealth, with the first fruits of all your crops.” <span style="font-weight:400">Proverbs 3:9</span></p>
       </div>
@@ -68,16 +73,35 @@
   <div class="cols">
     <div>
       <div class="logo"><img src="../assets/logo.webp" alt=""><h3 style="margin:0">Life Eternal Asian Fellowship Canada</h3></div>
-      <p>1989 North Park Dr.<br>Brampton, ON L6S 5X5</p>
+      <p>Brampton Community Baptist Church<br>1989 North Park Dr.<br>Brampton, ON L6S 5X5</p>
+      <p><a class="appbtn" href="../app/">Get the LEAF Canada App</a></p>
     </div>
     <div>
+      <h3>Join Us</h3>
+      <p>Sundays 4:00 PM · Worship<br>Thursdays 8:00 PM · Prayer (Zoom)</p>
       <h3>Contact</h3>
       <p><a href="tel:6477086815">647-708-6815</a><br><a href="mailto:robinwasti@leafcanada.org" style="overflow-wrap:anywhere">robinwasti@leafcanada.org</a></p>
-      <p><a href="https://www.facebook.com/people/LEAF-Canada/100076973430224/" target="_blank" rel="noopener">Facebook</a> · <a href="https://wa.me/16477086815" target="_blank" rel="noopener">WhatsApp</a></p>
     </div>
     <div>
-      <h3>Join us</h3>
-      <p>Sundays 4:00 PM · Worship<br>Thursdays 8:00 PM · Prayer (Zoom)</p>
+      <h3>Explore</h3>
+      <ul class="flinks">
+        <li><a href="../about-us/">About Us</a></li>
+        <li><a href="../events/">Events</a></li>
+        <li><a href="../our-ministries/">Our Ministries</a></li>
+        <li><a href="../sunday-service/">Sunday Service</a></li>
+        <li><a href="../prayer-meetings/">Prayer Meetings</a></li>
+        <li><a href="../children-youth/">Children &amp; Youth</a></li>
+        <li><a href="../donate/">Donate</a></li>
+        <li><a href="../visit-us/">Visit Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Follow Us</h3>
+      <ul class="flinks">
+        <li><a href="https://www.facebook.com/people/LEAF-Canada/100076973430224/" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.instagram.com/leaf.youth/" target="_blank" rel="noopener">Instagram (LEAF Youth)</a></li>
+        <li><a href="https://wa.me/16477086815" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
     </div>
   </div>
   <div class="fine">© <span id="yr"></span> Life Eternal Asian Fellowship Canada (LEAF Canada)</div>
@@ -95,6 +119,11 @@ document.querySelectorAll(".ev[data-date]").forEach(ev=>{if(ev.dataset.date<toda
   else if(past){ev.classList.add("past");ev.classList.remove("big");past.prepend(ev)}}});
 if(up&&!up.querySelector(".ev"))up.innerHTML='<div class="empty">No events posted right now. Join us any Sunday at 4:00 PM.</div>';
 document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied!"}catch(e){b.textContent="Select and copy the email above"}setTimeout(()=>b.textContent="Copy Email",2500)}));
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../sw.js").catch(()=>{}));
+let deferred=null;addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();deferred=ev});
+const ib=document.getElementById("install");
+if(ib)ib.addEventListener("click",async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else document.getElementById("install-help").hidden=false});
+if(matchMedia("(display-mode: standalone)").matches||navigator.standalone){const i=document.getElementById("installed");if(i)i.hidden=false;document.querySelectorAll(".appbtn").forEach(a=>a.closest("p").hidden=true)}
 
 }
 </script>
