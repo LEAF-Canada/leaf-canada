@@ -1,6 +1,36 @@
 {
  "EVENTS": [
   {
+   "date": "2027-01-01",
+   "time": "4:00 PM",
+   "title": "New Year's Day Service",
+   "place": "Brampton Community Baptist Church, 1989 North Park Dr., Brampton, ON L6S 5X5",
+   "text": "Start the new year in worship and prayer! Join us as we thank God for His faithfulness and trust Him for the year ahead. Everyone is welcome, so bring your family and friends.",
+   "contacts": [
+    [
+     "Pastor Robin Wasti",
+     "647-708-6815"
+    ]
+   ],
+   "poster": "assets/events/2027-new-years-day-service.jpg",
+   "iso": "2027-01-01T16:00:00-05:00"
+  },
+  {
+   "date": "2026-12-25",
+   "time": "4:00 PM",
+   "title": "Christmas Day Service",
+   "place": "Brampton Community Baptist Church, 1989 North Park Dr., Brampton, ON L6S 5X5",
+   "text": "Celebrate the birth of our Saviour with us! Join us for worship, carols and the Christmas message. Everyone is welcome, so bring your family and friends.",
+   "contacts": [
+    [
+     "Pastor Robin Wasti",
+     "647-708-6815"
+    ]
+   ],
+   "poster": "assets/events/2026-christmas-day-service.jpg",
+   "iso": "2026-12-25T16:00:00-05:00"
+  },
+  {
    "date": "2026-12-13",
    "time": "6:30 PM",
    "title": "Christmas Outreach Dinner",
