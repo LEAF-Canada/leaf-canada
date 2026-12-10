@@ -166,6 +166,13 @@ nav a:hover,nav a[aria-current]{background:rgba(219,239,194,.18);color:var(--min
       <div class="photo"><img src="https://images.unsplash.com/photo-1760367120345-35a4bbadf3cf?auto=format&fit=crop&w=1000&q=70" alt="A congregation gathered in a hall" loading="lazy"></div>
     </div>
   </div>
+  <div class="band mint" id="next" hidden>
+    <div class="wrap">
+      <h2>Coming up</h2>
+      <div id="nextev"></div>
+      <a class="btn line" href="#events">See All Events</a>
+    </div>
+  </div>
   <div class="band verse">
     <blockquote>“Whoever is generous to the poor lends to the Lord, and he will repay him for his deed.”<cite>Proverbs 19:17</cite></blockquote>
     <a class="btn ghost" href="#donate">Make an Impact</a>
@@ -325,6 +332,11 @@ details p{padding:0 18px 4px}
 .ev .d b{display:block;font-size:26px;font-weight:400}.ev .d span{font-size:13px;text-transform:uppercase}
 .ev h3{margin-bottom:.3em}.ev .meta{color:var(--olive);font-weight:700;font-size:15px}
 .ev.past .d{background:var(--sage);color:var(--forest)}
+.ev.big{grid-template-columns:92px 1fr 220px}
+.poster img{width:100%;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.badge{display:inline-block;vertical-align:middle;background:#b3261e;color:#fff;font:800 12px/1 "Nunito Sans",sans-serif;padding:6px 10px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase;margin-left:6px}
+.who{margin:.6em 0 0;font-size:15px}.who a{white-space:nowrap}
+@media(max-width:760px){.ev.big{grid-template-columns:70px 1fr}.ev.big .poster{grid-column:1/-1;max-width:360px}}
 .empty{background:#fff;border:2px dashed var(--sage);border-radius:16px;padding:26px;text-align:center}
 @media(max-width:480px){.ev{grid-template-columns:70px 1fr;gap:14px}.ev .d b{font-size:20px}}
 </style>
@@ -438,6 +450,7 @@ document.querySelectorAll("[data-zoom]").forEach(a=>a.href="https://wa.me/"+WHAT
 
 /* ===== EASY TO EDIT: add upcoming events here (newest last). date format YYYY-MM-DD ===== */
 const EVENTS = [
+  {date:"2026-12-13", time:"6:30 PM", title:"Christmas Outreach Dinner", place:"Gore Meadows Community Centre, 10150 The Gore Rd, Brampton, ON L6P 0A6", text:"Celebrate the joy, hope and love of Christmas! Dinner, games, carols, a Christmas play and more. Everyone is welcome, so bring your family and friends.", badge:"Sold Out", contacts:[["Pastor Robin Wasti","647-708-6815"],["Shamas Pervez","647-628-1740"]], poster:"assets/events/2026-christmas-outreach-dinner.jpg"},
   {date:"2024-03-31", time:"4:00 – 7:00 PM", title:"Easter Worship Service", place:"1989 North Park Dr., Brampton", text:"Holy Week services: Palm Sunday, Good Friday and Easter."},
   {date:"2024-03-29", time:"2:00 – 5:00 PM", title:"Good Friday Worship Service", place:"1989 North Park Dr., Brampton", text:"Part of our Holy Week services."},
   {date:"2024-03-24", time:"4:00 – 7:00 PM", title:"Palm Sunday Worship Service", place:"1989 North Park Dr., Brampton", text:"Part of our Holy Week services."},
@@ -595,10 +608,13 @@ $("#faith").innerHTML=FAITH.map(([h,ps])=>`<details><summary>${esc(h)}</summary>
 
 const now=new Date();const today=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
 const evHtml=(e,past)=>{const [y,m,d]=e.date.split("-").map(Number);const dt=new Date(y,m-1,d);
-  return `<div class="ev${past?" past":""}"><div class="d"><b>${d}</b><span>${MON[m-1]} ${y}</span></div><div><h3>${esc(e.title)}</h3><div class="meta">${DAY[dt.getDay()]} · ${esc(e.time)} · ${esc(e.place)}</div>${e.text?`<p style="margin:.4em 0 0">${esc(e.text)}</p>`:""}</div></div>`};
+  const contacts=e.contacts?`<p class="who">For info: ${e.contacts.map(([n,t])=>`<b>${esc(n)}</b> <a href="tel:${esc(t.replace(/\D/g,""))}">${esc(t)}</a>`).join(" · ")}</p>`:"";
+  const poster=e.poster&&!past?`<a class="poster" href="${esc(e.poster)}" target="_blank" rel="noopener"><img src="${esc(e.poster)}" alt="${esc(e.title)} poster" loading="lazy"></a>`:"";
+  return `<div class="ev${past?" past":""}${poster?" big":""}"><div class="d"><b>${d}</b><span>${MON[m-1]} ${y}</span></div><div><h3>${esc(e.title)}${e.badge&&!past?` <span class="badge">${esc(e.badge)}</span>`:""}</h3><div class="meta">${DAY[dt.getDay()]} · ${esc(e.time)} · ${esc(e.place)}</div>${e.text?`<p style="margin:.4em 0 0">${esc(e.text)}</p>`:""}${past?"":contacts}</div>${poster}</div>`};
 const up=EVENTS.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
 const past=EVENTS.filter(e=>e.date<today).sort((a,b)=>b.date.localeCompare(a.date));
 $("#up").innerHTML=up.length?up.map(e=>evHtml(e,false)).join(""):`<div class="empty">No events posted right now. Join us any Sunday at 4:00 PM, and follow us on <a href="https://www.facebook.com/people/LEAF-Canada/100076973430224/" target="_blank" rel="noopener">Facebook</a> for news.</div>`;
+if(up.length){$("#next").hidden=false;$("#nextev").innerHTML=evHtml(up[0],false)}
 $("#past").innerHTML=past.map(e=>evHtml(e,true)).join("");
 
 $("#yr").textContent=now.getFullYear();
