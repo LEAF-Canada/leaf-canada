@@ -150,6 +150,7 @@ LAYOUT = """<!DOCTYPE html>
 <link rel="apple-touch-icon" href="{R}assets/apple-touch-icon.png">
 <link rel="manifest" href="{R}manifest.webmanifest">
 <meta name="theme-color" content="#1C6D17">
+<meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="LEAF Canada">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
