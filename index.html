@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEAF Canada | Life Eternal Asian Fellowship of Canada | Brampton</title>
+<meta name="claude:search" content="Website for Life Eternal Asian Fellowship Canada (LEAF Canada), a South Asian evangelical church in Brampton, Ontario. Visitors read about Sunday worship, prayer meetings, youth ministry, events, giving and how to visit. Green maple-leaf branding with bold wide capital headings and photo cards.">
+<meta name="description" content="LEAF Canada is a South Asian evangelical church in Brampton, Ontario, worshipping in Urdu, Punjabi and English. Sundays at 4:00 PM, 1989 North Park Dr.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Nunito+Sans:wght@300;400;700;800&display=swap">
+<style>
+/* VOICE warm, welcoming church. IDEA the maple leaf in the logo, greens throughout.
+   PICTURE full-bleed photo heroes tinted green. COLOUR the Wix greens: #1C6D17 lead, #DBEFC2 mint, #88C638 lime.
+   TYPE Krona One (stands in for Wix's Lulo Clean) in caps for titles, Nunito Sans (for Avenir/Helvetica) for text.
+   LAYOUT sticky green nav, one page per hash, bands that alternate mint and white, dark forest footer. */
+:root{--g:#1C6D17;--mint:#DBEFC2;--sage:#AFBF9B;--olive:#5B8425;--forest:#2D4213;--lime:#88C638;--ink:#1f2a17;--bg:#fff;--soft:#f4f9ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Krona One","Arial Black",sans-serif;text-transform:uppercase;font-weight:400;line-height:1.15;margin:0 0 .5em;text-wrap:balance;color:var(--g)}
+h1{font-size:clamp(30px,6vw,64px);letter-spacing:.02em}
+h2{font-size:clamp(24px,3.4vw,38px)}
+h3{font-size:clamp(16px,1.6vw,19px)}
+p{margin:0 0 1em}
+a{color:var(--g)}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+.mint{background:var(--mint)}
+.soft{background:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:46px;padding:0 24px;border-radius:999px;background:var(--g);color:#fff;font-weight:800;text-decoration:none;letter-spacing:.02em;border:2px solid var(--g);transition:background .2s,color .2s}
+.btn:hover{background:var(--forest);border-color:var(--forest)}
+.btn.ghost{background:transparent;color:var(--mint);border-color:var(--mint)}
+.btn.ghost:hover{background:var(--mint);color:var(--g)}
+.btn.line{background:transparent;color:var(--g)}
+.btn.line:hover{background:var(--g);color:#fff}
+.photo{background:linear-gradient(135deg,var(--olive),var(--g)) center/cover;position:relative;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;color:transparent}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.page{display:none}.page.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--g);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.bar{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px);max-width:1280px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;margin-right:auto}
+.brand img{width:46px;height:46px;background:#fff;border-radius:50%;padding:5px}
+.brand b{font-family:"Krona One",sans-serif;font-weight:400;font-size:15px;letter-spacing:.04em}
+.brand small{display:block;font-size:12px;opacity:.85;font-weight:400}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap}
+nav a{display:block;padding:10px 12px;color:#fff;text-decoration:none;font-weight:700;font-size:15px;border-radius:8px}
+nav a:hover,nav a[aria-current]{background:rgba(219,239,194,.18);color:var(--mint)}
+.dd{position:relative}
+.dd ul{display:none;position:absolute;top:100%;left:0;background:var(--forest);border-radius:10px;padding:6px;min-width:200px;flex-direction:column;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.dd:hover ul,.dd:focus-within ul{display:flex}
+#menu{display:none;background:none;border:2px solid var(--mint);color:var(--mint);border-radius:8px;height:44px;padding:0 14px;font:800 15px "Nunito Sans",sans-serif;cursor:pointer}
+@media(max-width:900px){#menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--g);padding:8px 16px 16px}nav.open{display:block}nav ul{flex-direction:column}.dd ul{display:flex;position:static;background:none;box-shadow:none;padding:0 0 0 14px}.brand small{display:none}}
+</style>
+<header>
+  <div class="bar">
+    <a class="brand" href="#home"><img src="assets/logo.webp" alt="LEAF Canada maple leaf logo"><span><b>LEAF CANADA</b><small>Life Eternal Asian Fellowship</small></span></a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#events">Events</a></li>
+        <li class="dd"><a href="#ministries">Our Ministries ▾</a>
+          <ul>
+            <li><a href="#sunday-service">Sunday Service</a></li>
+            <li><a href="#prayer-meetings">Prayer Meetings</a></li>
+            <li><a href="#children-youth">Children &amp; Youth</a></li>
+          </ul>
+        </li>
+        <li><a href="#donate">Donate</a></li>
+        <li><a href="#visit">Visit Us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<style>
+.hero{position:relative;min-height:min(78vh,680px);display:grid;align-items:center;color:#fff}
+.hero .photo{position:absolute;inset:0}
+.hero .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,60,15,.88) 0%,rgba(28,70,20,.6) 55%,rgba(28,70,20,.25) 100%)}
+.hero .in{position:relative;padding:clamp(48px,8vw,110px) max(5vw,18px);max-width:1180px;margin:0 auto;width:100%}
+.hero h1{color:var(--mint);max-width:14ch}
+.hero .eyebrow{font-family:"Krona One",sans-serif;font-size:clamp(15px,2vw,22px);color:var(--mint);margin-bottom:.6em}
+.hero p{max-width:52ch;font-size:clamp(17px,1.6vw,20px)}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero.small{min-height:auto}.hero.small h1{max-width:none;font-size:clamp(28px,5vw,52px);margin:0}
+.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:34px;max-width:580px}
+.times div{background:rgba(219,239,194,.14);border:1px solid rgba(219,239,194,.4);border-radius:14px;padding:14px 18px;backdrop-filter:blur(2px)}
+.times b{display:block;font-size:22px;color:#fff;white-space:nowrap}
+.times span{color:var(--mint);font-size:15px}
+</style>
+
+<!-- HOME -->
+<section class="page" id="home">
+  <div class="hero">
+    <div class="photo"><img src="https://images.unsplash.com/photo-1761530622107-7e7767dd5258?auto=format&fit=crop&w=1800&q=70" alt="An open Bible on a wooden table"></div>
+    <div class="in">
+      <div class="eyebrow">Welcome to</div>
+      <h1>Life Eternal Asian Fellowship Canada</h1>
+      <p>A South Asian evangelical church in Brampton, worshipping together in <b>Urdu, Punjabi and English</b>. <b>All guests welcome!</b></p>
+      <div class="times">
+        <div><b>Sun · 4:00 PM</b><span>Worship Service</span></div>
+        <div><b>Thu · 8:00 PM</b><span>Prayer Meeting (Zoom)</span></div>
+      </div>
+      <div class="row"><a class="btn ghost" href="#visit">Plan Your Visit</a><a class="btn ghost" href="#about">About Us</a></div>
+    </div>
+  </div>
+
+  <style>
+  .split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+  .split .photo{aspect-ratio:4/3;border-radius:20px}
+  @media(max-width:760px){.split{grid-template-columns:1fr}}
+  .card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 24px rgba(28,109,23,.12);display:flex;flex-direction:column}
+  .card .photo{aspect-ratio:3/2}
+  .card .body{padding:22px 22px 26px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card .when{font-weight:800;color:var(--olive)}
+  .card .btn{margin-top:auto;align-self:flex-start}
+  </style>
+  <div class="band">
+    <div class="wrap split">
+      <div>
+        <h2>Worship with us</h2>
+        <p>Our Sunday services and weekly prayer meetings are for worshippers of all ages. Whether you have been walking with Jesus for years or are just curious, you are welcome here. <b>Come as you are</b> — we look forward to meeting you!</p>
+        <a class="btn" href="#about">About Us</a>
+      </div>
+      <div class="photo"><img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1000&q=70" alt="Hands raised in worship" loading="lazy"></div>
+    </div>
+  </div>
+
+  <div class="band mint">
+    <div class="wrap">
+      <h2>Services</h2>
+      <p style="max-width:60ch">Fellowship is at the heart of our church: worship, prayer, Bible study and more, through the week.</p>
+      <div class="grid" style="margin-top:28px">
+        <article class="card"><div class="photo"><img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=800&q=70" alt="Worship band on stage" loading="lazy"></div><div class="body"><h3>Worship Service</h3><div class="when">Sundays · 4:00 PM</div><p>Worship, prayer and the preaching of God's Word.</p><a class="btn line" href="#sunday-service">Learn More</a></div></article>
+        <article class="card"><div class="photo"><img src="https://images.unsplash.com/photo-1437603568260-1950d3ca6eab?auto=format&fit=crop&w=800&q=70" alt="Hands resting on an open Bible" loading="lazy"></div><div class="body"><h3>Prayer Meetings</h3><div class="when">Thursdays · 8:00 PM</div><p>Online via Zoom: devotion, prayer and testimonies.</p><a class="btn line" href="#prayer-meetings">Learn More</a></div></article>
+        <article class="card"><div class="photo"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=70" alt="Friends with arms around each other's shoulders" loading="lazy"></div><div class="body"><h3>Children &amp; Youth</h3><div class="when">Sundays · at the church</div><p>Sunday school for children and small Bible study groups for youth.</p><a class="btn line" href="#children-youth">Learn More</a></div></article>
+      </div>
+    </div>
+  </div>
+
+  <style>
+  .live{background:var(--g);color:#fff}
+  .live h2{color:var(--mint)}
+  .live .split .photo{aspect-ratio:16/10}
+  .verse{background:var(--forest);color:var(--mint);text-align:center}
+  .verse blockquote{margin:0 auto 26px;max-width:30ch;font:800 clamp(22px,3vw,34px)/1.35 "Nunito Sans",sans-serif;text-wrap:balance}
+  .verse cite{display:block;font-style:normal;font-weight:400;font-size:17px;margin-top:12px;opacity:.85}
+  </style>
+  <div class="band live">
+    <div class="wrap split">
+      <div>
+        <h2>Our livestream</h2>
+        <p>Can't be with us in person? Join our Sunday Service online through Zoom, live every <b>Sunday at 4:00 PM</b>. Send us a quick WhatsApp message and we'll share the link.</p>
+                <a class="btn ghost" data-zoom="sunday" href="https://wa.me/16477086815" target="_blank" rel="noopener">Request the Zoom Link</a>
+      </div>
+      <div class="photo"><img src="https://images.unsplash.com/photo-1760367120345-35a4bbadf3cf?auto=format&fit=crop&w=1000&q=70" alt="A congregation gathered in a hall" loading="lazy"></div>
+    </div>
+  </div>
+  <div class="band verse">
+    <blockquote>“Whoever is generous to the poor lends to the Lord, and he will repay him for his deed.”<cite>Proverbs 19:17</cite></blockquote>
+    <a class="btn ghost" href="#donate">Make an Impact</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<style>
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:26px}
+.person{background:#fff;border-radius:16px;padding:22px;border-top:5px solid var(--lime);box-shadow:0 4px 16px rgba(28,109,23,.08)}
+.person b{display:block;font-size:19px}
+.person em{font-style:normal;color:var(--olive);font-weight:700;display:block;margin-bottom:8px}
+.person a{display:block;text-decoration:none;font-size:15px;overflow-wrap:anywhere}
+details{background:#fff;border-radius:12px;margin-bottom:10px;border:1px solid var(--sage)}
+summary{cursor:pointer;padding:14px 18px;font-weight:800;min-height:44px;list-style-position:inside}
+details p{padding:0 18px 4px}
+</style>
+<section class="page" id="about">
+  <div class="hero small"><div class="photo"><img src="https://images.unsplash.com/photo-1761530622107-7e7767dd5258?auto=format&fit=crop&w=1800&q=60" alt=""></div><div class="in"><h1>About Us</h1></div></div>
+  <div class="band">
+    <div class="wrap split">
+      <div>
+        <h2>Our family at LEAF Canada</h2>
+        <p>Life Eternal Asian Fellowship of Canada (LEAF Canada) is a South Asian evangelical church in Brampton, Ontario. We worship in <b>Urdu, Punjabi and English</b>, and we are committed to prayer and to serving the Christian community through biblical principles.</p>
+        <p>We are a living, growing church that longs to make a real difference in people's lives, built on Jesus' promise:</p>
+        <p style="font-weight:700;color:var(--g)">“For where two or three are gathered in my name, there am I among them.” <span style="font-weight:400">Matthew 18:20</span></p>
+      </div>
+      <div class="photo"><img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1000&q=70" alt="A group stacking hands together" loading="lazy"></div>
+    </div>
+  </div>
+  <div class="band mint">
+    <div class="wrap">
+      <h2>Here to guide you</h2>
+      <p style="max-width:62ch">Our leadership is a team of dedicated believers who run our programs and events and keep our community focused on Jesus Christ and the Good News, for <b>all</b>. <b>All guests welcome!</b></p>
+      <div class="team">
+        <div class="person"><b>Rev. Robin Wasti</b><em>Lead Pastor</em><a href="tel:6477086815">647-708-6815</a><a href="mailto:robinwasti@leafcanada.org">robinwasti@leafcanada.org</a></div>
+        <div class="person"><b>Murli Iyer</b><em>Family Pastor</em><a href="tel:6472929370">647-292-9370</a></div>
+        <div class="person"><b>Neena Wasti</b><em>Women's Ministry Lead</em><a href="tel:6479600371">647-960-0371</a></div>
+        <div class="person"><b>Newton Peter</b><em>Choir Director</em><a href="tel:4168593808">416-859-3808</a></div>
+        <div class="person"><b>Jason Wasti</b><em>Youth Missionary</em><a href="mailto:joywasti@gmail.com">joywasti@gmail.com</a></div>
+        <div class="person"><b>Matthew Kamran</b><em>Youth Missionary</em><a href="tel:6479166771">647-916-6771</a><a href="mailto:matthewkamran@leafcanada.org">matthewkamran@leafcanada.org</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="band soft">
+    <div class="wrap" style="max-width:860px">
+      <h2>Our statement of faith</h2>
+      <p>Tap any heading to read what we believe.</p>
+      <div id="faith"></div>
+      <p style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn line" href="https://bfm.sbc.net" target="_blank" rel="noopener">Learn More</a><a class="btn line" href="https://www.sbc.net" target="_blank" rel="noopener">Our Association: SBC</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- MINISTRIES -->
+<section class="page" id="ministries">
+  <div class="hero small"><div class="photo"><img src="https://images.unsplash.com/photo-1478147427282-58a87a120781?auto=format&fit=crop&w=1800&q=60" alt=""></div><div class="in"><h1>Our ministries</h1></div></div>
+  <div class="band">
+    <div class="wrap">
+      <h2>Everyone belongs</h2>
+      <p style="max-width:60ch">We believe God hears and answers prayer! There is a place for every age and stage at LEAF Canada.</p>
+      <div class="grid" id="mins" style="margin-top:28px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUNDAY SERVICE -->
+<style>
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:8px 0 30px}
+.facts div{background:var(--mint);border-radius:14px;padding:16px 18px}
+.facts b{display:block;color:var(--g);font-size:20px}
+.list{padding-left:1.2em}.list li{margin-bottom:.6em}
+</style>
+<section class="page" id="sunday-service">
+  <div class="hero small"><div class="photo"><img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1800&q=60" alt=""></div><div class="in"><h1>Sunday service</h1></div></div>
+  <div class="band">
+    <div class="wrap" style="max-width:900px">
+      <div class="facts">
+        <div><b>4:00 PM</b>Every Sunday</div>
+        <div><b>Main Sanctuary</b>Brampton Community Baptist Church</div>
+        <div><b>Urdu · Punjabi · English</b>Languages of worship</div>
+      </div>
+      <h2>What to expect</h2>
+      <p>Our congregation is made up of first- and second-generation Canadians, mainly of South Asian background, so we worship in Urdu, Punjabi and English.</p>
+      <ul class="list">
+        <li><b>Worship</b> includes singing and congregational readings from the Psalms. Our choir, led by Newton Peter, sings in Urdu and Punjabi, and our youth lead English worship music.</li>
+        <li><b>Prayer:</b> We set aside time to intercede for individuals, the church, our youth, persecuted believers, believers and non-believers around the world, and church leaders.</li>
+        <li><b>Sermon:</b> Pastor Robin Wasti preaches in Urdu and Punjabi on the <b>1st, 2nd and 4th Sundays</b>; Pastor Murli Iyer preaches on the <b>3rd Sunday</b>.</li>
+        <li><b>Sunday School:</b> Children leave during the service for Bible study and crafts, and return for the Benediction and the Lord's Prayer.</li>
+        <li><b>Holy Communion</b> is observed on the <b>1st and 3rd Sundays</b> of the month.</li>
+        <li><b>Online:</b> The service is also available on Zoom for those who need it. Message us on WhatsApp for the link.</li>
+      </ul>
+      <p style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#visit">Plan Your Visit</a><a class="btn line" data-zoom="sunday" href="https://wa.me/16477086815" target="_blank" rel="noopener">Request the Zoom Link</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- PRAYER -->
+<section class="page" id="prayer-meetings">
+  <div class="hero small"><div class="photo"><img src="https://images.unsplash.com/photo-1437603568260-1950d3ca6eab?auto=format&fit=crop&w=1800&q=60" alt=""></div><div class="in"><h1>Prayer meetings</h1></div></div>
+  <div class="band">
+    <div class="wrap" style="max-width:900px">
+      <div class="facts">
+        <div><b>8:00 PM</b>Every Thursday</div>
+        <div><b>Online</b>Zoom meeting</div>
+        <div><b>Pastor Murli Iyer</b>Short devotional</div>
+      </div>
+      <h2>What to expect</h2>
+      <p>Our weekly prayer meetings are held <b>online through Zoom</b>, every <b>Thursday at 8:00 PM</b>. We sing worship songs, pray for and with each other, and listen to a short devotional led by Pastor Murli Iyer.</p>
+      <p>It is a time to intercede for one another, connect on a more personal level, and share prayer requests and testimonies. <b>Everyone is welcome to join.</b> Send us a WhatsApp message and we'll share the Zoom link.</p>
+      <p style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" data-zoom="prayer" href="https://wa.me/16477086815" target="_blank" rel="noopener">Request the Zoom Link</a><a class="btn line" href="tel:6472929370">Call 647-292-9370</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- CHILDREN & YOUTH -->
+<section class="page" id="children-youth">
+  <div class="hero small"><div class="photo"><img src="https://images.unsplash.com/photo-1588075592405-d3d4f0846961?auto=format&fit=crop&w=1800&q=60" alt=""></div><div class="in"><h1>Children &amp; youth</h1></div></div>
+  <div class="band">
+    <div class="wrap split">
+      <div>
+        <h2>Children's ministry</h2>
+        <p>During the Sunday service, children leave for <b>Sunday School</b>, where they enjoy Bible lessons and crafts. They rejoin the congregation for the Benediction and the Lord's Prayer.</p>
+        <p><b>All of our children's and youth activities take place at the church.</b></p>
+      </div>
+      <div class="photo"><img src="https://images.unsplash.com/photo-1588075592405-d3d4f0846961?auto=format&fit=crop&w=1000&q=70" alt="Children sitting together listening to a lesson" loading="lazy"></div>
+    </div>
+  </div>
+  <div class="band mint">
+    <div class="wrap split">
+      <div>
+        <h2>Youth ministry</h2>
+        <p>Our heart is to reach young people who have drifted from church, whether through a disconnect with God, with their parents' culture, or with the Church itself. “For all have sinned and fall short of the glory of God” (Romans 3:23). Young people need <b>healthy discipleship, accountability and the Gospel</b>.</p>
+        <h3 style="margin-top:1.4em">Small study groups</h3>
+        <p>Our small groups are made up of people who are comfortable with one another. Members study the Bible using <b>ESV Journals</b>, with plenty of room for discussion and questions. <b>You can start your own group or join an existing one</b> by getting in touch with us.</p>
+        <p>Parents, if you are concerned about your child's spiritual growth, we would love to hear from you.</p>
+      </div>
+      <div class="photo"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=70" alt="Friends with arms around each other's shoulders" loading="lazy"></div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <h2>Get connected</h2>
+      <div class="team">
+        <div class="person"><b>Jason Wasti</b><em>Youth Missionary</em><a href="mailto:joywasti@gmail.com">joywasti@gmail.com</a></div>
+        <div class="person"><b>Matthew Kamran</b><em>Youth Missionary</em><a href="tel:6479166771">647-916-6771</a><a href="mailto:matthewkamran@leafcanada.org">matthewkamran@leafcanada.org</a></div>
+        <div class="person"><b>Rev. Robin Wasti</b><em>Lead Pastor</em><a href="tel:6477086815">647-708-6815</a><a href="mailto:robinwasti@leafcanada.org">robinwasti@leafcanada.org</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<style>
+.ev{display:grid;grid-template-columns:92px 1fr;gap:20px;background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(28,109,23,.08);margin-bottom:14px;align-items:start}
+.ev .d{background:var(--g);color:var(--mint);border-radius:12px;text-align:center;padding:10px 4px;font-family:"Krona One",sans-serif;line-height:1.2}
+.ev .d b{display:block;font-size:26px;font-weight:400}.ev .d span{font-size:13px;text-transform:uppercase}
+.ev h3{margin-bottom:.3em}.ev .meta{color:var(--olive);font-weight:700;font-size:15px}
+.ev.past .d{background:var(--sage);color:var(--forest)}
+.empty{background:#fff;border:2px dashed var(--sage);border-radius:16px;padding:26px;text-align:center}
+@media(max-width:480px){.ev{grid-template-columns:70px 1fr;gap:14px}.ev .d b{font-size:20px}}
+</style>
+<section class="page" id="events">
+  <div class="hero small"><div class="photo"><img src="https://images.unsplash.com/photo-1760367120345-35a4bbadf3cf?auto=format&fit=crop&w=1800&q=60" alt=""></div><div class="in"><h1>Events</h1></div></div>
+  <div class="band">
+    <div class="wrap" style="max-width:900px">
+      <h2>Something for everyone</h2>
+      <h3 style="color:var(--olive)">Upcoming events</h3>
+      <div id="up"></div>
+      <h3 style="color:var(--olive);margin-top:40px">Past events</h3>
+      <div id="past"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<style>
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:26px}
+.way{background:#fff;border-radius:16px;padding:24px;border-left:6px solid var(--lime);box-shadow:0 4px 16px rgba(28,109,23,.08)}
+.way.soon{border-left-color:var(--sage);opacity:.8}
+.copy{margin-top:10px;font:inherit;font-weight:800;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--g);background:#fff;color:var(--g);cursor:pointer}
+.email{font-weight:800;font-size:18px;overflow-wrap:anywhere;color:var(--g)}
+</style>
+<section class="page" id="donate">
+  <div class="hero small"><div class="photo"><img src="https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?auto=format&fit=crop&w=1800&q=60" alt=""></div><div class="in"><h1>Donate</h1></div></div>
+  <div class="band">
+    <div class="wrap">
+      <div style="max-width:760px">
+        <h2>How you can help our church</h2>
+        <p>Your tithes and offerings support our church, our community and the people of Brampton.</p>
+        <p style="font-weight:700;color:var(--g)">“Honor the Lord with your wealth, with the first fruits of all your crops.” <span style="font-weight:400">Proverbs 3:9</span></p>
+      </div>
+      <div class="ways">
+        <div class="way"><h3>By e-Transfer</h3><p>Send your tithes and offerings by <b>Interac e-Transfer</b>, anytime, to:</p><div class="email" id="et">leafcanadas@gmail.com</div><button class="copy" data-copy="leafcanadas@gmail.com">Copy Email</button></div>
+        <div class="way"><h3>In Person</h3><p>Each week, after the service, you can give your tithes and offerings by <b>cash or cheque</b>. Collection plates are also passed during the service.</p></div>
+              </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<style>.map{border-radius:20px;overflow:hidden;background:var(--mint);aspect-ratio:16/7;min-height:320px;box-shadow:0 6px 24px rgba(28,109,23,.12)}.map iframe{width:100%;height:100%;border:0;display:block}</style>
+<section class="page" id="visit">
+  <div class="hero small"><div class="photo"><img src="https://images.unsplash.com/photo-1478147427282-58a87a120781?auto=format&fit=crop&w=1800&q=60" alt=""></div><div class="in"><h1>Visit us</h1></div></div>
+  <div class="band">
+    <div class="wrap split">
+      <div>
+        <h2>Sunday services</h2>
+        <p style="font-size:22px;font-weight:800;color:var(--g);margin-bottom:.3em">Every Sunday at 4:00 PM</p>
+        <p>Our Sunday and weekly prayer services are for <b>worshippers of all ages</b>. We meet in the <b>Main Sanctuary</b> of Brampton Community Baptist Church.</p>
+        <p><b>Address</b><br>Brampton Community Baptist Church<br>1989 North Park Dr.<br>Brampton, ON L6S 5X5</p>
+        <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=1989+North+Park+Dr+Brampton+ON+L6S+5X5" target="_blank" rel="noopener">Get Directions</a><a class="btn line" href="tel:6477086815">Call Us</a></p>
+      </div>
+      <div style="background:var(--mint);border-radius:20px;padding:clamp(22px,4vw,40px)">
+        <h2>Contact us</h2>
+        <p><b>Phone</b><br><a href="tel:6477086815">647-708-6815</a></p>
+        <p><b>Email</b><br><a href="mailto:robinwasti@leafcanada.org">robinwasti@leafcanada.org</a></p>
+        <p><b>Facebook</b><br><a href="https://www.facebook.com/people/LEAF-Canada/100076973430224/" target="_blank" rel="noopener">LEAF Canada on Facebook</a></p>
+        <p style="margin:0"><b>WhatsApp</b><br><a href="https://wa.me/16477086815" target="_blank" rel="noopener">Message us on WhatsApp</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="map"><iframe title="Map to Brampton Community Baptist Church, 1989 North Park Dr., Brampton" src="https://www.google.com/maps?q=1989+North+Park+Dr,+Brampton,+ON+L6S+5X5&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:var(--forest);color:var(--mint);padding:clamp(36px,5vw,60px) max(5vw,18px) 28px}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px;max-width:1180px;margin:0 auto}
+footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}
+footer h3{color:#fff;font-size:15px}
+footer .logo{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+footer .logo img{width:60px;height:60px;background:#fff;border-radius:50%;padding:6px}
+footer .fine{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px solid rgba(219,239,194,.25);font-size:14px;opacity:.8}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr}}
+</style>
+<footer>
+  <div class="cols">
+    <div>
+      <div class="logo"><img src="assets/logo.webp" alt=""><h3 style="margin:0">Life Eternal Asian Fellowship Canada</h3></div>
+      <p>1989 North Park Dr.<br>Brampton, ON L6S 5X5</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p><a href="tel:6477086815">647-708-6815</a><br><a href="mailto:robinwasti@leafcanada.org" style="overflow-wrap:anywhere">robinwasti@leafcanada.org</a></p>
+      <p><a href="https://www.facebook.com/people/LEAF-Canada/100076973430224/" target="_blank" rel="noopener">Facebook</a> · <a href="https://wa.me/16477086815" target="_blank" rel="noopener">WhatsApp</a></p>
+    </div>
+    <div>
+      <h3>Join us</h3>
+      <p>Sundays 4:00 PM · Worship<br>Thursdays 8:00 PM · Prayer (Zoom)</p>
+    </div>
+  </div>
+  <div class="fine">© <span id="yr"></span> Life Eternal Asian Fellowship Canada (LEAF Canada)</div>
+</footer>
+
+<script>
+{
+/* ===== EASY TO EDIT: Zoom requests go to WhatsApp with these messages ===== */
+const WHATSAPP = "16477086815";
+const ZOOM_MSG = {
+  sunday: "Hello LEAF Canada! I would like to join the Sunday Worship Service (4:00 PM) on Zoom. Could you please send me the Zoom link? Thank you and God bless!",
+  prayer: "Hello LEAF Canada! I would like to join the Thursday Prayer Meeting (8:00 PM) on Zoom. Could you please send me the Zoom link? Thank you and God bless!"
+};
+document.querySelectorAll("[data-zoom]").forEach(a=>a.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(ZOOM_MSG[a.dataset.zoom]));
+
+/* ===== EASY TO EDIT: add upcoming events here (newest last). date format YYYY-MM-DD ===== */
+const EVENTS = [
+  {date:"2024-03-31", time:"4:00 – 7:00 PM", title:"Easter Worship Service", place:"1989 North Park Dr., Brampton", text:"Holy Week services: Palm Sunday, Good Friday and Easter."},
+  {date:"2024-03-29", time:"2:00 – 5:00 PM", title:"Good Friday Worship Service", place:"1989 North Park Dr., Brampton", text:"Part of our Holy Week services."},
+  {date:"2024-03-24", time:"4:00 – 7:00 PM", title:"Palm Sunday Worship Service", place:"1989 North Park Dr., Brampton", text:"Part of our Holy Week services."},
+  {date:"2023-12-02", time:"6:30 PM", title:"2023 Outreach Christmas Dinner", place:"Galaxy Grand Convention Centre, 200 Advance Blvd, Brampton", text:"A community outreach dinner full of joy, happiness, games and fun."},
+  {date:"2023-01-01", time:"4:00 – 7:00 PM", title:"New Year's Service", place:"1989 North Park Dr., Brampton", text:""},
+  {date:"2022-12-25", time:"4:00 – 7:00 PM", title:"Christmas Service", place:"1989 North Park Dr., Brampton", text:"Combined Christmas and New Year's services."},
+  {date:"2022-12-10", time:"6:30 PM", title:"Christmas Outreach Dinner", place:"Galaxy Grand Convention Centre, 200 Advance Blvd, Brampton", text:"Carol singing, Santa Claus, a festive dinner, entertainment, games and gifts."},
+  {date:"2022-10-16", time:"4:00 – 6:30 PM", title:"Guest Speaker: Professor Nazirullah", place:"Brampton Community Baptist Church, 1989 North Park Dr.", text:""}
+];
+
+const MINISTRIES = [
+  {t:"Sunday Service", w:"Sundays · 4:00 PM", d:"A time of worship and hearing God's Word at Brampton Community Baptist Church.", img:"photo-1507692049790-de58290a4334", link:"#sunday-service"},
+  {t:"Prayer Meetings", w:"Thursdays · 8:00 PM · Zoom", d:"A short devotion, congregational prayer and testimonies.", img:"photo-1437603568260-1950d3ca6eab", link:"#prayer-meetings"},
+  {t:"Women's Ministry", w:"Led by Neena Wasti", d:"Fellowship, prayer and encouragement for the women of our church. Call Neena at 647-960-0371 to learn more.", img:"photo-1529070538774-1843cb3265df", link:"tel:6479600371", lbl:"Call Neena"},
+  {t:"Children & Youth", w:"Sundays · at the church", d:"Sunday school with Bible lessons and crafts for children, and small Bible study groups for youth.", img:"photo-1588075592405-d3d4f0846961", link:"#children-youth"},
+  {t:"Community Outreach", w:"Throughout the year", d:"We regularly take part in Gospel outreach events and distribute JESUS film DVDs. Come and join us!", img:"photo-1582213782179-e0d53f98f2ca", link:"#visit", lbl:"Get in Touch"}
+];
+
+const FAITH = [
+[
+"The Scriptures",
+[
+"The Holy Bible was written by men divinely inspired and is God’s revelation of Himself to man. It is a perfect treasure of divine instruction. It has God for its author, salvation for its end, and truth, without any mixture of error, for its matter. Therefore, all Scripture is totally true and trustworthy. It reveals the principles by which God judges us, and therefore is, and will remain to the end of the world the true center of Christian union, and the supreme standard by which all human conduct, creeds, and religious opinions should be tried. All Scripture is a testimony to Christ, who is Himself the focus of divine revelation."
+]
+],
+[
+"God",
+[
+"There is one and only one living and true God. …The eternal triune God reveals Himself to us as Father, Son and Holy Spirit, with distinct personal attributes, but without division of nature, essence, or being."
+]
+],
+[
+"God the Father",
+[
+"God as Father reigns with providential care over His universe, His creatures, and the flow of the stream of human history according to the purposes of His grace. …God is Father in truth to those who become children of God through faith in Jesus Christ."
+]
+],
+[
+"God the Son",
+[
+"Christ is the eternal Son of God. In His incarnation as Jesus Christ, He was conceived of the Holy Spirit and born of the virgin Mary. …He honored the divine law by His personal obedience, and in His substitutionary death on the cross, He made provision for the redemption of men from sin."
+]
+],
+[
+"God the Holy Spirit",
+[
+"The Holy Spirit is the Spirit of God, fully divine. …He exalts Christ. He convicts men of sin, of righteousness and of judgment. …He enlightens and empowers the believer and the church in worship, evangelism, and service."
+]
+],
+[
+"Man",
+[
+"Man is the special creation of God, in His own image. He created them male and female as the crowning work of His creation. …By his free choice man sinned against God and brought sin into the human race. … The sacredness of human personality is evident in that God created man in His own image, and in that Christ died for man; therefore every person of every race possesses dignity and is worthy of respect and Christian love."
+]
+],
+[
+"Salvation",
+[
+"Salvation involves the redemption of the whole man, and is offered freely to all who accept Jesus Christ as Lord and Savior, who by His own blood obtained eternal redemption for the believer. In its broadest sense salvation includes election, regeneration, justification, sanctification, and glorification."
+]
+],
+[
+"God's Purpose of Grace",
+[
+"Election is the gracious purpose of God, according to which He regenerates, justifies, sanctifies, and glorifies sinners. …All true believers endure to the end. Those whom God has accepted in Christ, and sanctified by His Spirit will never fall away from the state of grace, but shall persevere to the end."
+]
+],
+[
+"The Church",
+[
+"A New Testament church of the Lord Jesus Christ is an autonomous local congregation of baptized believers, associated by covenant in the faith and fellowship of the gospel, observing the two ordinances of Christ, governed by His laws, exercising the gifts, rights, and privileges invested in them by His Word, and seeking to extend the gospel to the ends of the earth. Each congregation operates under the Lordship of Christ through democratic processes. In such a congregation each member is responsible and accountable to Christ as Lord. Its scriptural officers are pastors and deacons. While both men and women are gifted for service in the church, the office of pastor is limited to men as qualified by Scripture."
+]
+],
+[
+"Baptism and the Lord's Supper",
+[
+"Christian baptism is the immersion of a believer in water. …It is an act of obedience symbolizing the believer’s faith in a crucified, buried, and risen Saviour, the believer’s death to sin, the burial of the old life, and the resurrection to walk in newness of life in Christ Jesus.",
+"The Lord’s Supper is a symbolic act of obedience whereby members … memorialize the death of the Redeemer and anticipate His second coming."
+]
+],
+[
+"Evangelism and Missions",
+[
+"It is the duty and privilege of every follower of Christ and every church of the Lord Jesus Christ to endeavour to make disciples of all nations… to seek constantly to win the lost to Christ by verbal witness undergirded by a Christian lifestyle, and by other methods in harmony with the gospel of Christ."
+]
+],
+[
+"The Lord's Day",
+[
+"The first day of the week is the Lord’s Day. …It commemorates the resurrection of Christ from the dead and should be employed in exercises of worship and spiritual devotion."
+]
+],
+[
+"Last Things",
+[
+"God, in His own time and in His own way, will bring the world to its appropriate end. …Jesus Christ will return personally and visibly…the dead will be raised; and Christ will judge all men in righteousness. The unrighteous will be consigned to Hell. …The righteous… will receive their reward and will dwell forever in Heaven with the Lord."
+]
+],
+[
+"Education",
+[
+"The cause of education in the Kingdom of Christ is co-ordinate with the causes of missions and general benevolence … there should be a proper balance between academic freedom and academic responsibility. …The freedom of a teacher in a Christian school, college, or seminary is limited by the pre-eminence of Jesus Christ, by the authoritative nature of the Scriptures, and by the distinct purpose for which the school exists."
+]
+],
+[
+"Stewardship",
+[
+"God is the source of all blessings, temporal and spiritual; all that we have and are we owe to Him. Christians have a spiritual debtorship to the whole world, a holy trusteeship in the gospel, and a binding stewardship in their possessions. They are therefore under obligation to serve Him with their time, talents, and material possessions."
+]
+],
+[
+"Cooperation",
+[
+"Christ’s people should … organize such associations and conventions as may best secure cooperation for the great objects of the Kingdom of God. Such organizations have no authority over one another or over the churches. …Cooperation is desirable between the various Christian denominations."
+]
+],
+[
+"Religious Liberty",
+[
+"Church and state should be separate. The state owes to every church protection and full freedom in the pursuit of its spiritual ends. …A free church in a free state is the Christian ideal."
+]
+],
+[
+"Family, Marriage and Sexuality",
+[
+"God has ordained the family as the foundational institution of human society. It is composed of persons related to one another by marriage, blood or adoption.",
+"Marriage is the uniting of one man and one woman in covenant commitment for a lifetime. … The husband and wife are of equal worth before God, since both are created in God’s image. A husband is to love his wife as Christ loved the church. He has the God-given responsibility to provide for, to protect, and to lead his family. A wife is to submit herself graciously to the servant leadership of her husband even as the church willingly submits to the headship of Christ. She, being in the image of God as is her husband and thus equal to him, has the God-given responsibility to respect her husband and to serve as his helper in managing the household and nurturing the next generation… Children, from the moment of conception, are a blessing and heritage from the Lord. Parents are to demonstrate to their children God’s pattern for marriage.",
+"We believe that God has commanded that no intimate sexual activity be engaged in outside of a marriage between a man and a woman (Genesis 2:24; 19:5, 13; 26:8-9; Leviticus 18:1-30; Romans 1:26-29; 1 Corinthians 5:1; 6:9; 1 Thessalonians 4:1-8; Hebrews 13:4)."
+]
+],
+[
+"Sanctity of Human Life",
+[
+"We believe that human life begins at conception and that the unborn child is a living human being. Abortion constitutes the unjustified taking of human life. We reject any teaching that abortions of pregnancies due to rape, incest, birth defects, gender selection, birth or population control, or the mental well-being of the mother are acceptable (Job 3:16; Psalms 51:5; 139:14-16; Isaiah 44:24; 49:1, 5; Jeremiah 1:5; 20:15-18; Luke 1:44)."
+]
+],
+[
+"Social Justice",
+[
+"We believe that since He is holy, righteous, and just, God requires those who bear His image to live justly in the world. This includes showing appropriate respect to every person and giving to each one what he or she is due. We affirm that societies must establish laws to correct injustices that have been imposed through cultural prejudice.",
+"We believe that true justice can never be culturally defined or that standards of justice that are merely socially constructed can be imposed with the same authority as those that are derived from Scripture. Relativism, socially-constructed standards of truth or morality, and notions of virtue and vice that are constantly in flux cannot result in authentic justice. (Genesis 18:19; Isaiah 61:8; Micah 6:8; Matthew 5:17-19; Romans 3:31)."
+]
+]
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const img=(id,w)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`;
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DAY=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+$("#mins").innerHTML=MINISTRIES.map(m=>`<article class="card"><div class="photo"><img src="${img(m.img,800)}" alt="" loading="lazy"></div><div class="body"><h3>${esc(m.t)}</h3><div class="when">${esc(m.w)}</div><p>${esc(m.d)}</p><a class="btn line" href="${esc(m.link)}">${esc(m.lbl||"Read More")}</a></div></article>`).join("");
+
+$("#faith").innerHTML=FAITH.map(([h,ps])=>`<details><summary>${esc(h)}</summary>${ps.map(t=>`<p>${esc(t)}</p>`).join("")}</details>`).join("");
+
+const now=new Date();const today=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+const evHtml=(e,past)=>{const [y,m,d]=e.date.split("-").map(Number);const dt=new Date(y,m-1,d);
+  return `<div class="ev${past?" past":""}"><div class="d"><b>${d}</b><span>${MON[m-1]} ${y}</span></div><div><h3>${esc(e.title)}</h3><div class="meta">${DAY[dt.getDay()]} · ${esc(e.time)} · ${esc(e.place)}</div>${e.text?`<p style="margin:.4em 0 0">${esc(e.text)}</p>`:""}</div></div>`};
+const up=EVENTS.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
+const past=EVENTS.filter(e=>e.date<today).sort((a,b)=>b.date.localeCompare(a.date));
+$("#up").innerHTML=up.length?up.map(e=>evHtml(e,false)).join(""):`<div class="empty">No events posted right now. Join us any Sunday at 4:00 PM, and follow us on <a href="https://www.facebook.com/people/LEAF-Canada/100076973430224/" target="_blank" rel="noopener">Facebook</a> for news.</div>`;
+$("#past").innerHTML=past.map(e=>evHtml(e,true)).join("");
+
+$("#yr").textContent=now.getFullYear();
+
+document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied!"}catch(e){b.textContent="Select and copy the email above"}setTimeout(()=>b.textContent="Copy Email",2500)}));
+
+const menu=$("#menu"),nav=$("#nav");
+menu.addEventListener("click",()=>{const o=nav.classList.toggle("open");menu.setAttribute("aria-expanded",o)});
+
+const pages=[...document.querySelectorAll(".page")].map(p=>p.id);
+function route(){const id=location.hash.slice(1);const cur=pages.includes(id)?id:"home";
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===cur));
+  document.querySelectorAll("nav a").forEach(a=>{if(a.getAttribute("href")==="#"+cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  nav.classList.remove("open");menu.setAttribute("aria-expanded","false");window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
