@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LEAF Canada</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1C6D17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LEAF Canada">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="{R}manifest.webmanifest">
+<link rel="icon" href="{R}assets/favicon.png">
+<link rel="apple-touch-icon" href="{R}assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Nunito+Sans:wght@400;700;800&display=swap">
+<style>
+/* The LEAF phone app: four tabs (Home, Events, Zoom, Contact). Same greens and fonts as the website. */
+:root{--g:#1C6D17;--mint:#DBEFC2;--lime:#88C638;--forest:#2D4213;--ink:#1f2a17;--soft:#f4f9ec;--line:#e3ecd6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--soft);color:var(--ink);font:16px/1.5 "Nunito Sans",Helvetica,Arial,sans-serif;display:flex;flex-direction:column}
+h1,h2{font-family:"Krona One","Arial Black",sans-serif;font-weight:400;text-transform:uppercase;color:var(--g);margin:0}
+h1{font-size:15px;color:#fff;letter-spacing:.04em}
+h2{font-size:14px;margin:22px 4px 10px;letter-spacing:.03em}
+a{color:var(--g)}
+header{background:var(--g);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 18px 14px;display:flex;align-items:center;gap:12px}
+header img{width:42px;height:42px;background:#fff;border-radius:50%;padding:5px}
+header small{display:block;color:var(--mint);font-size:12px;margin-top:2px}
+main{flex:1;overflow-y:auto;padding:4px 16px 24px}
+.tab{display:none;max-width:560px;margin:0 auto}.tab.on{display:block}
+.card{background:#fff;border-radius:18px;padding:16px 18px;margin-bottom:12px;box-shadow:0 1px 3px rgba(30,60,20,.08);border:1px solid var(--line)}
+.card h3{margin:0 0 2px;font-size:18px;color:var(--ink)}
+.when{font-weight:800;color:var(--g);font-size:20px}
+.sub{color:#5b6652;font-size:14px}
+.pill{display:inline-block;background:var(--mint);color:var(--g);font-weight:800;font-size:12px;border-radius:99px;padding:2px 10px;margin-top:8px}
+.pill.now{background:var(--lime);color:#fff}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 16px;border-radius:14px;background:var(--g);color:#fff;font-weight:800;text-decoration:none;border:0;font:inherit;font-weight:800;cursor:pointer}
+.btn.line{background:#fff;color:var(--g);box-shadow:inset 0 0 0 2px var(--g)}
+.btn.wa{background:#1f9d55}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.quick a{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 4px;text-align:center;text-decoration:none;color:var(--ink);font-size:12.5px;font-weight:700}
+.quick span{display:block;font-size:24px;line-height:1.2;margin-bottom:2px}
+.ev{display:flex;gap:14px;align-items:flex-start}
+.date{flex:none;width:58px;text-align:center;background:var(--mint);border-radius:14px;padding:8px 0;color:var(--g);line-height:1.1}
+.date b{display:block;font-size:24px}.date span{font-size:12px;font-weight:800;text-transform:uppercase}
+.card .poster{width:100%;border-radius:12px;margin-top:10px;display:block}
+.badge{background:#c0392b;color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0;padding-top:4px}
+.row b{display:block}.row a{font-weight:800;text-decoration:none;white-space:nowrap}
+.map{border-radius:18px;overflow:hidden;height:220px;background:var(--mint);margin-bottom:12px;border:1px solid var(--line)}
+.map iframe{border:0;width:100%;height:100%}
+.email{font-weight:800;font-size:17px;word-break:break-all}
+.empty{color:#5b6652;text-align:center;padding:24px 10px}
+.foot{text-align:center;font-size:13px;color:#5b6652;margin:20px 0 4px}
+.off{display:none;background:#fff3cd;color:#6b5200;font-size:13px;text-align:center;padding:6px}
+body.offline .off{display:block}
+nav{display:flex;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px)}
+nav a{flex:1;text-align:center;text-decoration:none;color:#7a8670;font-size:12px;font-weight:800;padding:4px 0;border-radius:12px}
+nav a span{display:block;font-size:22px;line-height:1.3;filter:grayscale(1);opacity:.6}
+nav a.on{color:var(--g);background:var(--soft)}nav a.on span{filter:none;opacity:1}
+</style>
+</head>
+<body>
+<header><img src="{R}assets/logo.webp" alt=""><div><h1>LEAF Canada</h1><small>Life Eternal Asian Fellowship</small></div></header>
+<div class="off">You're offline. Showing saved info.</div>
+<main>
+
+<section class="tab on" id="home">
+  <h2>Service times</h2>
+  <div class="card">
+    <h3>Sunday Worship</h3>
+    <div class="when">Sundays · 4:00 PM</div>
+    <div class="sub">In person · Brampton Community Baptist Church<br>Urdu, Punjabi &amp; English</div>
+    <div class="pill" id="sun-next"></div>
+  </div>
+  <div class="card">
+    <h3>Prayer Meeting</h3>
+    <div class="when">Thursdays · 8:00 PM</div>
+    <div class="sub">Online on Zoom · Worship, devotional &amp; prayer</div>
+    <div class="pill" id="thu-next"></div>
+  </div>
+  <div class="quick">
+    <a href="{MAPS}" target="_blank" rel="noopener"><span>📍</span>Directions</a>
+    <a href="#zoom"><span>💻</span>Zoom</a>
+    <a href="tel:6477086815"><span>📞</span>Call</a>
+    <a href="#contact"><span>🙏</span>Give</a>
+  </div>
+  <h2>Next event</h2>
+  <div id="next-ev"></div>
+</section>
+
+<section class="tab" id="events">
+  <h2>Upcoming events</h2>
+  <div id="ev-list"></div>
+</section>
+
+<section class="tab" id="zoom">
+  <h2>Join on Zoom</h2>
+  <div class="card">
+    <h3>Thursday Prayer Meeting</h3>
+    <div class="when">Thursdays · 8:00 PM</div>
+    <div class="sub">Worship, a short devotional and prayer for one another.</div>
+    <div class="pill" id="thu-next2"></div>
+    <div class="btns"><a class="btn wa" href="{WA_PRAYER}" target="_blank" rel="noopener">Request Zoom link</a></div>
+  </div>
+  <div class="card">
+    <h3>Sunday Worship Service</h3>
+    <div class="when">Sundays · 4:00 PM</div>
+    <div class="sub">Can't come in person? Join us online.</div>
+    <div class="btns"><a class="btn wa" href="{WA_SUNDAY}" target="_blank" rel="noopener">Request Zoom link</a></div>
+  </div>
+  <p class="sub" style="padding:0 4px">Tap the button to send us a WhatsApp message, and we'll reply with the Zoom link.</p>
+</section>
+
+<section class="tab" id="contact">
+  <h2>Find us</h2>
+  <div class="map"><iframe title="Map to Brampton Community Baptist Church" src="https://www.google.com/maps?q=1989+North+Park+Dr,+Brampton,+ON+L6S+5X5&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  <div class="card">
+    <h3>Brampton Community Baptist Church</h3>
+    <div class="sub">1989 North Park Dr., Brampton, ON L6S 5X5<br>Main Sanctuary</div>
+    <div class="btns"><a class="btn" href="{MAPS}" target="_blank" rel="noopener">📍 Get Directions</a></div>
+  </div>
+  <h2>Contact</h2>
+  <div class="card">
+    <div class="row"><div><b>Pastor Robin Wasti</b><span class="sub">Church office</span></div><a href="tel:6477086815">📞 647-708-6815</a></div>
+    <div class="row"><div><b>WhatsApp</b><span class="sub">Message us anytime</span></div><a href="https://wa.me/16477086815" target="_blank" rel="noopener">💬 Chat</a></div>
+    <div class="row"><div><b>Prayer meetings</b></div><a href="tel:6472929370">📞 647-292-9370</a></div>
+    <div class="row"><div><b>Email</b></div><a href="mailto:robinwasti@leafcanada.org">✉️ Email us</a></div>
+    <div class="row"><div><b>Facebook</b></div><a href="https://www.facebook.com/people/LEAF-Canada/100076973430224/" target="_blank" rel="noopener">LEAF Canada</a></div>
+    <div class="row"><div><b>Youth Instagram</b></div><a href="https://www.instagram.com/leaf.youth/" target="_blank" rel="noopener">@leaf.youth</a></div>
+  </div>
+  <h2>Give</h2>
+  <div class="card">
+    <div class="sub">Send your tithes and offerings by Interac e-Transfer to:</div>
+    <div class="email">leafcanadas@gmail.com</div>
+    <div class="sub">Autodeposit is on, so no security question is needed.</div>
+    <div class="btns"><button class="btn line" id="copy">Copy Email</button></div>
+  </div>
+  <p class="foot"><a href="{R}">Open the full LEAF Canada website</a></p>
+</section>
+
+</main>
+<nav>
+  <a href="#home" class="on"><span>🏠</span>Home</a>
+  <a href="#events"><span>📅</span>Events</a>
+  <a href="#zoom"><span>💻</span>Zoom</a>
+  <a href="#contact"><span>📍</span>Contact</a>
+</nav>
+<script>
+{
+const R="{R}", EVENTS={EVENTS};
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MON="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), DAY="Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" ");
+// Tabs
+function show(){const id=(location.hash||"#home").slice(1);const t=document.getElementById(id)?id:"home";
+  document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("on",s.id===t));
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.hash==="#"+t));$("main").scrollTop=0}
+addEventListener("hashchange",show);show();
+// Countdown to the next Sunday service / Thursday prayer meeting
+function next(day,h,m,len){const n=new Date(),d=new Date(n);d.setHours(h,m,0,0);d.setDate(d.getDate()+((day-n.getDay()+7)%7));
+  if(n-d>len*60000)d.setDate(d.getDate()+7);const live=n>=d;const days=Math.round((new Date(d).setHours(0,0,0,0)-new Date(n).setHours(0,0,0,0))/864e5);
+  return live?["Happening now","now"]:[days===0?"Today":days===1?"Tomorrow":`Next: ${DAY[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}`,""]}
+function pill(id,[t,c]){const p=document.getElementById(id);if(p){p.textContent=t;p.className="pill "+c}}
+const tick=()=>{pill("sun-next",next(0,16,0,120));const th=next(4,20,0,90);pill("thu-next",th);pill("thu-next2",th)};tick();setInterval(tick,60000);
+// Events (past ones hide themselves)
+const n=new Date(),today=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`;
+const up=EVENTS.filter(e=>e.date>=today).sort((a,b)=>a.date<b.date?-1:1);
+const card=(e,full)=>{const[y,m,d]=e.date.split("-").map(Number);const dow=DAY[new Date(y,m-1,d).getDay()];
+  return `<div class="card"><div class="ev"><div class="date"><b>${d}</b><span>${MON[m-1]}</span></div><div>
+  <h3>${esc(e.title)}${e.badge?`<span class="badge">${esc(e.badge)}</span>`:""}</h3>
+  <div class="sub">${dow} · ${esc(e.time)}<br>${esc(e.place)}</div></div></div>
+  ${full&&e.text?`<p style="margin:10px 0 0">${esc(e.text)}</p>`:""}
+  ${full&&e.poster?`<a href="${R+esc(e.poster)}" target="_blank" rel="noopener"><img class="poster" src="${R+esc(e.poster)}" alt="${esc(e.title)} poster" loading="lazy"></a>`:""}
+  ${full&&e.contacts?e.contacts.map(([nm,t])=>`<div class="row"><div><b>${esc(nm)}</b></div><a href="tel:${t.replace(/\D/g,"")}">📞 ${esc(t)}</a></div>`).join(""):""}
+  <div class="btns"><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place)}" target="_blank" rel="noopener">📍 Directions</a>${full?"":`<a class="btn" href="#events">More events</a>`}</div></div>`};
+const none=`<div class="card empty">No special events right now.<br>Join us any Sunday at 4:00 PM!</div>`;
+$("#next-ev").innerHTML=up.length?card(up[0],false):none;
+$("#ev-list").innerHTML=up.length?up.map(e=>card(e,true)).join(""):none;
+// Give
+$("#copy").addEventListener("click",async()=>{const b=$("#copy");try{await navigator.clipboard.writeText("leafcanadas@gmail.com");b.textContent="Copied!"}catch(e){b.textContent="Press and hold the email to copy"}setTimeout(()=>b.textContent="Copy Email",2500)});
+// Offline support
+const o=()=>document.body.classList.toggle("offline",!navigator.onLine);addEventListener("online",o);addEventListener("offline",o);o();
+if("serviceWorker" in navigator)navigator.serviceWorker.register(R+"sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>

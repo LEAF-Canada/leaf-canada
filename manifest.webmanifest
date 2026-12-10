@@ -2,7 +2,7 @@
   "name": "LEAF Canada – Life Eternal Asian Fellowship",
   "short_name": "LEAF Canada",
   "description": "South Asian church in Brampton: service times, events, giving and directions.",
-  "start_url": "./",
+  "start_url": "./app/home/",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -14,8 +14,8 @@
     {"src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
   "shortcuts": [
-    {"name": "Events", "url": "./events/"},
-    {"name": "Donate", "url": "./donate/"},
-    {"name": "Directions", "url": "./visit-us/"}
+    {"name": "Events", "url": "./app/home/#events"},
+    {"name": "Zoom link", "url": "./app/home/#zoom"},
+    {"name": "Contact & Map", "url": "./app/home/#contact"}
   ]
 }

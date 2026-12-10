@@ -195,6 +195,19 @@ if(matchMedia("(display-mode: standalone)").matches||navigator.standalone){{cons
 HASH_FWD = "const old={" + ",".join(f'"{k}":"{v[0]}"' for k, v in PAGES.items() if v[0]) + "};const h=location.hash.slice(1);if(old[h])location.replace(old[h]);"
 
 
+def build_app_home():
+    """The simplified phone app screen (src/app.html) -> app/home/. The installed app opens here."""
+    R = "../../"
+    maps = "https://www.google.com/maps/search/?api=1&query=" + quote(f'Brampton Community Baptist Church, {ADDR["street"]} {ADDR["city"]} {ADDR["prov"]} {ADDR["postal"]}')
+    evs = [{k: v for k, v in ev.items() if k in ("date", "time", "title", "place", "text", "badge", "contacts", "poster")} for ev in data["EVENTS"]]
+    page = (read("app.html").replace("{R}", R).replace("{MAPS}", e(maps))
+            .replace("{WA_SUNDAY}", e(f'https://wa.me/{data["WHATSAPP"]}?text={quote(data["ZOOM_MSG"]["sunday"])}'))
+            .replace("{WA_PRAYER}", e(f'https://wa.me/{data["WHATSAPP"]}?text={quote(data["ZOOM_MSG"]["prayer"])}'))
+            .replace("{EVENTS}", json.dumps(evs, ensure_ascii=False).replace("</", "<\\/")))
+    os.makedirs(os.path.join(ROOT, "app", "home"), exist_ok=True)
+    open(os.path.join(ROOT, "app", "home", "index.html"), "w").write(page)
+
+
 def build():
     header, footer = read("header.html"), read("footer.html")
     urls = []
@@ -215,6 +228,7 @@ def build():
             f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>LEAF Canada</title>'
             f'<meta http-equiv="refresh" content="0; url=../{new}"><link rel="canonical" href="{SITE}/{new}">'
             f'<meta name="robots" content="noindex"></head><body><a href="../{new}">Continue to LEAF Canada</a></body></html>\n')
+    build_app_home()
     open(os.path.join(ROOT, "assets", "site.css"), "w").write(read("site.css"))
     stamp = datetime.date.today().isoformat()
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(
