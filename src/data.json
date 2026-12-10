@@ -1,0 +1,250 @@
+{
+ "EVENTS": [
+  {
+   "date": "2026-12-13",
+   "time": "6:30 PM",
+   "title": "Christmas Outreach Dinner",
+   "place": "Gore Meadows Community Centre, 10150 The Gore Rd, Brampton, ON L6P 0A6",
+   "text": "Celebrate the joy, hope and love of Christmas! Dinner, games, carols, a Christmas play and more. Everyone is welcome, so bring your family and friends.",
+   "badge": "Sold Out",
+   "contacts": [
+    [
+     "Pastor Robin Wasti",
+     "647-708-6815"
+    ],
+    [
+     "Shamas Pervez",
+     "647-628-1740"
+    ]
+   ],
+   "poster": "assets/events/2026-christmas-outreach-dinner.jpg",
+   "iso": "2026-12-13T18:30:00-05:00"
+  },
+  {
+   "date": "2024-03-31",
+   "time": "4:00 – 7:00 PM",
+   "title": "Easter Worship Service",
+   "place": "1989 North Park Dr., Brampton",
+   "text": "Holy Week services: Palm Sunday, Good Friday and Easter."
+  },
+  {
+   "date": "2024-03-29",
+   "time": "2:00 – 5:00 PM",
+   "title": "Good Friday Worship Service",
+   "place": "1989 North Park Dr., Brampton",
+   "text": "Part of our Holy Week services."
+  },
+  {
+   "date": "2024-03-24",
+   "time": "4:00 – 7:00 PM",
+   "title": "Palm Sunday Worship Service",
+   "place": "1989 North Park Dr., Brampton",
+   "text": "Part of our Holy Week services."
+  },
+  {
+   "date": "2023-12-02",
+   "time": "6:30 PM",
+   "title": "2023 Outreach Christmas Dinner",
+   "place": "Galaxy Grand Convention Centre, 200 Advance Blvd, Brampton",
+   "text": "A community outreach dinner full of joy, happiness, games and fun."
+  },
+  {
+   "date": "2023-01-01",
+   "time": "4:00 – 7:00 PM",
+   "title": "New Year's Service",
+   "place": "1989 North Park Dr., Brampton",
+   "text": ""
+  },
+  {
+   "date": "2022-12-25",
+   "time": "4:00 – 7:00 PM",
+   "title": "Christmas Service",
+   "place": "1989 North Park Dr., Brampton",
+   "text": "Combined Christmas and New Year's services."
+  },
+  {
+   "date": "2022-12-10",
+   "time": "6:30 PM",
+   "title": "Christmas Outreach Dinner",
+   "place": "Galaxy Grand Convention Centre, 200 Advance Blvd, Brampton",
+   "text": "Carol singing, Santa Claus, a festive dinner, entertainment, games and gifts."
+  },
+  {
+   "date": "2022-10-16",
+   "time": "4:00 – 6:30 PM",
+   "title": "Guest Speaker: Professor Nazirullah",
+   "place": "Brampton Community Baptist Church, 1989 North Park Dr.",
+   "text": ""
+  }
+ ],
+ "MINISTRIES": [
+  {
+   "t": "Sunday Service",
+   "w": "Sundays · 4:00 PM",
+   "d": "A time of worship and hearing God's Word at Brampton Community Baptist Church.",
+   "img": "photo-1507692049790-de58290a4334",
+   "link": "#sunday-service"
+  },
+  {
+   "t": "Prayer Meetings",
+   "w": "Thursdays · 8:00 PM · Zoom",
+   "d": "A short devotion, congregational prayer and testimonies.",
+   "img": "photo-1437603568260-1950d3ca6eab",
+   "link": "#prayer-meetings"
+  },
+  {
+   "t": "Women's Ministry",
+   "w": "Led by Neena Wasti",
+   "d": "Fellowship, prayer and encouragement for the women of our church. Call Neena at 647-960-0371 to learn more.",
+   "img": "photo-1529070538774-1843cb3265df",
+   "link": "tel:6479600371",
+   "lbl": "Call Neena"
+  },
+  {
+   "t": "Children & Youth",
+   "w": "Sundays · at the church",
+   "d": "Sunday school with Bible lessons and crafts for children, and small Bible study groups for youth.",
+   "img": "photo-1588075592405-d3d4f0846961",
+   "link": "#children-youth"
+  },
+  {
+   "t": "Community Outreach",
+   "w": "Throughout the year",
+   "d": "We regularly take part in Gospel outreach events and distribute JESUS film DVDs. Come and join us!",
+   "img": "photo-1582213782179-e0d53f98f2ca",
+   "link": "#visit",
+   "lbl": "Get in Touch"
+  }
+ ],
+ "FAITH": [
+  [
+   "The Scriptures",
+   [
+    "The Holy Bible was written by men divinely inspired and is God’s revelation of Himself to man. It is a perfect treasure of divine instruction. It has God for its author, salvation for its end, and truth, without any mixture of error, for its matter. Therefore, all Scripture is totally true and trustworthy. It reveals the principles by which God judges us, and therefore is, and will remain to the end of the world the true center of Christian union, and the supreme standard by which all human conduct, creeds, and religious opinions should be tried. All Scripture is a testimony to Christ, who is Himself the focus of divine revelation."
+   ]
+  ],
+  [
+   "God",
+   [
+    "There is one and only one living and true God. …The eternal triune God reveals Himself to us as Father, Son and Holy Spirit, with distinct personal attributes, but without division of nature, essence, or being."
+   ]
+  ],
+  [
+   "God the Father",
+   [
+    "God as Father reigns with providential care over His universe, His creatures, and the flow of the stream of human history according to the purposes of His grace. …God is Father in truth to those who become children of God through faith in Jesus Christ."
+   ]
+  ],
+  [
+   "God the Son",
+   [
+    "Christ is the eternal Son of God. In His incarnation as Jesus Christ, He was conceived of the Holy Spirit and born of the virgin Mary. …He honored the divine law by His personal obedience, and in His substitutionary death on the cross, He made provision for the redemption of men from sin."
+   ]
+  ],
+  [
+   "God the Holy Spirit",
+   [
+    "The Holy Spirit is the Spirit of God, fully divine. …He exalts Christ. He convicts men of sin, of righteousness and of judgment. …He enlightens and empowers the believer and the church in worship, evangelism, and service."
+   ]
+  ],
+  [
+   "Man",
+   [
+    "Man is the special creation of God, in His own image. He created them male and female as the crowning work of His creation. …By his free choice man sinned against God and brought sin into the human race. … The sacredness of human personality is evident in that God created man in His own image, and in that Christ died for man; therefore every person of every race possesses dignity and is worthy of respect and Christian love."
+   ]
+  ],
+  [
+   "Salvation",
+   [
+    "Salvation involves the redemption of the whole man, and is offered freely to all who accept Jesus Christ as Lord and Savior, who by His own blood obtained eternal redemption for the believer. In its broadest sense salvation includes election, regeneration, justification, sanctification, and glorification."
+   ]
+  ],
+  [
+   "God's Purpose of Grace",
+   [
+    "Election is the gracious purpose of God, according to which He regenerates, justifies, sanctifies, and glorifies sinners. …All true believers endure to the end. Those whom God has accepted in Christ, and sanctified by His Spirit will never fall away from the state of grace, but shall persevere to the end."
+   ]
+  ],
+  [
+   "The Church",
+   [
+    "A New Testament church of the Lord Jesus Christ is an autonomous local congregation of baptized believers, associated by covenant in the faith and fellowship of the gospel, observing the two ordinances of Christ, governed by His laws, exercising the gifts, rights, and privileges invested in them by His Word, and seeking to extend the gospel to the ends of the earth. Each congregation operates under the Lordship of Christ through democratic processes. In such a congregation each member is responsible and accountable to Christ as Lord. Its scriptural officers are pastors and deacons. While both men and women are gifted for service in the church, the office of pastor is limited to men as qualified by Scripture."
+   ]
+  ],
+  [
+   "Baptism and the Lord's Supper",
+   [
+    "Christian baptism is the immersion of a believer in water. …It is an act of obedience symbolizing the believer’s faith in a crucified, buried, and risen Saviour, the believer’s death to sin, the burial of the old life, and the resurrection to walk in newness of life in Christ Jesus.",
+    "The Lord’s Supper is a symbolic act of obedience whereby members … memorialize the death of the Redeemer and anticipate His second coming."
+   ]
+  ],
+  [
+   "Evangelism and Missions",
+   [
+    "It is the duty and privilege of every follower of Christ and every church of the Lord Jesus Christ to endeavour to make disciples of all nations… to seek constantly to win the lost to Christ by verbal witness undergirded by a Christian lifestyle, and by other methods in harmony with the gospel of Christ."
+   ]
+  ],
+  [
+   "The Lord's Day",
+   [
+    "The first day of the week is the Lord’s Day. …It commemorates the resurrection of Christ from the dead and should be employed in exercises of worship and spiritual devotion."
+   ]
+  ],
+  [
+   "Last Things",
+   [
+    "God, in His own time and in His own way, will bring the world to its appropriate end. …Jesus Christ will return personally and visibly…the dead will be raised; and Christ will judge all men in righteousness. The unrighteous will be consigned to Hell. …The righteous… will receive their reward and will dwell forever in Heaven with the Lord."
+   ]
+  ],
+  [
+   "Education",
+   [
+    "The cause of education in the Kingdom of Christ is co-ordinate with the causes of missions and general benevolence … there should be a proper balance between academic freedom and academic responsibility. …The freedom of a teacher in a Christian school, college, or seminary is limited by the pre-eminence of Jesus Christ, by the authoritative nature of the Scriptures, and by the distinct purpose for which the school exists."
+   ]
+  ],
+  [
+   "Stewardship",
+   [
+    "God is the source of all blessings, temporal and spiritual; all that we have and are we owe to Him. Christians have a spiritual debtorship to the whole world, a holy trusteeship in the gospel, and a binding stewardship in their possessions. They are therefore under obligation to serve Him with their time, talents, and material possessions."
+   ]
+  ],
+  [
+   "Cooperation",
+   [
+    "Christ’s people should … organize such associations and conventions as may best secure cooperation for the great objects of the Kingdom of God. Such organizations have no authority over one another or over the churches. …Cooperation is desirable between the various Christian denominations."
+   ]
+  ],
+  [
+   "Religious Liberty",
+   [
+    "Church and state should be separate. The state owes to every church protection and full freedom in the pursuit of its spiritual ends. …A free church in a free state is the Christian ideal."
+   ]
+  ],
+  [
+   "Family, Marriage and Sexuality",
+   [
+    "God has ordained the family as the foundational institution of human society. It is composed of persons related to one another by marriage, blood or adoption.",
+    "Marriage is the uniting of one man and one woman in covenant commitment for a lifetime. … The husband and wife are of equal worth before God, since both are created in God’s image. A husband is to love his wife as Christ loved the church. He has the God-given responsibility to provide for, to protect, and to lead his family. A wife is to submit herself graciously to the servant leadership of her husband even as the church willingly submits to the headship of Christ. She, being in the image of God as is her husband and thus equal to him, has the God-given responsibility to respect her husband and to serve as his helper in managing the household and nurturing the next generation… Children, from the moment of conception, are a blessing and heritage from the Lord. Parents are to demonstrate to their children God’s pattern for marriage.",
+    "We believe that God has commanded that no intimate sexual activity be engaged in outside of a marriage between a man and a woman (Genesis 2:24; 19:5, 13; 26:8-9; Leviticus 18:1-30; Romans 1:26-29; 1 Corinthians 5:1; 6:9; 1 Thessalonians 4:1-8; Hebrews 13:4)."
+   ]
+  ],
+  [
+   "Sanctity of Human Life",
+   [
+    "We believe that human life begins at conception and that the unborn child is a living human being. Abortion constitutes the unjustified taking of human life. We reject any teaching that abortions of pregnancies due to rape, incest, birth defects, gender selection, birth or population control, or the mental well-being of the mother are acceptable (Job 3:16; Psalms 51:5; 139:14-16; Isaiah 44:24; 49:1, 5; Jeremiah 1:5; 20:15-18; Luke 1:44)."
+   ]
+  ],
+  [
+   "Social Justice",
+   [
+    "We believe that since He is holy, righteous, and just, God requires those who bear His image to live justly in the world. This includes showing appropriate respect to every person and giving to each one what he or she is due. We affirm that societies must establish laws to correct injustices that have been imposed through cultural prejudice.",
+    "We believe that true justice can never be culturally defined or that standards of justice that are merely socially constructed can be imposed with the same authority as those that are derived from Scripture. Relativism, socially-constructed standards of truth or morality, and notions of virtue and vice that are constantly in flux cannot result in authentic justice. (Genesis 18:19; Isaiah 61:8; Micah 6:8; Matthew 5:17-19; Romans 3:31)."
+   ]
+  ]
+ ],
+ "ZOOM_MSG": {
+  "sunday": "Hello LEAF Canada! I would like to join the Sunday Worship Service (4:00 PM) on Zoom. Could you please send me the Zoom link? Thank you and God bless!",
+  "prayer": "Hello LEAF Canada! I would like to join the Thursday Prayer Meeting (8:00 PM) on Zoom. Could you please send me the Zoom link? Thank you and God bless!"
+ },
+ "WHATSAPP": "16477086815"
+}

@@ -1,0 +1,132 @@
+
+/* VOICE warm, welcoming church. IDEA the maple leaf in the logo, greens throughout.
+   PICTURE full-bleed photo heroes tinted green. COLOUR the Wix greens: #1C6D17 lead, #DBEFC2 mint, #88C638 lime.
+   TYPE Krona One (stands in for Wix's Lulo Clean) in caps for titles, Nunito Sans (for Avenir/Helvetica) for text.
+   LAYOUT sticky green nav, one page per hash, bands that alternate mint and white, dark forest footer. */
+:root{--g:#1C6D17;--mint:#DBEFC2;--sage:#AFBF9B;--olive:#5B8425;--forest:#2D4213;--lime:#88C638;--ink:#1f2a17;--bg:#fff;--soft:#f4f9ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Krona One","Arial Black",sans-serif;text-transform:uppercase;font-weight:400;line-height:1.15;margin:0 0 .5em;text-wrap:balance;color:var(--g)}
+h1{font-size:clamp(30px,6vw,64px);letter-spacing:.02em}
+h2{font-size:clamp(24px,3.4vw,38px)}
+h3{font-size:clamp(16px,1.6vw,19px)}
+p{margin:0 0 1em}
+a{color:var(--g)}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+.mint{background:var(--mint)}
+.soft{background:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:46px;padding:0 24px;border-radius:999px;background:var(--g);color:#fff;font-weight:800;text-decoration:none;letter-spacing:.02em;border:2px solid var(--g);transition:background .2s,color .2s}
+.btn:hover{background:var(--forest);border-color:var(--forest)}
+.btn.ghost{background:transparent;color:var(--mint);border-color:var(--mint)}
+.btn.ghost:hover{background:var(--mint);color:var(--g)}
+.btn.line{background:transparent;color:var(--g)}
+.btn.line:hover{background:var(--g);color:#fff}
+.photo{background:linear-gradient(135deg,var(--olive),var(--g)) center/cover;position:relative;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;color:transparent}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.page{display:none}.page.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+
+header{position:sticky;top:0;z-index:20;background:var(--g);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.bar{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px);max-width:1280px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;margin-right:auto}
+.brand img{width:46px;height:46px;background:#fff;border-radius:50%;padding:5px}
+.brand b{font-family:"Krona One",sans-serif;font-weight:400;font-size:15px;letter-spacing:.04em}
+.brand small{display:block;font-size:12px;opacity:.85;font-weight:400}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap}
+nav a{display:block;padding:10px 12px;color:#fff;text-decoration:none;font-weight:700;font-size:15px;border-radius:8px}
+nav a:hover,nav a[aria-current]{background:rgba(219,239,194,.18);color:var(--mint)}
+.dd{position:relative}
+.dd ul{display:none;position:absolute;top:100%;left:0;background:var(--forest);border-radius:10px;padding:6px;min-width:200px;flex-direction:column;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.dd:hover ul,.dd:focus-within ul{display:flex}
+#menu{display:none;background:none;border:2px solid var(--mint);color:var(--mint);border-radius:8px;height:44px;padding:0 14px;font:800 15px "Nunito Sans",sans-serif;cursor:pointer}
+@media(max-width:900px){#menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--g);padding:8px 16px 16px}nav.open{display:block}nav ul{flex-direction:column}.dd ul{display:flex;position:static;background:none;box-shadow:none;padding:0 0 0 14px}.brand small{display:none}}
+
+
+.hero{position:relative;min-height:min(78vh,680px);display:grid;align-items:center;color:#fff}
+.hero .photo{position:absolute;inset:0}
+.hero .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,60,15,.88) 0%,rgba(28,70,20,.6) 55%,rgba(28,70,20,.25) 100%)}
+.hero .in{position:relative;padding:clamp(48px,8vw,110px) max(5vw,18px);max-width:1180px;margin:0 auto;width:100%}
+.hero h1{color:var(--mint);max-width:14ch}
+.hero .eyebrow{font-family:"Krona One",sans-serif;font-size:clamp(15px,2vw,22px);color:var(--mint);margin-bottom:.6em}
+.hero p{max-width:52ch;font-size:clamp(17px,1.6vw,20px)}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero.small{min-height:auto}.hero.small h1{max-width:none;font-size:clamp(28px,5vw,52px);margin:0}
+.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:34px;max-width:580px}
+.times div{background:rgba(219,239,194,.14);border:1px solid rgba(219,239,194,.4);border-radius:14px;padding:14px 18px;backdrop-filter:blur(2px)}
+.times b{display:block;font-size:22px;color:#fff;white-space:nowrap}
+.times span{color:var(--mint);font-size:15px}
+
+
+  .split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+  .split .photo{aspect-ratio:4/3;border-radius:20px}
+  @media(max-width:760px){.split{grid-template-columns:1fr}}
+  .card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 24px rgba(28,109,23,.12);display:flex;flex-direction:column}
+  .card .photo{aspect-ratio:3/2}
+  .card .body{padding:22px 22px 26px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card .when{font-weight:800;color:var(--olive)}
+  .card .btn{margin-top:auto;align-self:flex-start}
+  
+
+  .live{background:var(--g);color:#fff}
+  .live h2{color:var(--mint)}
+  .live .split .photo{aspect-ratio:16/10}
+  .verse{background:var(--forest);color:var(--mint);text-align:center}
+  .verse blockquote{margin:0 auto 26px;max-width:30ch;font:800 clamp(22px,3vw,34px)/1.35 "Nunito Sans",sans-serif;text-wrap:balance}
+  .verse cite{display:block;font-style:normal;font-weight:400;font-size:17px;margin-top:12px;opacity:.85}
+  
+
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:26px}
+.person{background:#fff;border-radius:16px;padding:22px;border-top:5px solid var(--lime);box-shadow:0 4px 16px rgba(28,109,23,.08)}
+.person b{display:block;font-size:19px}
+.person em{font-style:normal;color:var(--olive);font-weight:700;display:block;margin-bottom:8px}
+.person a{display:block;text-decoration:none;font-size:15px;overflow-wrap:anywhere}
+details{background:#fff;border-radius:12px;margin-bottom:10px;border:1px solid var(--sage)}
+summary{cursor:pointer;padding:14px 18px;font-weight:800;min-height:44px;list-style-position:inside}
+details p{padding:0 18px 4px}
+
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:8px 0 30px}
+.facts div{background:var(--mint);border-radius:14px;padding:16px 18px}
+.facts b{display:block;color:var(--g);font-size:20px}
+.insta{display:inline-flex;align-items:center;gap:14px;padding:14px 22px;border-radius:16px;color:#fff;text-decoration:none;background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);box-shadow:0 6px 18px rgba(188,24,136,.25);margin-bottom:8px;line-height:1.35}.insta:hover{filter:brightness(1.08)}
+.list{padding-left:1.2em}.list li{margin-bottom:.6em}
+
+
+.ev{display:grid;grid-template-columns:92px 1fr;gap:20px;background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(28,109,23,.08);margin-bottom:14px;align-items:start}
+.ev .d{background:var(--g);color:var(--mint);border-radius:12px;text-align:center;padding:10px 4px;font-family:"Krona One",sans-serif;line-height:1.2}
+.ev .d b{display:block;font-size:26px;font-weight:400}.ev .d span{font-size:13px;text-transform:uppercase}
+.ev h3{margin-bottom:.3em}.ev .meta{color:var(--olive);font-weight:700;font-size:15px}
+.ev.past .d{background:var(--sage);color:var(--forest)}
+.ev.big{grid-template-columns:92px 1fr 220px}
+.poster img{width:100%;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.badge{display:inline-block;vertical-align:middle;background:#b3261e;color:#fff;font:800 12px/1 "Nunito Sans",sans-serif;padding:6px 10px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase;margin-left:6px}
+.who{margin:.6em 0 0;font-size:15px}.who a{white-space:nowrap}
+@media(max-width:760px){.ev.big{grid-template-columns:70px 1fr}.ev.big .poster{grid-column:1/-1;max-width:360px}}
+.empty{background:#fff;border:2px dashed var(--sage);border-radius:16px;padding:26px;text-align:center}
+@media(max-width:480px){.ev{grid-template-columns:70px 1fr;gap:14px}.ev .d b{font-size:20px}}
+
+
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:26px}
+.way{background:#fff;border-radius:16px;padding:24px;border-left:6px solid var(--lime);box-shadow:0 4px 16px rgba(28,109,23,.08)}
+.way.soon{border-left-color:var(--sage);opacity:.8}
+.copy{margin-top:10px;font:inherit;font-weight:800;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--g);background:#fff;color:var(--g);cursor:pointer}
+.steps{margin:16px 0 0;padding-left:1.3em;font-size:16px}.steps li{margin-bottom:.35em}
+.email{font-weight:800;font-size:18px;overflow-wrap:anywhere;color:var(--g)}
+
+.map{border-radius:20px;overflow:hidden;background:var(--mint);aspect-ratio:16/7;min-height:320px;box-shadow:0 6px 24px rgba(28,109,23,.12)}.map iframe{width:100%;height:100%;border:0;display:block}
+
+footer{background:var(--forest);color:var(--mint);padding:clamp(36px,5vw,60px) max(5vw,18px) 28px}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px;max-width:1180px;margin:0 auto}
+footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}
+footer h3{color:#fff;font-size:15px}
+footer .logo{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+footer .logo img{width:60px;height:60px;background:#fff;border-radius:50%;padding:6px}
+footer .fine{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px solid rgba(219,239,194,.25);font-size:14px;opacity:.8}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr}}
+
+.ev.past .up-only{display:none}
