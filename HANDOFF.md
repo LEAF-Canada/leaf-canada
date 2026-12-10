@@ -15,7 +15,11 @@ Give this file to Claude (upload it to a Claude Project) so any Claude account c
   - `src/data.json` – **events**, ministries list, Statement of Faith, and the WhatsApp messages for Zoom requests
   - `src/header.html`, `src/footer.html`, `src/site.css` – menu, footer and styles shared by every page
 - When a file in `src/` changes on GitHub, a GitHub Action runs `build.py` and rebuilds every page within about a minute. **Never edit the built `index.html` files directly** – they get overwritten.
-- Page addresses match the old Wix site: /about-us/, /events/, /our-ministries/, /sunday-service/, /prayer-meetings/, /children-youth/, /donate/, /visit-us/ (old /youth-ministry/ forwards to /children-youth/).
+- Page addresses match the old Wix site: /about-us/, /events/, /our-ministries/, /sunday-service/, /prayer-meetings/, /children-youth/, /donate/, /visit-us/, /app/ (old /youth-ministry/ forwards to /children-youth/).
+
+## The app
+- The site is an installable web app (no app store). People install it from **/app/** (Android: Install button; iPhone: Safari → Share → Add to Home Screen).
+- Files: `manifest.webmanifest` (name, colours, icons), `sw.js` (offline support), icons in `assets/icon-*.png`. The app always shows the latest website content, so there is nothing to update separately.
 
 ## How to make a change (works with a free Claude account)
 1. Ask Claude for the change, e.g. "Add an Easter service on April 5, 2027 at 4 PM to the events."
