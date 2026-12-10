@@ -20,7 +20,7 @@ IMG = "https://images.unsplash.com/{}?auto=format&fit=crop&w={}&q=70"
 # id -> (folder, title, description)
 PAGES = {
     "home": ("", "LEAF Canada | South Asian Church in Brampton – Urdu, Punjabi & English",
-             "LEAF Canada is a South Asian (desi) evangelical church in Brampton, Ontario for Pakistani, Indian and all South Asian Christians. Worship in Urdu, Punjabi and English, Sundays at 4:00 PM."),
+             "LEAF Canada is a South Asian (Desi) evangelical church in Brampton, Ontario for Pakistani, Indian and all South Asian Christians. Worship in Urdu, Punjabi and English, Sundays at 4:00 PM."),
     "about": ("about-us/", "About Us | LEAF Canada – Pakistani & Indian Christian Church in Brampton",
               "Meet the pastors and leaders of LEAF Canada, a South Asian evangelical church in Brampton, and read our Statement of Faith."),
     "events": ("events/", "Events | LEAF Canada Church, Brampton",
