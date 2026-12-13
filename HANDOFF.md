@@ -9,6 +9,11 @@ Give this file to Claude (upload it to a Claude Project) so any Claude account c
 - **Church email:** Microsoft 365 / Outlook. Its DNS records live in GoDaddy — never delete the MX, TXT, autodiscover, selector1/selector2 or _dmarc records.
 - **Google:** Business Profile and Search Console are tied to leafcanada.org. Sitemap: www.leafcanada.org/sitemap.xml
 
+## Statistics
+- **Google Analytics** ID `G-CK186SBEZ9` (set in `build.py` as `GA_ID`). Reports at analytics.google.com.
+- Button clicks are counted as events: `get_directions`, `zoom_link_request`, `phone_call`, `email_click`, `whatsapp_click`, `social_click`, `copy_donation_email`, `app_install_click`, `app_installed`, `view_event_poster`, `quick_link`, `plan_visit_click`, `faq_open`.
+- Privacy page at /privacy/ explains this. Home page has a FAQ (in `src/data.json` under "FAQ") that Google can show in search results.
+
 ## How the site is built
 - Content lives in the **`src/`** folder. The pages people see are built from it automatically.
   - `src/pages/home.html`, `about.html`, `events.html`, `ministries.html`, `sunday-service.html`, `prayer-meetings.html`, `children-youth.html`, `donate.html`, `visit.html` – each page's content
