@@ -40,6 +40,8 @@ PAGES = {
 }
 PAGES["app"] = ("app/", "Get the LEAF Canada App | LEAF Canada, Brampton",
                  "Add LEAF Canada to your phone's home screen for quick access to service times, events, giving and directions. Free, with no app store needed.")
+PAGES["privacy"] = ("privacy/", "Privacy | LEAF Canada", "How the LEAF Canada website uses Google Analytics to count visits, and how to opt out.")
+GA_ID = "G-CK186SBEZ9"
 # Old pages that now live elsewhere
 REDIRECTS = {"youth-ministry/": "children-youth/"}
 
@@ -85,6 +87,8 @@ def render_dynamic(body):
         f'<article class="card"><div class="photo"><img src="{IMG.format(m["img"], 800)}" alt="" loading="lazy"></div><div class="body">'
         f'<h3>{e(m["t"])}</h3><div class="when">{e(m["w"])}</div><p>{e(m["d"])}</p>'
         f'<a class="btn line" href="{e(m["link"])}">{e(m.get("lbl", "Read More"))}</a></div></article>' for m in data["MINISTRIES"]) + "</div>")
+    body = body.replace('<div id="faq"></div>', '<div id="faq">' + "".join(
+        f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in data.get("FAQ", [])) + "</div>")
     body = body.replace('<div id="faith"></div>', '<div id="faith">' + "".join(
         f'<details><summary>{e(h)}</summary>' + "".join(f"<p>{e(p)}</p>" for p in ps) + "</details>" for h, ps in data["FAITH"]) + "</div>")
     # Zoom request buttons -> WhatsApp with a prepared message
@@ -116,6 +120,9 @@ def schema(pid):
                   "location": {"@type": "Place", "name": "Brampton Community Baptist Church", "address": f'{ADDR["street"]}, {ADDR["city"]}, {ADDR["prov"]} {ADDR["postal"]}'}},
     }
     out = [church]
+    if pid == "home" and data.get("FAQ"):
+        out.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in data["FAQ"]]})
     if pid in ("events", "home"):
         for ev in data["EVENTS"]:
             if ev["date"] >= today and ev.get("iso"):
@@ -154,6 +161,8 @@ LAYOUT = """<!DOCTYPE html>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="LEAF Canada">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{ga}");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Nunito+Sans:wght@300;400;700;800&display=swap">
 <link rel="stylesheet" href="{R}assets/site.css?v={cssv}">
@@ -185,6 +194,22 @@ let deferred=null;addEventListener("beforeinstallprompt",ev=>{{ev.preventDefault
 const ib=document.getElementById("install");
 if(ib)ib.addEventListener("click",async()=>{{if(deferred){{deferred.prompt();await deferred.userChoice;deferred=null}}else document.getElementById("install-help").hidden=false}});
 if(matchMedia("(display-mode: standalone)").matches||navigator.standalone){{const i=document.getElementById("installed");if(i)i.hidden=false;document.querySelectorAll(".appbtn").forEach(a=>a.closest("p").hidden=true)}}
+const track=(n,p)=>{{try{{gtag("event",n,p||{{}})}}catch(e){{}}}};
+document.addEventListener("click",ev=>{{const a=ev.target.closest("a,button");if(!a)return;const h=a.getAttribute("href")||"",label=(a.textContent||"").trim().slice(0,60),page=location.pathname;
+  if(a.dataset.zoom)track("zoom_link_request",{{service:a.dataset.zoom,page}});
+  else if(/google\\.com\\/maps/.test(h))track("get_directions",{{label,page}});
+  else if(h.startsWith("tel:"))track("phone_call",{{number:h.slice(4),page}});
+  else if(h.startsWith("mailto:"))track("email_click",{{page}});
+  else if(/wa\\.me/.test(h))track("whatsapp_click",{{page}});
+  else if(/instagram\\.com/.test(h))track("social_click",{{network:"instagram",page}});
+  else if(/facebook\\.com/.test(h))track("social_click",{{network:"facebook",page}});
+  else if(a.classList.contains("copy"))track("copy_donation_email",{{page}});
+  else if(a.id==="install")track("app_install_click",{{page}});
+  else if(a.classList.contains("poster"))track("view_event_poster",{{label:a.querySelector("img")?.alt||"",page}});
+  else if(a.closest(".times"))track("quick_link",{{label,page}});
+  else if(a.classList.contains("cta"))track("plan_visit_click",{{page}});}},true);
+addEventListener("appinstalled",()=>track("app_installed"));
+document.querySelectorAll("#faq details").forEach(d=>d.addEventListener("toggle",()=>{{if(d.open)track("faq_open",{{question:d.querySelector("summary").textContent}})}}));
 {extra}
 }}
 </script>
@@ -218,7 +243,7 @@ def build():
     for pid, (folder, title, desc) in PAGES.items():
         R = "../" if folder else ""
         body = render_dynamic(read(f"pages/{pid}.html"))
-        page = LAYOUT.format(cssv=CSSV, title=e(title), desc=e(desc), url=SITE + "/" + folder, site=SITE, R=R, pid=pid,
+        page = LAYOUT.format(ga=GA_ID, cssv=CSSV, title=e(title), desc=e(desc), url=SITE + "/" + folder, site=SITE, R=R, pid=pid,
                              schema=schema(pid), header=header, body=body, footer=footer,
                              extra=HASH_FWD if pid == "home" else "")
         page = links(page, R)

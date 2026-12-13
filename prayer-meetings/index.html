@@ -23,6 +23,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="LEAF Canada">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CK186SBEZ9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-CK186SBEZ9");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Nunito+Sans:wght@300;400;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=4919e633">
@@ -110,7 +112,7 @@
       </ul>
     </div>
   </div>
-  <div class="fine">© <span id="yr"></span> Life Eternal Asian Fellowship Canada (LEAF Canada)</div>
+  <div class="fine">© <span id="yr"></span> Life Eternal Asian Fellowship Canada (LEAF Canada) · <a href="../privacy/">Privacy</a></div>
 </footer>
 <script>
 {
@@ -130,6 +132,22 @@ let deferred=null;addEventListener("beforeinstallprompt",ev=>{ev.preventDefault(
 const ib=document.getElementById("install");
 if(ib)ib.addEventListener("click",async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else document.getElementById("install-help").hidden=false});
 if(matchMedia("(display-mode: standalone)").matches||navigator.standalone){const i=document.getElementById("installed");if(i)i.hidden=false;document.querySelectorAll(".appbtn").forEach(a=>a.closest("p").hidden=true)}
+const track=(n,p)=>{try{gtag("event",n,p||{})}catch(e){}};
+document.addEventListener("click",ev=>{const a=ev.target.closest("a,button");if(!a)return;const h=a.getAttribute("href")||"",label=(a.textContent||"").trim().slice(0,60),page=location.pathname;
+  if(a.dataset.zoom)track("zoom_link_request",{service:a.dataset.zoom,page});
+  else if(/google\.com\/maps/.test(h))track("get_directions",{label,page});
+  else if(h.startsWith("tel:"))track("phone_call",{number:h.slice(4),page});
+  else if(h.startsWith("mailto:"))track("email_click",{page});
+  else if(/wa\.me/.test(h))track("whatsapp_click",{page});
+  else if(/instagram\.com/.test(h))track("social_click",{network:"instagram",page});
+  else if(/facebook\.com/.test(h))track("social_click",{network:"facebook",page});
+  else if(a.classList.contains("copy"))track("copy_donation_email",{page});
+  else if(a.id==="install")track("app_install_click",{page});
+  else if(a.classList.contains("poster"))track("view_event_poster",{label:a.querySelector("img")?.alt||"",page});
+  else if(a.closest(".times"))track("quick_link",{label,page});
+  else if(a.classList.contains("cta"))track("plan_visit_click",{page});},true);
+addEventListener("appinstalled",()=>track("app_installed"));
+document.querySelectorAll("#faq details").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)track("faq_open",{question:d.querySelector("summary").textContent})}));
 
 }
 </script>

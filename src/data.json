@@ -276,5 +276,35 @@
   "sunday": "Hello LEAF Canada! I would like to join the Sunday Worship Service (4:00 PM) on Zoom. Could you please send me the Zoom link? Thank you and God bless!",
   "prayer": "Hello LEAF Canada! I would like to join the Thursday Prayer Meeting (8:00 PM) on Zoom. Could you please send me the Zoom link? Thank you and God bless!"
  },
- "WHATSAPP": "16477086815"
+ "WHATSAPP": "16477086815",
+ "FAQ": [
+  [
+   "Is there an Urdu or Punjabi church in Brampton?",
+   "Yes. LEAF Canada (Life Eternal Asian Fellowship Canada) is a South Asian evangelical church in Brampton that worships in Urdu, Punjabi and English every Sunday at 4:00 PM."
+  ],
+  [
+   "What time is the Sunday service?",
+   "Our worship service is every Sunday at 4:00 PM. We also hold a prayer meeting on Zoom every Thursday at 8:00 PM."
+  ],
+  [
+   "Where do you meet?",
+   "We meet in the Main Sanctuary of Brampton Community Baptist Church, 1989 North Park Dr., Brampton, ON L6S 5X5."
+  ],
+  [
+   "Do I need to speak Urdu or Punjabi?",
+   "No. We worship in Urdu, Punjabi and English, and our youth lead English worship music. Everyone is welcome."
+  ],
+  [
+   "Is there something for children and youth?",
+   "Yes. Children attend Sunday school during the service, and youth meet in small Bible study groups. All activities take place at the church."
+  ],
+  [
+   "Can I join online?",
+   "Yes. Our Sunday service and Thursday prayer meeting are available on Zoom. Send us a WhatsApp message at 647-708-6815 and we will share the link."
+  ],
+  [
+   "What kind of church is LEAF Canada?",
+   "We are an evangelical church associated with the Southern Baptist Convention, welcoming Pakistani, Indian and all South Asian Christians, as well as people of every background."
+  ]
+ ]
 }
