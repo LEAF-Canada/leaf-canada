@@ -51,6 +51,10 @@ PAGES["ur-visit"] = ("ur/visit-us/", "تشریف لائیں | LEAF Canada – 19
 UR_PAIR = {"home": "ur-home", "sunday-service": "ur-sunday-service", "visit": "ur-visit"}
 EN_PAIR = {v: k for k, v in UR_PAIR.items()}
 GA_ID = "G-CK186SBEZ9"
+YT_CHANNEL = "UCfeJwE07gi8BBLKZIKp2q4w"          # LEAF Canada YouTube channel ID
+YT_URL = "https://www.youtube.com/@LeafCanada-371/streams"
+PAGES["live"] = ("live/", "Watch Live | LEAF Canada Sunday Service Live Stream",
+                 "Watch the LEAF Canada Sunday service live online every Sunday at 4:00 PM, and watch past services in Urdu, Punjabi and English.")
 PRAYER_EMAIL = "robinwasti@leafcanada.org"   # prayer request form sends here
 REVIEW_URL = "https://g.page/r/CT5xg1egYN2jEBM/review"
 PAGES["prayer-request"] = ("prayer-request/", "Prayer Request | LEAF Canada Church, Brampton",
@@ -177,6 +181,7 @@ def render_dynamic(body):
             datetime.datetime(th.year, th.month, th.day, 20), datetime.datetime(th.year, th.month, th.day, 21),
             "Online (Zoom)", "Weekly prayer meeting on Zoom. Message us on WhatsApp at 647-708-6815 for the link.", "FREQ=WEEKLY;BYDAY=TH", cls="btn line"))
     body = body.replace('<div class="band verse" id="verse">', '<script type="application/json" id="verses">' + json.dumps(data.get("VERSES", {}), ensure_ascii=False).replace("</", "<\\/") + '</script>\n  <div class="band verse" id="verse">')
+    body = body.replace("{{YT_URL}}", YT_URL).replace("{{YT_PLAYLIST}}", "UULV" + YT_CHANNEL[2:]).replace("{{YT_CHANNEL}}", YT_CHANNEL)
     body = body.replace("{{PRAYER_EMAIL}}", PRAYER_EMAIL).replace("{{REVIEW_URL}}", REVIEW_URL)
     body = body.replace('<div id="faq"></div>', '<div id="faq">' + "".join(
         f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in data.get("FAQ", [])) + "</div>")
@@ -307,6 +312,16 @@ if(/[?&]sent=1/.test(location.search)&&document.getElementById("sent")){{documen
 const pf=document.getElementById("prayer-form");if(pf)pf.addEventListener("submit",()=>track("prayer_request_submit"));
 addEventListener("appinstalled",()=>track("app_installed"));
 document.querySelectorAll("#faq details").forEach(d=>d.addEventListener("toggle",()=>{{if(d.open)track("faq_open",{{question:d.querySelector("summary").textContent}})}}));
+// ---- live service window: Sundays 3:45-6:30 PM Toronto time ----
+(()=>{{const tz=new Date(new Date().toLocaleString("en-US",{{timeZone:"America/Toronto"}}));const mins=tz.getHours()*60+tz.getMinutes();
+const live=tz.getDay()===0&&mins>=225+720&&mins<=390+720;if(live)document.documentElement.classList.add("is-live");
+const lp=document.getElementById("live-player");if(!lp)return;
+const show=()=>{{document.getElementById("live-frame").src="https://www.youtube.com/embed/live_stream?channel={yt}&autoplay=1&mute=1";lp.hidden=false;document.getElementById("offair").hidden=true;
+  document.getElementById("live-text").textContent=live?"We're live now — welcome!":"Showing our live stream (if we're not live yet, check back at 4:00 PM)";track("watch_live",{{live}})}};
+if(live)show();document.getElementById("check-live").addEventListener("click",show);
+const cd=document.getElementById("countdown");const upd=()=>{{const t=new Date(new Date().toLocaleString("en-US",{{timeZone:"America/Toronto"}}));const n=new Date(t);n.setHours(16,0,0,0);n.setDate(n.getDate()+((7-n.getDay())%7));if(n<=t)n.setDate(n.getDate()+7);
+  const s=Math.floor((n-t)/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);cd.innerHTML=`<span>Next service in</span><b>${{d}}d ${{h}}h ${{m}}m</b><span>Sunday, 4:00 PM</span>`}};upd();setInterval(upd,30000);
+}})();
 // ---- seasonal theme + verse of the week ----
 (()=>{{const vj=document.getElementById("verses");const V=vj?JSON.parse(vj.textContent):null;
 const now=new Date(),y=now.getFullYear(),md=(now.getMonth()+1)*100+now.getDate(),day=d=>Math.floor(d/864e5);
@@ -383,7 +398,7 @@ def build():
             alts = (f'<link rel="alternate" hreflang="en-CA" href="{SITE}/{en_f}">\n<link rel="alternate" hreflang="ur" href="{SITE}/{ur_f}">\n'
                     f'<link rel="alternate" hreflang="x-default" href="{SITE}/{en_f}">')
         body = render_dynamic(read(f"ur/pages/{pid}.html" if ur else f"pages/{pid}.html"))
-        page = LAYOUT.format(ga=GA_ID, cssv=CSSV, title=e(title), desc=e(desc), url=SITE + "/" + folder, site=SITE, R=R, pid=pid,
+        page = LAYOUT.format(yt=YT_CHANNEL, ga=GA_ID, cssv=CSSV, title=e(title), desc=e(desc), url=SITE + "/" + folder, site=SITE, R=R, pid=pid,
                              schema=schema(pid), header=(ur_header if ur else header).replace("{{LANG_LINK}}", lang_link), body=body, footer=(ur_footer if ur else footer),
                              lang="ur" if ur else "en-CA", dir="rtl" if ur else "ltr", locale="ur_PK" if ur else "en_CA", alts=alts,
                              urfont="&family=Noto+Nastaliq+Urdu:wght@400;700" if ur else "", langfont="" if ur else '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@700&text=%D8%A7%D8%B1%D8%AF%D9%88&display=swap">',

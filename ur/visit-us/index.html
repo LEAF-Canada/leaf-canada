@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Nunito+Sans:wght@300;400;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap">
 
-<link rel="stylesheet" href="../../assets/site.css?v=8a91cfab">
+<link rel="stylesheet" href="../../assets/site.css?v=66b7e0bd">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Church", "@id": "https://www.leafcanada.org/#church", "name": "Life Eternal Asian Fellowship Canada", "alternateName": ["LEAF Canada", "Life Eternal Asian Fellowship of Canada"], "description": "LEAF Canada is a South Asian (Desi) evangelical church in Brampton, Ontario for Pakistani, Indian and all South Asian Christians. Worship in Urdu, Punjabi and English, Sundays at 4:00 PM.", "url": "https://www.leafcanada.org/", "logo": "https://www.leafcanada.org/assets/logo.png", "image": "https://www.leafcanada.org/assets/share.png", "telephone": "+1-647-708-6815", "email": "robinwasti@leafcanada.org", "address": {"@type": "PostalAddress", "streetAddress": "1989 North Park Dr.", "addressLocality": "Brampton", "addressRegion": "ON", "postalCode": "L6S 5X5", "addressCountry": "CA"}, "areaServed": ["Brampton", "Peel Region", "Greater Toronto Area"], "knowsLanguage": ["ur", "pa", "en"], "sameAs": ["https://www.facebook.com/people/LEAF-Canada/100076973430224/", "https://www.instagram.com/leaf.youth/"], "event": {"@type": "Event", "name": "Sunday Worship Service", "description": "Weekly worship in Urdu, Punjabi and English", "eventSchedule": {"@type": "Schedule", "byDay": "https://schema.org/Sunday", "startTime": "16:00", "repeatFrequency": "P1W", "scheduleTimezone": "America/Toronto"}, "location": {"@type": "Place", "name": "Brampton Community Baptist Church", "address": "1989 North Park Dr., Brampton, ON L6S 5X5"}}}</script>
 </head>
 <body>
@@ -51,6 +51,7 @@
             <li><a href="../../children-youth/">بچے اور نوجوان</a></li>
           </ul>
         </li>
+        <li><a class="livelink" href="../../live/">براہِ راست دیکھیں</a></li>
         <li><a href="../../donate/">عطیہ دیں</a></li>
         <li><a class="cta" href="../../ur/visit-us/">تشریف لائیں</a></li>
       </ul>
@@ -164,6 +165,16 @@ if(/[?&]sent=1/.test(location.search)&&document.getElementById("sent")){document
 const pf=document.getElementById("prayer-form");if(pf)pf.addEventListener("submit",()=>track("prayer_request_submit"));
 addEventListener("appinstalled",()=>track("app_installed"));
 document.querySelectorAll("#faq details").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)track("faq_open",{question:d.querySelector("summary").textContent})}));
+// ---- live service window: Sundays 3:45-6:30 PM Toronto time ----
+(()=>{const tz=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Toronto"}));const mins=tz.getHours()*60+tz.getMinutes();
+const live=tz.getDay()===0&&mins>=225+720&&mins<=390+720;if(live)document.documentElement.classList.add("is-live");
+const lp=document.getElementById("live-player");if(!lp)return;
+const show=()=>{document.getElementById("live-frame").src="https://www.youtube.com/embed/live_stream?channel=UCfeJwE07gi8BBLKZIKp2q4w&autoplay=1&mute=1";lp.hidden=false;document.getElementById("offair").hidden=true;
+  document.getElementById("live-text").textContent=live?"We're live now — welcome!":"Showing our live stream (if we're not live yet, check back at 4:00 PM)";track("watch_live",{live})};
+if(live)show();document.getElementById("check-live").addEventListener("click",show);
+const cd=document.getElementById("countdown");const upd=()=>{const t=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Toronto"}));const n=new Date(t);n.setHours(16,0,0,0);n.setDate(n.getDate()+((7-n.getDay())%7));if(n<=t)n.setDate(n.getDate()+7);
+  const s=Math.floor((n-t)/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);cd.innerHTML=`<span>Next service in</span><b>${d}d ${h}h ${m}m</b><span>Sunday, 4:00 PM</span>`};upd();setInterval(upd,30000);
+})();
 // ---- seasonal theme + verse of the week ----
 (()=>{const vj=document.getElementById("verses");const V=vj?JSON.parse(vj.textContent):null;
 const now=new Date(),y=now.getFullYear(),md=(now.getMonth()+1)*100+now.getDate(),day=d=>Math.floor(d/864e5);

@@ -227,3 +227,18 @@ html[dir=rtl] .list,html[dir=rtl] .steps{padding-left:0;padding-right:1.2em}
 html[dir=rtl] .calmenu{left:auto;right:0}
 html[dir=rtl] .dd ul{left:auto;right:0}
 html[dir=rtl] .ev .meta,html[dir=rtl] .ev h3,html[dir=rtl] .ev p{direction:ltr;text-align:right}
+
+/* watch live */
+.player{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.livestat{display:inline-flex;align-items:center;gap:10px;font-weight:800;margin-bottom:16px;padding:8px 16px;border-radius:999px;background:var(--band);color:var(--tx)}
+.livestat .dot{width:10px;height:10px;border-radius:50%;background:var(--sage)}
+.is-live .livestat{background:#b3261e;color:#fff}.is-live .livestat .dot{background:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.offair{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,36px)}
+.count{text-align:center;background:var(--g);color:var(--mint);border-radius:18px;padding:22px}
+.count span{display:block;font-size:15px}.count b{display:block;font-family:"Krona One",sans-serif;font-weight:400;font-size:clamp(24px,3vw,34px);color:#fff;margin:6px 0;white-space:nowrap}
+@media(max-width:760px){.offair{grid-template-columns:1fr}}
+.small-note{font-size:15px;margin-top:14px;color:var(--olive)}
+.is-live nav a.livelink{background:#b3261e;color:#fff;border-radius:999px;padding-inline:14px}
+.is-live nav a.livelink::before{content:"● ";animation:pulse 1.4s infinite}

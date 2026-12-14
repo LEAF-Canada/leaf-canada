@@ -1,0 +1,23 @@
+<div class="hero small"><div class="photo"><img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1800&q=60" alt=""></div><div class="in"><h1>Watch Live</h1><p class="sub">Join our Sunday service online, live every Sunday at 4:00 PM.</p></div></div>
+  <div class="band">
+    <div class="wrap">
+      <div id="live-status" class="livestat"><span class="dot"></span><span id="live-text">Next live service: Sunday at 4:00 PM</span></div>
+      <div class="player" id="live-player" hidden><iframe id="live-frame" title="LEAF Canada live stream" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+      <div class="offair" id="offair">
+        <div>
+          <h2>We're Not Live Right Now</h2>
+          <p>Our Sunday service streams live every <b>Sunday at 4:00 PM</b>. This page will show the stream automatically when we go live. In the meantime, you can watch past services below.</p>
+          <p style="display:flex;gap:12px;flex-wrap:wrap;margin:0"><button class="btn" type="button" id="check-live">Check for a Live Stream</button><a class="btn line" href="{{YT_URL}}" target="_blank" rel="noopener">Open Our YouTube Channel</a></p>
+        </div>
+        <div class="count" id="countdown" aria-live="polite"></div>
+      </div>
+      <p class="small-note">Prefer to join on Zoom instead? <a data-zoom="sunday" href="https://wa.me/16477086815" target="_blank" rel="noopener">Message us on WhatsApp for the link.</a></p>
+    </div>
+  </div>
+  <div class="band mint">
+    <div class="wrap">
+      <div class="head-row"><h2>Past Services</h2><a class="btn line" href="{{YT_URL}}" target="_blank" rel="noopener">See All on YouTube</a></div>
+      <div class="player"><iframe title="Past LEAF Canada services" src="https://www.youtube.com/embed/videoseries?list={{YT_PLAYLIST}}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+      <p class="small-note">Tap the list icon in the top corner of the player to choose a service.</p>
+    </div>
+  </div>
