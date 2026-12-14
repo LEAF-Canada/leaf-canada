@@ -95,7 +95,7 @@ def write_ics(name, title, start, end, place, desc, rrule=None):
     os.makedirs(CAL_DIR, exist_ok=True)
     f = lambda dt: dt.strftime("%Y%m%dT%H%M%S")
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//LEAF Canada//Website//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-             "BEGIN:VEVENT", f"UID:{name}@leafcanada.org", "DTSTAMP:" + datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
+             "BEGIN:VEVENT", f"UID:{name}@leafcanada.org", "DTSTAMP:" + start.strftime("%Y%m%dT%H%M%S") + "Z",
              f"DTSTART;TZID=America/Toronto:{f(start)}", f"DTEND;TZID=America/Toronto:{f(end)}",
              "SUMMARY:" + _ics_escape(title), "LOCATION:" + _ics_escape(place), "DESCRIPTION:" + _ics_escape(desc),
              "URL:" + SITE + "/"]
