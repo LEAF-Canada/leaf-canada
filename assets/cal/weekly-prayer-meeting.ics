@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//LEAF Canada//Website//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:weekly-prayer-meeting@leafcanada.org
+DTSTAMP:20261214T064916Z
+DTSTART;TZID=America/Toronto:20261217T200000
+DTEND;TZID=America/Toronto:20261217T210000
+SUMMARY:LEAF Canada Prayer Meeting (Zoom)
+LOCATION:Online (Zoom)
+DESCRIPTION:Weekly prayer meeting on Zoom. Message us on WhatsApp at 647-708-6815 for the link.
+URL:https://www.leafcanada.org/
+RRULE:FREQ=WEEKLY;BYDAY=TH
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:LEAF Canada Prayer Meeting (Zoom)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

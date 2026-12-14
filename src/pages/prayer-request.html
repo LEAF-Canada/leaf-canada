@@ -1,0 +1,38 @@
+<div class="hero small"><div class="photo"><img src="https://images.unsplash.com/photo-1437603568260-1950d3ca6eab?auto=format&fit=crop&w=1800&q=60" alt=""></div><div class="in"><h1>Prayer Request</h1><p class="sub">We would be honoured to pray for you.</p></div></div>
+  <div class="band">
+    <div class="wrap side">
+      <div>
+        <div id="sent" class="thanks" hidden>
+          <h2>Thank You</h2>
+          <p>Your prayer request has been sent to our pastors. We will be praying for you. <b>“The Lord is near to all who call on him.”</b> Psalm 145:18</p>
+          <a class="btn line" href="#home">Back to Home</a>
+        </div>
+        <form id="prayer-form" class="pform" action="https://formsubmit.co/{{PRAYER_EMAIL}}" method="POST">
+          <h2>Share Your Request</h2>
+          <p>Your request goes privately to our pastors by email. Only the request itself is required.</p>
+          <input type="hidden" name="_subject" value="New prayer request from the LEAF Canada website">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://www.leafcanada.org/prayer-request/?sent=1">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label for="pr-name">Your name <span class="opt">(optional)</span></label>
+          <input id="pr-name" name="Name" type="text" autocomplete="name">
+          <label for="pr-contact">Phone or email <span class="opt">(optional, if you would like us to follow up)</span></label>
+          <input id="pr-contact" name="Phone or email" type="text" autocomplete="email">
+          <label for="pr-text">Your prayer request</label>
+          <textarea id="pr-text" name="Prayer request" rows="6" required></textarea>
+          <fieldset>
+            <legend>Who may pray for this?</legend>
+            <label class="radio"><input type="radio" name="Sharing" value="Pastors only (private)" checked> Pastors only (private)</label>
+            <label class="radio"><input type="radio" name="Sharing" value="OK to share with the church prayer meeting"> OK to share with the Thursday prayer meeting</label>
+          </fieldset>
+          <button class="btn" type="submit">Send Prayer Request</button>
+        </form>
+      </div>
+      <aside class="panel">
+        <div class="fact"><b>Thursday Prayer</b>Every Thursday at 8:00 PM on Zoom. You are welcome to join us.</div>
+        <a class="btn" data-zoom="prayer" href="https://wa.me/16477086815" target="_blank" rel="noopener">Request the Zoom Link</a>
+        <div class="fact"><b>Need to talk?</b>Call Pastor Robin Wasti at <a href="tel:6477086815">647-708-6815</a>.</div>
+      </aside>
+    </div>
+  </div>

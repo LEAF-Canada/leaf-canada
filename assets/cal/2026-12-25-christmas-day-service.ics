@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//LEAF Canada//Website//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2026-12-25-christmas-day-service@leafcanada.org
+DTSTAMP:20261214T064916Z
+DTSTART;TZID=America/Toronto:20261225T160000
+DTEND;TZID=America/Toronto:20261225T180000
+SUMMARY:Christmas Day Service
+LOCATION:Brampton Community Baptist Church\, 1989 North Park Dr.\, Brampton\, ON L6S 5X5
+DESCRIPTION:Celebrate the birth of our Saviour with us! Join us for worship\, carols and the Christmas message. Everyone is welcome\, so bring your family and friends.
+URL:https://www.leafcanada.org/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Christmas Day Service
+END:VALARM
+END:VEVENT
+END:VCALENDAR

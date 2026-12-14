@@ -41,7 +41,20 @@ PAGES = {
 PAGES["app"] = ("app/", "Get the LEAF Canada App | LEAF Canada, Brampton",
                  "Add LEAF Canada to your phone's home screen for quick access to service times, events, giving and directions. Free, with no app store needed.")
 PAGES["privacy"] = ("privacy/", "Privacy | LEAF Canada", "How the LEAF Canada website uses Google Analytics to count visits, and how to opt out.")
+# ---- Urdu pages ----
+PAGES["ur-home"] = ("ur/", "LEAF Canada | برامپٹن میں اردو، پنجابی اور انگریزی میں عبادت کرنے والی جنوبی ایشیائی کلیسیا",
+                    "LEAF Canada برامپٹن، اونٹاریو میں ایک جنوبی ایشیائی ایونجیلیکل کلیسیا ہے۔ ہر اتوار شام 4:00 بجے اردو، پنجابی اور انگریزی میں عبادت۔")
+PAGES["ur-sunday-service"] = ("ur/sunday-service/", "اتوار کی عبادت اردو، پنجابی اور انگریزی میں | LEAF Canada، برامپٹن",
+                              "ہر اتوار شام 4:00 بجے برامپٹن کمیونٹی بیپٹسٹ چرچ، 1989 North Park Dr. میں ہماری عبادت میں شامل ہوں۔")
+PAGES["ur-visit"] = ("ur/visit-us/", "تشریف لائیں | LEAF Canada – 1989 North Park Dr.، برامپٹن",
+                     "LEAF Canada میں ہر اتوار شام 4:00 بجے تشریف لائیں: برامپٹن کمیونٹی بیپٹسٹ چرچ، 1989 North Park Dr.، Brampton۔ فون 647-708-6815۔")
+UR_PAIR = {"home": "ur-home", "sunday-service": "ur-sunday-service", "visit": "ur-visit"}
+EN_PAIR = {v: k for k, v in UR_PAIR.items()}
 GA_ID = "G-CK186SBEZ9"
+PRAYER_EMAIL = "robinwasti@leafcanada.org"   # prayer request form sends here
+REVIEW_URL = "https://g.page/r/CT5xg1egYN2jEBM/review"
+PAGES["prayer-request"] = ("prayer-request/", "Prayer Request | LEAF Canada Church, Brampton",
+                           "Send a private prayer request to the pastors of LEAF Canada, a South Asian church in Brampton.")
 # Old pages that now live elsewhere
 REDIRECTS = {"youth-ministry/": "children-youth/"}
 
@@ -51,6 +64,63 @@ read = lambda p: open(os.path.join(SRC, p)).read()
 MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 DAY = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split()
 today = datetime.date.today().isoformat()
+
+
+
+# ---------- Add to Calendar ----------
+CAL_DIR = os.path.join(ROOT, "assets", "cal")
+
+
+def _parse_times(date, tstr, default_hours=2):
+    """'4:00 PM' or '4:00 – 7:00 PM' -> (start datetime, end datetime)."""
+    y, m, d = map(int, date.split("-"))
+    parts = re.findall(r"(\d{1,2}):(\d{2})\s*([AP]M)?", tstr, re.I)
+    ampm_last = (parts[-1][2] or "PM").upper() if parts else "PM"
+    def to_dt(h, mi, ap):
+        h = int(h) % 12 + (12 if (ap or ampm_last).upper() == "PM" else 0)
+        return datetime.datetime(y, m, d, h, int(mi))
+    if not parts:
+        start = datetime.datetime(y, m, d, 16, 0)
+        return start, start + datetime.timedelta(hours=default_hours)
+    start = to_dt(*parts[0])
+    end = to_dt(*parts[1]) if len(parts) > 1 else start + datetime.timedelta(hours=default_hours)
+    return start, end
+
+
+def _ics_escape(t):
+    return str(t).replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+
+def write_ics(name, title, start, end, place, desc, rrule=None):
+    os.makedirs(CAL_DIR, exist_ok=True)
+    f = lambda dt: dt.strftime("%Y%m%dT%H%M%S")
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//LEAF Canada//Website//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+             "BEGIN:VEVENT", f"UID:{name}@leafcanada.org", "DTSTAMP:" + datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
+             f"DTSTART;TZID=America/Toronto:{f(start)}", f"DTEND;TZID=America/Toronto:{f(end)}",
+             "SUMMARY:" + _ics_escape(title), "LOCATION:" + _ics_escape(place), "DESCRIPTION:" + _ics_escape(desc),
+             "URL:" + SITE + "/"]
+    if rrule:
+        lines.append("RRULE:" + rrule)
+    lines += ["BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", "DESCRIPTION:" + _ics_escape(title), "END:VALARM", "END:VEVENT", "END:VCALENDAR"]
+    open(os.path.join(CAL_DIR, name + ".ics"), "w").write("\r\n".join(lines) + "\r\n")
+    return f"assets/cal/{name}.ics"
+
+
+def cal_buttons(name, title, start, end, place, desc, rrule=None, cls="btn line sm"):
+    ics = write_ics(name, title, start, end, place, desc, rrule)
+    f = lambda dt: dt.strftime("%Y%m%dT%H%M%S")
+    g = ("https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + quote(title) + "&dates=" + f(start) + "/" + f(end)
+         + "&ctz=America/Toronto&location=" + quote(place) + "&details=" + quote(desc + "\n" + SITE + "/") + (("&recur=" + quote("RRULE:" + rrule)) if rrule else ""))
+    return (f'<details class="cal"><summary class="{cls}">Add to Calendar</summary><div class="calmenu">'
+            f'<a href="{e(g)}" target="_blank" rel="noopener" data-cal="google">Google Calendar</a>'
+            f'<a href="{{R}}{ics}" download data-cal="ics">Apple / Outlook / Phone</a></div></details>')
+
+
+def slug(t):
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+
+
+SERVICE_CAL = None
 
 
 def event_html(ev, past):
@@ -66,10 +136,14 @@ def event_html(ev, past):
         poster = f'<a class="poster" href="{{R}}{e(ev["poster"])}" target="_blank" rel="noopener"><img src="{{R}}{e(ev["poster"])}" alt="{e(ev["title"])} poster" loading="lazy"></a>'
     text = f'<p style="margin:.4em 0 0">{e(ev["text"])}</p>' if ev.get("text") else ""
     cls = "ev" + (" past" if past else "") + (" big" if poster else "")
+    calb = ""
+    if not past:
+        st, en = _parse_times(ev["date"], ev["time"])
+        calb = cal_buttons(ev["date"] + "-" + slug(ev["title"]), ev["title"], st, en, ev["place"], ev.get("text", ""))
     return (f'<div class="{cls}" data-date="{ev["date"]}"><div class="d"><b>{d}</b><span>{MON[m-1]} {y}</span></div>'
             f'<div><h3>{e(ev["title"])}<span class="up-only">{badge}</span></h3>'
             f'<div class="meta">{day} · {e(ev["time"])} · {e(ev["place"])}</div>{text}<div class="up-only">{contacts}'
-            f'<a class="btn line sm" href="https://www.google.com/maps/search/?api=1&amp;query={quote(ev["place"])}" target="_blank" rel="noopener">Get Directions</a></div></div>'
+            f'<div class="evbtns"><a class="btn line sm" href="https://www.google.com/maps/search/?api=1&amp;query={quote(ev["place"])}" target="_blank" rel="noopener">Get Directions</a>{calb}</div></div></div>'
             f'<div class="up-only">{poster}</div></div>')
 
 
@@ -87,6 +161,18 @@ def render_dynamic(body):
         f'<article class="card"><div class="photo"><img src="{IMG.format(m["img"], 800)}" alt="" loading="lazy"></div><div class="body">'
         f'<h3>{e(m["t"])}</h3><div class="when">{e(m["w"])}</div><p>{e(m["d"])}</p>'
         f'<a class="btn line" href="{e(m["link"])}">{e(m.get("lbl", "Read More"))}</a></div></article>' for m in data["MINISTRIES"]) + "</div>")
+    if "{{CAL_SUNDAY}}" in body or "{{CAL_PRAYER}}" in body:
+        nd = lambda wd: datetime.date.today() + datetime.timedelta(days=(wd - datetime.date.today().weekday()) % 7)
+        su, th = nd(6), nd(3)
+        body = body.replace("{{CAL_SUNDAY}}", cal_buttons("weekly-sunday-service", "LEAF Canada Sunday Worship",
+            datetime.datetime(su.year, su.month, su.day, 16), datetime.datetime(su.year, su.month, su.day, 18),
+            "Brampton Community Baptist Church, 1989 North Park Dr., Brampton, ON L6S 5X5",
+            "Weekly worship in Urdu, Punjabi and English.", "FREQ=WEEKLY;BYDAY=SU", cls="btn line"))
+        body = body.replace("{{CAL_PRAYER}}", cal_buttons("weekly-prayer-meeting", "LEAF Canada Prayer Meeting (Zoom)",
+            datetime.datetime(th.year, th.month, th.day, 20), datetime.datetime(th.year, th.month, th.day, 21),
+            "Online (Zoom)", "Weekly prayer meeting on Zoom. Message us on WhatsApp at 647-708-6815 for the link.", "FREQ=WEEKLY;BYDAY=TH", cls="btn line"))
+    body = body.replace('<div class="band verse" id="verse">', '<script type="application/json" id="verses">' + json.dumps(data.get("VERSES", {}), ensure_ascii=False).replace("</", "<\\/") + '</script>\n  <div class="band verse" id="verse">')
+    body = body.replace("{{PRAYER_EMAIL}}", PRAYER_EMAIL).replace("{{REVIEW_URL}}", REVIEW_URL)
     body = body.replace('<div id="faq"></div>', '<div id="faq">' + "".join(
         f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in data.get("FAQ", [])) + "</div>")
     body = body.replace('<div id="faith"></div>', '<div id="faith">' + "".join(
@@ -98,6 +184,7 @@ def render_dynamic(body):
 
 
 def links(text, R):
+    text = text.replace("{{REVIEW_URL}}", REVIEW_URL)
     for pid, (folder, *_ ) in PAGES.items():
         text = text.replace(f'href="#{pid}"', f'href="{R}{folder}"' if folder or R else f'href="./"')
     text = text.replace('src="assets/', f'src="{R}assets/').replace('href="assets/', f'href="{R}assets/').replace("{R}", R)
@@ -137,7 +224,7 @@ def schema(pid):
 
 
 LAYOUT = """<!DOCTYPE html>
-<html lang="en-CA">
+<html lang="{lang}" dir="{dir}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -150,7 +237,8 @@ LAYOUT = """<!DOCTYPE html>
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{site}/assets/share.png">
-<meta property="og:locale" content="en_CA">
+<meta property="og:locale" content="{locale}">
+{alts}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="CA-ON"><meta name="geo.placename" content="Brampton">
 <link rel="icon" href="{R}assets/favicon.png">
@@ -164,7 +252,7 @@ LAYOUT = """<!DOCTYPE html>
 <script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{ga}");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Nunito+Sans:wght@300;400;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Nunito+Sans:wght@300;400;700;800{urfont}&display=swap">
 <link rel="stylesheet" href="{R}assets/site.css?v={cssv}">
 {schema}
 </head>
@@ -201,6 +289,7 @@ document.addEventListener("click",ev=>{{const a=ev.target.closest("a,button");if
   else if(h.startsWith("tel:"))track("phone_call",{{number:h.slice(4),page}});
   else if(h.startsWith("mailto:"))track("email_click",{{page}});
   else if(/wa\\.me/.test(h))track("whatsapp_click",{{page}});
+  else if(/g\\.page|google\\.com\\/maps\\/place.*review/.test(h)&&/review/.test(h))track("google_review_click",{{page}});
   else if(/instagram\\.com/.test(h))track("social_click",{{network:"instagram",page}});
   else if(/facebook\\.com/.test(h))track("social_click",{{network:"facebook",page}});
   else if(a.classList.contains("copy"))track("copy_donation_email",{{page}});
@@ -208,8 +297,27 @@ document.addEventListener("click",ev=>{{const a=ev.target.closest("a,button");if
   else if(a.classList.contains("poster"))track("view_event_poster",{{label:a.querySelector("img")?.alt||"",page}});
   else if(a.closest(".times"))track("quick_link",{{label,page}});
   else if(a.classList.contains("cta"))track("plan_visit_click",{{page}});}},true);
+if(/[?&]sent=1/.test(location.search)&&document.getElementById("sent")){{document.getElementById("sent").hidden=false;document.getElementById("prayer-form").hidden=true;track("prayer_request_sent")}}
+const pf=document.getElementById("prayer-form");if(pf)pf.addEventListener("submit",()=>track("prayer_request_submit"));
 addEventListener("appinstalled",()=>track("app_installed"));
 document.querySelectorAll("#faq details").forEach(d=>d.addEventListener("toggle",()=>{{if(d.open)track("faq_open",{{question:d.querySelector("summary").textContent}})}}));
+// ---- seasonal theme + verse of the week ----
+(()=>{{const vj=document.getElementById("verses");const V=vj?JSON.parse(vj.textContent):null;
+const now=new Date(),y=now.getFullYear(),md=(now.getMonth()+1)*100+now.getDate(),day=d=>Math.floor(d/864e5);
+const easter=yr=>{{const a=yr%19,b=Math.floor(yr/100),c=yr%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(yr,mo-1,da)}};
+const diff=day(now-easter(y)+now.getTimezoneOffset()*-6e4);
+const oct1=new Date(y,9,1),tg=new Date(y,9,1+((8-oct1.getDay())%7)+7),tdiff=Math.round((now-tg)/864e5);
+let s=null;
+if(md>=1231||md<=106)s="newyear";else if(md>=1201)s="christmas";
+else if(diff>=-7&&diff<0)s="holyweek";else if(diff>=0&&diff<=7)s="easter";
+else if(tdiff>=-3&&tdiff<=1)s="thanksgiving";
+if(s)document.documentElement.classList.add("season-"+s);
+if(!V)return;const set=(id,t)=>{{const el=document.getElementById(id);if(el)el.textContent=t}};
+if(s&&V.seasons[s]){{const S=V.seasons[s];set("vlabel",S.label);set("vtext","“"+S.text+"”");set("vref",S.ref);
+  const eb=document.querySelector(".hero .eyebrow");if(eb&&S.eyebrow&&document.documentElement.lang.startsWith("en"))eb.textContent=S.eyebrow;
+  const b=document.getElementById("vbtn");if(b&&S.btn){{b.textContent=S.btn[0];const tgt=document.querySelector('nav a[href$="'+S.btn[1].slice(1).replace("visit","visit-us")+'/"]');if(tgt)b.href=tgt.getAttribute("href")}}}}
+else{{const jan1=new Date(y,0,1),wk=Math.floor((day(now)-day(jan1)+jan1.getDay())/7);const v=V.weekly[(y*53+wk)%V.weekly.length];set("vtext","“"+v[0]+"”");set("vref",v[1])}}
+}})();
 {extra}
 }}
 </script>
@@ -239,12 +347,23 @@ def build():
     import hashlib
     CSSV = hashlib.md5(read("site.css").encode()).hexdigest()[:8]
     header, footer = read("header.html"), read("footer.html")
+    ur_header, ur_footer = read("ur/header.html"), read("ur/footer.html")
     urls = []
     for pid, (folder, title, desc) in PAGES.items():
-        R = "../" if folder else ""
-        body = render_dynamic(read(f"pages/{pid}.html"))
+        R = "../" * folder.count("/")
+        ur = pid.startswith("ur-")
+        pair = EN_PAIR.get(pid) if ur else UR_PAIR.get(pid)
+        lang_link = "#" + (pair or ("home" if ur else "ur-home"))
+        alts = ""
+        if pair:
+            en_f, ur_f = (PAGES[pair][0], folder) if ur else (folder, PAGES[pair][0])
+            alts = (f'<link rel="alternate" hreflang="en-CA" href="{SITE}/{en_f}">\n<link rel="alternate" hreflang="ur" href="{SITE}/{ur_f}">\n'
+                    f'<link rel="alternate" hreflang="x-default" href="{SITE}/{en_f}">')
+        body = render_dynamic(read(f"ur/pages/{pid}.html" if ur else f"pages/{pid}.html"))
         page = LAYOUT.format(ga=GA_ID, cssv=CSSV, title=e(title), desc=e(desc), url=SITE + "/" + folder, site=SITE, R=R, pid=pid,
-                             schema=schema(pid), header=header, body=body, footer=footer,
+                             schema=schema(pid), header=(ur_header if ur else header).replace("{{LANG_LINK}}", lang_link), body=body, footer=(ur_footer if ur else footer),
+                             lang="ur" if ur else "en-CA", dir="rtl" if ur else "ltr", locale="ur_PK" if ur else "en_CA", alts=alts,
+                             urfont="&family=Noto+Nastaliq+Urdu:wght@400;700" if ur else "",
                              extra=HASH_FWD if pid == "home" else "")
         page = links(page, R)
         out = os.path.join(ROOT, folder, "index.html")

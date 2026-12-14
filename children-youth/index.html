@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-CA">
+<html lang="en-CA" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,6 +13,7 @@
 <meta property="og:url" content="https://www.leafcanada.org/children-youth/">
 <meta property="og:image" content="https://www.leafcanada.org/assets/share.png">
 <meta property="og:locale" content="en_CA">
+
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="CA-ON"><meta name="geo.placename" content="Brampton">
 <link rel="icon" href="../assets/favicon.png">
@@ -27,13 +28,14 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-CK186SBEZ9");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Nunito+Sans:wght@300;400;700;800&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=4919e633">
+<link rel="stylesheet" href="../assets/site.css?v=10849f1b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Church", "@id": "https://www.leafcanada.org/#church", "name": "Life Eternal Asian Fellowship Canada", "alternateName": ["LEAF Canada", "Life Eternal Asian Fellowship of Canada"], "description": "LEAF Canada is a South Asian (Desi) evangelical church in Brampton, Ontario for Pakistani, Indian and all South Asian Christians. Worship in Urdu, Punjabi and English, Sundays at 4:00 PM.", "url": "https://www.leafcanada.org/", "logo": "https://www.leafcanada.org/assets/logo.png", "image": "https://www.leafcanada.org/assets/share.png", "telephone": "+1-647-708-6815", "email": "robinwasti@leafcanada.org", "address": {"@type": "PostalAddress", "streetAddress": "1989 North Park Dr.", "addressLocality": "Brampton", "addressRegion": "ON", "postalCode": "L6S 5X5", "addressCountry": "CA"}, "areaServed": ["Brampton", "Peel Region", "Greater Toronto Area"], "knowsLanguage": ["ur", "pa", "en"], "sameAs": ["https://www.facebook.com/people/LEAF-Canada/100076973430224/", "https://www.instagram.com/leaf.youth/"], "event": {"@type": "Event", "name": "Sunday Worship Service", "description": "Weekly worship in Urdu, Punjabi and English", "eventSchedule": {"@type": "Schedule", "byDay": "https://schema.org/Sunday", "startTime": "16:00", "repeatFrequency": "P1W", "scheduleTimezone": "America/Toronto"}, "location": {"@type": "Place", "name": "Brampton Community Baptist Church", "address": "1989 North Park Dr., Brampton, ON L6S 5X5"}}}</script>
 </head>
 <body>
 <header>
   <div class="bar">
     <a class="brand" href="../"><img src="../assets/logo.webp" alt="LEAF Canada maple leaf logo"><span><b>LEAF CANADA</b><small>Life Eternal Asian Fellowship</small></span></a>
+    <a class="lang" href="../ur/" lang="ur" hreflang="ur">اردو</a>
     <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main">
       <ul>
@@ -115,6 +117,7 @@
         <li><a href="../sunday-service/">Sunday Service</a></li>
         <li><a href="../prayer-meetings/">Prayer Meetings</a></li>
         <li><a href="../children-youth/">Children &amp; Youth</a></li>
+        <li><a href="../prayer-request/">Prayer Request</a></li>
         <li><a href="../donate/">Donate</a></li>
         <li><a href="../visit-us/">Visit Us</a></li>
       </ul>
@@ -125,6 +128,7 @@
         <li><a href="https://www.facebook.com/people/LEAF-Canada/100076973430224/" target="_blank" rel="noopener">Facebook</a></li>
         <li><a href="https://www.instagram.com/leaf.youth/" target="_blank" rel="noopener">Instagram (LEAF Youth)</a></li>
         <li><a href="https://wa.me/16477086815" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://g.page/r/CT5xg1egYN2jEBM/review" target="_blank" rel="noopener">★ Review Us on Google</a></li>
       </ul>
     </div>
   </div>
@@ -155,6 +159,7 @@ document.addEventListener("click",ev=>{const a=ev.target.closest("a,button");if(
   else if(h.startsWith("tel:"))track("phone_call",{number:h.slice(4),page});
   else if(h.startsWith("mailto:"))track("email_click",{page});
   else if(/wa\.me/.test(h))track("whatsapp_click",{page});
+  else if(/g\.page|google\.com\/maps\/place.*review/.test(h)&&/review/.test(h))track("google_review_click",{page});
   else if(/instagram\.com/.test(h))track("social_click",{network:"instagram",page});
   else if(/facebook\.com/.test(h))track("social_click",{network:"facebook",page});
   else if(a.classList.contains("copy"))track("copy_donation_email",{page});
@@ -162,8 +167,27 @@ document.addEventListener("click",ev=>{const a=ev.target.closest("a,button");if(
   else if(a.classList.contains("poster"))track("view_event_poster",{label:a.querySelector("img")?.alt||"",page});
   else if(a.closest(".times"))track("quick_link",{label,page});
   else if(a.classList.contains("cta"))track("plan_visit_click",{page});},true);
+if(/[?&]sent=1/.test(location.search)&&document.getElementById("sent")){document.getElementById("sent").hidden=false;document.getElementById("prayer-form").hidden=true;track("prayer_request_sent")}
+const pf=document.getElementById("prayer-form");if(pf)pf.addEventListener("submit",()=>track("prayer_request_submit"));
 addEventListener("appinstalled",()=>track("app_installed"));
 document.querySelectorAll("#faq details").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)track("faq_open",{question:d.querySelector("summary").textContent})}));
+// ---- seasonal theme + verse of the week ----
+(()=>{const vj=document.getElementById("verses");const V=vj?JSON.parse(vj.textContent):null;
+const now=new Date(),y=now.getFullYear(),md=(now.getMonth()+1)*100+now.getDate(),day=d=>Math.floor(d/864e5);
+const easter=yr=>{const a=yr%19,b=Math.floor(yr/100),c=yr%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(yr,mo-1,da)};
+const diff=day(now-easter(y)+now.getTimezoneOffset()*-6e4);
+const oct1=new Date(y,9,1),tg=new Date(y,9,1+((8-oct1.getDay())%7)+7),tdiff=Math.round((now-tg)/864e5);
+let s=null;
+if(md>=1231||md<=106)s="newyear";else if(md>=1201)s="christmas";
+else if(diff>=-7&&diff<0)s="holyweek";else if(diff>=0&&diff<=7)s="easter";
+else if(tdiff>=-3&&tdiff<=1)s="thanksgiving";
+if(s)document.documentElement.classList.add("season-"+s);
+if(!V)return;const set=(id,t)=>{const el=document.getElementById(id);if(el)el.textContent=t};
+if(s&&V.seasons[s]){const S=V.seasons[s];set("vlabel",S.label);set("vtext","“"+S.text+"”");set("vref",S.ref);
+  const eb=document.querySelector(".hero .eyebrow");if(eb&&S.eyebrow&&document.documentElement.lang.startsWith("en"))eb.textContent=S.eyebrow;
+  const b=document.getElementById("vbtn");if(b&&S.btn){b.textContent=S.btn[0];const tgt=document.querySelector('nav a[href$="'+S.btn[1].slice(1).replace("visit","visit-us")+'/"]');if(tgt)b.href=tgt.getAttribute("href")}}
+else{const jan1=new Date(y,0,1),wk=Math.floor((day(now)-day(jan1)+jan1.getDay())/7);const v=V.weekly[(y*53+wk)%V.weekly.length];set("vtext","“"+v[0]+"”");set("vref",v[1])}
+})();
 
 }
 </script>

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//LEAF Canada//Website//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-01-01-new-year-s-day-service@leafcanada.org
+DTSTAMP:20261214T064916Z
+DTSTART;TZID=America/Toronto:20270101T160000
+DTEND;TZID=America/Toronto:20270101T180000
+SUMMARY:New Year's Day Service
+LOCATION:Brampton Community Baptist Church\, 1989 North Park Dr.\, Brampton\, ON L6S 5X5
+DESCRIPTION:Start the new year in worship and prayer! Join us as we thank God for His faithfulness and trust Him for the year ahead. Everyone is welcome\, so bring your family and friends.
+URL:https://www.leafcanada.org/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:New Year's Day Service
+END:VALARM
+END:VEVENT
+END:VCALENDAR

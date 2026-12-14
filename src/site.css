@@ -33,7 +33,7 @@ img{max-width:100%;display:block}
 
 header{position:sticky;top:0;z-index:20;background:var(--g);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.15)}
 .bar{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px);max-width:1280px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;margin-right:auto}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;margin-inline-end:auto}
 .brand img{width:46px;height:46px;background:#fff;border-radius:50%;padding:5px}
 .brand b{font-family:"Krona One",sans-serif;font-weight:400;font-size:15px;letter-spacing:.04em}
 .brand small{display:block;font-size:12px;opacity:.85;font-weight:400}
@@ -173,3 +173,57 @@ nav a.cta:hover,nav a.cta[aria-current]{background:#fff;color:var(--g)}
   footer{background:#0b1408}
   .quote span{color:var(--ink)}
 }
+
+/* add to calendar */
+.evbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}.evbtns .btn,.evbtns .cal{margin-top:12px}
+.cal{position:relative;border:0;background:none;margin:0}
+.cal>summary{list-style:none;cursor:pointer;justify-content:center}.cal>summary::-webkit-details-marker{display:none}
+.cal>summary::after{content:" ▾";white-space:pre}
+.calmenu{position:absolute;z-index:5;top:calc(100% + 6px);left:0;min-width:220px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;display:flex;flex-direction:column}
+.calmenu a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:700}.calmenu a:hover{background:var(--soft)}
+.panel .cal>summary{width:100%;display:flex}
+
+/* prayer form */
+.pform{display:flex;flex-direction:column;gap:6px;max-width:640px}
+.pform label{font-weight:700;margin-top:10px}.pform .opt{font-weight:400;color:var(--olive);font-size:14px}
+.pform input[type=text],.pform textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%}
+.pform input:focus,.pform textarea:focus{outline:3px solid var(--lime);outline-offset:1px;border-color:var(--tx)}
+.pform fieldset{border:0;padding:0;margin:12px 0 6px}.pform legend{font-weight:700;margin-bottom:6px}
+.pform .radio{display:flex;gap:10px;align-items:center;font-weight:400;margin:6px 0;min-height:32px}.pform .radio input{width:20px;height:20px;accent-color:var(--g)}
+.pform button{align-self:flex-start;margin-top:12px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.thanks{background:var(--band);border-radius:20px;padding:28px}
+
+/* verse of the week + seasons */
+.verse .vlabel{font-family:"Krona One",sans-serif;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;opacity:.85}
+.verse cite small{font-size:12px;opacity:.7;margin-left:4px}
+.season-christmas .verse{background:radial-gradient(circle at 12% 20%,rgba(255,255,255,.18) 0 2px,transparent 3px),radial-gradient(circle at 78% 30%,rgba(255,255,255,.14) 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,rgba(255,255,255,.12) 0 1.5px,transparent 2.5px),radial-gradient(circle at 90% 75%,rgba(255,255,255,.15) 0 2px,transparent 3px),linear-gradient(160deg,#8e1c16,#5c0f0b);background-size:220px 220px,260px 260px,180px 180px,240px 240px,auto;color:#f6e2a6}
+.season-christmas .verse .btn.ghost{color:#f6e2a6;border-color:#f6e2a6}.season-christmas .verse .btn.ghost:hover{background:#f6e2a6;color:#5c0f0b}
+.season-christmas .verse .vlabel::before,.season-christmas .verse .vlabel::after{content:"✦";margin:0 10px;color:#f1c75b}
+.season-christmas .hero .eyebrow{color:#f6d77a}
+.season-newyear .verse{background:linear-gradient(160deg,#1d2f5a,#0f1a33);color:#f2e3b3}
+.season-newyear .verse .btn.ghost{color:#f2e3b3;border-color:#f2e3b3}
+.season-holyweek .verse{background:linear-gradient(160deg,#3d1f4f,#24112f);color:#eadcf3}
+.season-holyweek .verse .btn.ghost{color:#eadcf3;border-color:#eadcf3}
+.season-easter .verse{background:linear-gradient(160deg,#fbf3d6,#f1e2a8);color:#4a3a06}
+.season-easter .verse .btn.ghost{color:#4a3a06;border-color:#4a3a06}
+.season-thanksgiving .verse{background:linear-gradient(160deg,#8a4a12,#5a2c08);color:#fbe3c2}
+.season-thanksgiving .verse .btn.ghost{color:#fbe3c2;border-color:#fbe3c2}
+
+/* language switch + Urdu (right-to-left) */
+.lang{order:2;color:#fff;text-decoration:none;font-weight:700;border:1.5px solid rgba(219,239,194,.6);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}
+.lang:hover{background:rgba(219,239,194,.18)}
+.lang[lang=ur]{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;padding:2px 14px 8px;line-height:1.6}
+@media(min-width:901px){.bar .lang{order:3;margin-inline-start:6px}}
+@media(max-width:900px){.bar .lang{margin-inline-start:auto}}
+[lang=ur] body,html[lang=ur] body{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic","Nunito Sans",serif;line-height:2.1}
+html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3,html[lang=ur] .eyebrow,html[lang=ur] .verse .vlabel{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;text-transform:none;font-weight:700;line-height:1.9;letter-spacing:0}
+html[lang=ur] h1{font-size:clamp(30px,5vw,54px)}html[lang=ur] h2{font-size:clamp(22px,3vw,32px)}
+html[lang=ur] .brand b,html[lang=ur] .lang{font-family:"Krona One","Nunito Sans",sans-serif;line-height:1.3}
+html[lang=ur] .btn{line-height:1.6;padding-block:6px}
+html[dir=rtl] .way{border-left:0;border-right:6px solid var(--lime)}
+html[dir=rtl] .quote{border-left:0;border-right:5px solid var(--lime);border-radius:14px 0 0 14px}
+html[dir=rtl] .list,html[dir=rtl] .steps{padding-left:0;padding-right:1.2em}
+html[dir=rtl] .calmenu{left:auto;right:0}
+html[dir=rtl] .dd ul{left:auto;right:0}
+html[dir=rtl] .ev .meta,html[dir=rtl] .ev h3,html[dir=rtl] .ev p{direction:ltr;text-align:right}

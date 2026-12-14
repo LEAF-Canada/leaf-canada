@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//LEAF Canada//Website//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:weekly-sunday-service@leafcanada.org
+DTSTAMP:20261214T064916Z
+DTSTART;TZID=America/Toronto:20261220T160000
+DTEND;TZID=America/Toronto:20261220T180000
+SUMMARY:LEAF Canada Sunday Worship
+LOCATION:Brampton Community Baptist Church\, 1989 North Park Dr.\, Brampton\, ON L6S 5X5
+DESCRIPTION:Weekly worship in Urdu\, Punjabi and English.
+URL:https://www.leafcanada.org/
+RRULE:FREQ=WEEKLY;BYDAY=SU
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:LEAF Canada Sunday Worship
+END:VALARM
+END:VEVENT
+END:VCALENDAR
