@@ -56,7 +56,7 @@ Give this file to Claude (upload it to a Claude Project) so any Claude account c
 Only `date`, `time`, `title` and `place` are required. Events move from Upcoming to Past by themselves after their date.
 
 ## Church details used on the site
-- Life Eternal Asian Fellowship Canada (LEAF Canada), South Asian evangelical church, Brampton
+- Life Eternal Asian Fellowship of Canada (LEAF Canada), South Asian evangelical church, Brampton
 - Sundays 4:00 PM, Main Sanctuary, Brampton Community Baptist Church, 1989 North Park Dr., Brampton, ON L6S 5X5
 - Prayer meetings: Thursdays 8:00 PM on Zoom (Zoom link is requested by WhatsApp, not posted publicly)
 - Phone/WhatsApp: 647-708-6815 · Email: robinwasti@leafcanada.org

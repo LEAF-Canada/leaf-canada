@@ -1,6 +1,6 @@
 # LEAF Canada website
 
-Website for Life Eternal Asian Fellowship Canada (leafcanada.org), hosted free on GitHub Pages.
+Website for Life Eternal Asian Fellowship of Canada (leafcanada.org), hosted free on GitHub Pages.
 
 ## How to update
 1. Edit files in `src/`:

@@ -10,7 +10,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
 SITE = "https://www.leafcanada.org"
-NAME = "Life Eternal Asian Fellowship Canada"
+NAME = "Life Eternal Asian Fellowship of Canada"
 ADDR = {"street": "1989 North Park Dr.", "city": "Brampton", "prov": "ON", "postal": "L6S 5X5"}
 PHONE = "+1-647-708-6815"
 FACEBOOK = "https://www.facebook.com/people/LEAF-Canada/100076973430224/"
@@ -205,7 +205,7 @@ def links(text, R):
 def schema(pid):
     church = {
         "@context": "https://schema.org", "@type": "Church", "@id": SITE + "/#church",
-        "name": NAME, "alternateName": ["LEAF Canada", "Life Eternal Asian Fellowship of Canada"],
+        "name": NAME, "alternateName": ["LEAF Canada", "Life Eternal Asian Fellowship Canada"],
         "description": PAGES["home"][2], "url": SITE + "/", "logo": SITE + "/assets/logo.png", "image": SITE + "/assets/share.png",
         "telephone": PHONE, "email": "robinwasti@leafcanada.org",
         "address": {"@type": "PostalAddress", "streetAddress": ADDR["street"], "addressLocality": ADDR["city"],
