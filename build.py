@@ -32,7 +32,7 @@ PAGES = {
     "prayer-meetings": ("prayer-meetings/", "Thursday Prayer Meetings on Zoom | LEAF Canada",
                         "Weekly prayer meetings every Thursday at 8:00 PM on Zoom, with worship, a short devotional and prayer for one another."),
     "children-youth": ("children-youth/", "Children & Youth Ministry | LEAF Canada, Brampton",
-                       "Sunday school for children and small Bible study groups for South Asian youth at LEAF Canada in Brampton."),
+                       "Sunday School for children and small Bible study groups for South Asian youth at LEAF Canada in Brampton."),
     "donate": ("donate/", "Donate | LEAF Canada Church, Brampton",
                "Support LEAF Canada with your tithes and offerings by Interac e-Transfer to leafcanadas@gmail.com or in person after the Sunday service."),
     "visit": ("visit-us/", "Visit Us | LEAF Canada – 1989 North Park Dr., Brampton",
@@ -142,18 +142,19 @@ def event_html(ev, past):
             f'<b>{e(n)}</b> <a href="tel:{re.sub(r"[^0-9]", "", t)}">{e(t)}</a>' for n, t in ev["contacts"]) + "</p>"
     poster = ""
     if ev.get("poster"):
-        poster = f'<a class="poster" href="{{R}}{e(ev["poster"])}" target="_blank" rel="noopener"><img src="{{R}}{e(ev["poster"])}" alt="{e(ev["title"])} poster" loading="lazy"></a>'
-    text = f'<p style="margin:.4em 0 0">{e(ev["text"])}</p>' if ev.get("text") else ""
-    cls = "ev" + (" past" if past else "") + (" big" if poster else "")
+        poster = f'<a class="poster up-only" href="{{R}}{e(ev["poster"])}" target="_blank" rel="noopener" aria-label="View the {e(ev["title"])} poster"><img src="{{R}}{e(ev["poster"])}" alt="{e(ev["title"])} poster" loading="lazy"><span class="zoom" aria-hidden="true">⤢</span></a>'
+    text = f'<p>{e(ev["text"])}</p>' if ev.get("text") else ""
+    cls = "ev" + (" past" if past else "") + (" big" if poster and not past else "")
     calb = ""
     if not past:
         st, en = _parse_times(ev["date"], ev["time"])
         calb = cal_buttons(ev["date"] + "-" + slug(ev["title"]), ev["title"], st, en, ev["place"], ev.get("text", ""))
     return (f'<div class="{cls}" data-date="{ev["date"]}"><div class="d"><b>{d}</b><span>{MON[m-1]} {y}</span></div>'
-            f'<div><h3>{e(ev["title"])}<span class="up-only">{badge}</span></h3>'
-            f'<div class="meta">{day} · {e(ev["time"])} · {e(ev["place"])}</div>{text}<div class="up-only">{contacts}'
-            f'<div class="evbtns"><a class="btn line sm" href="https://www.google.com/maps/search/?api=1&amp;query={quote(ev["place"])}" target="_blank" rel="noopener">Get Directions</a>{calb}</div></div></div>'
-            f'<div class="up-only">{poster}</div></div>')
+            f'<div class="head"><h3>{e(ev["title"])}<span class="up-only">{badge}</span></h3>'
+            f'<div class="meta">{day} · {e(ev["time"])}<span class="place"><span class="sep"> · </span>{e(ev["place"])}</span></div></div>'
+            f'{poster}'
+            f'<div class="body">{text}<div class="up-only">{contacts}'
+            f'<div class="evbtns"><a class="btn line sm" href="https://www.google.com/maps/search/?api=1&amp;query={quote(ev["place"])}" target="_blank" rel="noopener">Get Directions</a>{calb}</div></div></div></div>')
 
 
 def render_dynamic(body):
@@ -312,6 +313,11 @@ if(/[?&]sent=1/.test(location.search)&&document.getElementById("sent")){{documen
 const pf=document.getElementById("prayer-form");if(pf)pf.addEventListener("submit",()=>track("prayer_request_submit"));
 addEventListener("appinstalled",()=>track("app_installed"));
 document.querySelectorAll("#faq details").forEach(d=>d.addEventListener("toggle",()=>{{if(d.open)track("faq_open",{{question:d.querySelector("summary").textContent}})}}));
+// ---- poster pop-up ----
+document.addEventListener("click",ev=>{{const a=ev.target.closest("a.poster");if(!a||ev.ctrlKey||ev.metaKey)return;ev.preventDefault();
+  let d=document.getElementById("lb");if(!d){{d=document.createElement("dialog");d.id="lb";d.innerHTML='<button type="button" class="lbx" aria-label="Close">✕</button><img alt="">';document.body.appendChild(d);
+    d.addEventListener("click",e=>{{if(e.target===d||e.target.classList.contains("lbx"))d.close()}})}}
+  const im=d.querySelector("img");im.src=a.href;im.alt=a.querySelector("img").alt;d.showModal()}});
 // ---- live service window: Sundays 3:45-6:30 PM Toronto time ----
 (()=>{{const tz=new Date(new Date().toLocaleString("en-US",{{timeZone:"America/Toronto"}}));const mins=tz.getHours()*60+tz.getMinutes();
 const live=tz.getDay()===0&&mins>=225+720&&mins<=390+720;if(live)document.documentElement.classList.add("is-live");

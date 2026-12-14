@@ -102,13 +102,12 @@ details p{padding:0 18px 4px}
 .ev .d b{display:block;font-size:26px;font-weight:400}.ev .d span{font-size:13px;text-transform:uppercase}
 .ev h3{margin-bottom:.3em}.ev .meta{color:var(--olive);font-weight:700;font-size:15px}
 .ev.past .d{background:var(--sage);color:var(--forest)}
-.ev.big{grid-template-columns:92px 1fr 220px}
 .poster img{width:100%;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 .badge{display:inline-block;vertical-align:middle;background:#b3261e;color:#fff;font:800 12px/1 "Nunito Sans",sans-serif;padding:6px 10px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase;margin-left:6px}
 .who{margin:.6em 0 0;font-size:15px}.who a{white-space:nowrap}
-@media(max-width:760px){.ev.big{grid-template-columns:70px 1fr}.ev.big>div:last-child{grid-column:1/-1;max-width:360px}}
+
 .empty{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:26px;text-align:center}
-@media(max-width:480px){.ev{grid-template-columns:70px 1fr;gap:14px}.ev .d b{font-size:20px}}
+
 
 
 .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:26px}
@@ -242,3 +241,27 @@ html[dir=rtl] .ev .meta,html[dir=rtl] .ev h3,html[dir=rtl] .ev p{direction:ltr;t
 .small-note{font-size:15px;margin-top:14px;color:var(--olive)}
 .is-live nav a.livelink{background:#b3261e;color:#fff;border-radius:999px;padding-inline:14px}
 .is-live nav a.livelink::before{content:"● ";animation:pulse 1.4s infinite}
+
+/* event cards: date | title | poster thumbnail, details underneath */
+.ev{grid-template-columns:92px minmax(0,1fr);grid-template-areas:"d head" "d body";column-gap:20px;row-gap:6px}
+.ev.big{grid-template-columns:92px minmax(0,1fr) 150px;grid-template-areas:"d head poster" "d body poster"}
+.ev .d{grid-area:d}.ev .head{grid-area:head}.ev .body{grid-area:body}.ev .poster{grid-area:poster}
+.ev .body p{margin:.2em 0 0}
+.poster{position:relative;display:block;align-self:start;border-radius:10px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.poster img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:0;box-shadow:none;transition:transform .25s}
+.poster:hover img{transform:scale(1.04)}
+.poster .zoom{position:absolute;right:6px;bottom:6px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:15px}
+@media(max-width:700px){
+  .ev{grid-template-columns:58px minmax(0,1fr);grid-template-areas:"d head" "body body";column-gap:14px;padding:16px}
+  .ev.big{grid-template-columns:58px minmax(0,1fr) 74px;grid-template-areas:"d head poster" "body body body"}
+  .ev .d{padding:8px 2px}.ev .d b{font-size:20px}.ev .d span{font-size:11px}
+  .ev h3{font-size:16px}.ev .meta{font-size:14px}
+  .ev .body{margin-top:6px}
+  .ev .meta .place{display:block;font-weight:400;font-size:13px;color:var(--ink);opacity:.8}
+  .ev .meta .sep{display:none}
+  .evbtns .btn.sm,details.cal>summary.btn.sm{padding:0 14px;font-size:14px}
+}
+#lb{border:0;padding:0;background:transparent;max-width:min(92vw,560px);max-height:92vh;overflow:visible}
+#lb::backdrop{background:rgba(0,0,0,.8)}
+#lb img{display:block;max-width:100%;max-height:88vh;border-radius:12px;margin:auto}
+#lb .lbx{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#000;font-size:18px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}

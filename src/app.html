@@ -52,7 +52,10 @@ main{padding:4px 16px calc(env(safe-area-inset-bottom) + 96px)}
 .ev{display:flex;gap:14px;align-items:flex-start}
 .date{flex:none;width:58px;text-align:center;background:var(--chip);border-radius:14px;padding:8px 0;color:var(--chipink);line-height:1.1}
 .date b{display:block;font-size:24px}.date span{font-size:12px;font-weight:800;text-transform:uppercase}
-.card .poster{width:100%;border-radius:12px;margin-top:10px;display:block}
+.thumb{flex:none;width:62px;margin-left:auto;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.2)}.thumb img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+#lb{border:0;padding:0;background:transparent;max-width:92vw;max-height:90vh;overflow:visible}#lb::backdrop{background:rgba(0,0,0,.85)}
+#lb img{display:block;max-width:100%;max-height:84vh;border-radius:12px}
+#lb button{position:absolute;top:-14px;right:-10px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#000;font-size:18px}
 .badge{background:#c0392b;color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0;padding-top:4px}
@@ -129,13 +132,13 @@ nav a.on{color:var(--link);background:var(--soft)}nav a.on span{filter:none;opac
     <div class="when">Thursdays · 8:00 PM</div>
     <div class="sub">Worship, a short devotional and prayer for one another.</div>
     <div class="pill" id="thu-next2"></div>
-    <div class="btns"><a class="btn wa" href="{WA_PRAYER}" target="_blank" rel="noopener">Request Zoom link</a></div>
+    <div class="btns"><a class="btn wa" href="{WA_PRAYER}" target="_blank" rel="noopener">Request Zoom Link</a></div>
   </div>
   <div class="card">
     <h3>Sunday Worship Service</h3>
     <div class="when">Sundays · 4:00 PM</div>
     <div class="sub">Can't come in person? Watch live on YouTube, or join us on Zoom.</div>
-    <div class="btns"><a class="btn" href="{R}live/">▶ Watch Live</a><a class="btn wa" href="{WA_SUNDAY}" target="_blank" rel="noopener">Request Zoom link</a></div>
+    <div class="btns"><a class="btn" href="{R}live/">▶ Watch Live</a><a class="btn wa" href="{WA_SUNDAY}" target="_blank" rel="noopener">Request Zoom Link</a></div>
   </div>
   <p class="sub" style="padding:0 4px">Tap the button to send us a WhatsApp message, and we'll reply with the Zoom link.</p>
   <div class="card">
@@ -157,7 +160,7 @@ nav a.on{color:var(--link);background:var(--soft)}nav a.on span{filter:none;opac
   <div class="card">
     <div class="row"><div><b>Pastor Robin Wasti</b><span class="sub">Church office</span></div><a href="tel:6477086815">📞 647-708-6815</a></div>
     <div class="row"><div><b>WhatsApp</b><span class="sub">Message us anytime</span></div><a href="https://wa.me/16477086815" target="_blank" rel="noopener">💬 Chat</a></div>
-    <div class="row"><div><b>Email</b></div><a href="mailto:robinwasti@leafcanada.org">✉️ Email us</a></div>
+    <div class="row"><div><b>Email</b></div><a href="mailto:robinwasti@leafcanada.org">✉️ Email Us</a></div>
     <div class="row"><div><b>Facebook</b></div><a href="https://www.facebook.com/people/LEAF-Canada/100076973430224/" target="_blank" rel="noopener">LEAF Canada</a></div>
   </div>
   <h2>Give</h2>
@@ -200,11 +203,11 @@ const up=EVENTS.filter(e=>e.date>=today).sort((a,b)=>a.date<b.date?-1:1);
 const card=(e,full)=>{const[y,m,d]=e.date.split("-").map(Number);const dow=DAY[new Date(y,m-1,d).getDay()];
   return `<div class="card"><div class="ev"><div class="date"><b>${d}</b><span>${MON[m-1]}</span></div><div>
   <h3>${esc(e.title)}${e.badge?`<span class="badge">${esc(e.badge)}</span>`:""}</h3>
-  <div class="sub">${dow} · ${esc(e.time)}<br>${esc(e.place)}</div></div></div>
+  <div class="sub">${dow} · ${esc(e.time)}<br>${esc(e.place)}</div></div>
+  ${e.poster?`<a class="thumb" href="${R+esc(e.poster)}" aria-label="View poster"><img src="${R+esc(e.poster)}" alt="${esc(e.title)} poster" loading="lazy"></a>`:""}</div>
   ${full&&e.text?`<p style="margin:10px 0 0">${esc(e.text)}</p>`:""}
-  ${full&&e.poster?`<a href="${R+esc(e.poster)}" target="_blank" rel="noopener"><img class="poster" src="${R+esc(e.poster)}" alt="${esc(e.title)} poster" loading="lazy"></a>`:""}
   ${full&&e.contacts?e.contacts.map(([nm,t])=>`<div class="row"><div><b>${esc(nm)}</b></div><a href="tel:${t.replace(/\D/g,"")}">📞 ${esc(t)}</a></div>`).join(""):""}
-  <div class="btns"><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place)}" target="_blank" rel="noopener">📍 Directions</a>${e.ics?calMenu(e.ics,e.gcal):""}${full?"":`<a class="btn" href="#events">More events</a>`}</div></div>`};
+  <div class="btns"><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place)}" target="_blank" rel="noopener">📍 Directions</a>${e.ics?calMenu(e.ics,e.gcal):""}${full?"":`<a class="btn" href="#events">More Events</a>`}</div></div>`};
 const none=`<div class="card empty">No special events right now.<br>Join us any Sunday at 4:00 PM!</div>`;
 $("#next-ev").innerHTML=up.length?card(up[0],false):none;
 $("#ev-list").innerHTML=up.length?up.map(e=>card(e,true)).join(""):none;
@@ -223,6 +226,10 @@ document.addEventListener("click",ev=>{const a=ev.target.closest("a,button,summa
   if(/google\.com\/maps/.test(h))track("get_directions");else if(/wa\.me\/\d+\?text/.test(h))track("zoom_link_request");else if(/wa\.me/.test(h))track("whatsapp_click");
   else if(h.startsWith("tel:"))track("phone_call");else if(h.startsWith("mailto:"))track("email_click");else if(/g\.page/.test(h))track("google_review_click");
   else if(/prayer-request/.test(h))track("prayer_request_open");else if(a.id==="copy")track("copy_donation_email");else if(/calendar\.google|\.ics$/.test(h))track("add_to_calendar",{type:/\.ics$/.test(h)?"ics":"google"});},true);
+// Poster pop-up
+document.addEventListener("click",ev=>{const t=ev.target.closest("a.thumb");if(!t)return;ev.preventDefault();let d=$("#lb");
+  if(!d){d=document.createElement("dialog");d.id="lb";d.innerHTML='<button type="button" aria-label="Close">✕</button><img alt="">';document.body.appendChild(d);d.addEventListener("click",e=>{if(e.target===d||e.target.tagName==="BUTTON")d.close()})}
+  d.querySelector("img").src=t.href;d.showModal()});
 // Give
 $("#copy").addEventListener("click",async()=>{const b=$("#copy");try{await navigator.clipboard.writeText("leafcanadas@gmail.com");b.textContent="Copied!"}catch(e){b.textContent="Press and hold the email to copy"}setTimeout(()=>b.textContent="Copy Email",2500)});
 // Offline support
