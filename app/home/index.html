@@ -15,6 +15,8 @@
 <link rel="icon" href="../../assets/favicon.png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Nunito+Sans:wght@400;700;800&display=swap">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CK186SBEZ9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-CK186SBEZ9",{page_title:"App"});</script>
 <style>
 /* The LEAF phone app: four tabs (Home, Events, Zoom, Contact). Same greens and fonts as the website. */
 :root{color-scheme:light dark;--g:#1C6D17;--mint:#DBEFC2;--lime:#88C638;--forest:#2D4213;--ink:#1f2a17;--soft:#f4f9ec;--line:#e3ecd6;
@@ -62,6 +64,19 @@ main{padding:4px 16px calc(env(safe-area-inset-bottom) + 96px)}
 .foot{text-align:center;font-size:13px;color:var(--muted);margin:20px 0 4px}
 .off{display:none;background:#fff3cd;color:#6b5200;font-size:13px;text-align:center;padding:6px}
 body.offline .off{display:block}
+.quick{grid-template-columns:repeat(3,1fr)}
+.cal{position:relative;flex:1 1 auto;display:flex}.cal>summary{list-style:none;flex:1}.cal>summary::-webkit-details-marker{display:none}
+.calmenu{position:absolute;z-index:6;bottom:calc(100% + 6px);left:0;right:0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:6px;display:flex;flex-direction:column}
+.calmenu a{padding:12px;border-radius:10px;text-decoration:none;font-weight:800;color:var(--link)}.calmenu a:active{background:var(--soft)}
+.verse{border-radius:18px;padding:18px;margin:14px 0 0;background:var(--forest);color:var(--mint);text-align:center}
+.verse .vl{font-family:"Krona One",sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-bottom:8px}
+.verse q{display:block;font-weight:800;font-size:17px;line-height:1.45;quotes:"“" "”"}
+.verse .vr{font-size:13px;margin-top:8px;opacity:.85}
+.season-christmas .verse{background:linear-gradient(160deg,#8e1c16,#5c0f0b);color:#f6e2a6}.season-christmas .verse .vl::before,.season-christmas .verse .vl::after{content:" ✦ ";color:#f1c75b}
+.season-newyear .verse{background:linear-gradient(160deg,#1d2f5a,#0f1a33);color:#f2e3b3}
+.season-holyweek .verse{background:linear-gradient(160deg,#3d1f4f,#24112f);color:#eadcf3}
+.season-easter .verse{background:linear-gradient(160deg,#fbf3d6,#f1e2a8);color:#4a3a06}
+.season-thanksgiving .verse{background:linear-gradient(160deg,#8a4a12,#5a2c08);color:#fbe3c2}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:var(--card);box-shadow:0 -2px 10px rgba(30,60,20,.06);border-top:1px solid var(--line);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px)}
 nav a{flex:1;text-align:center;text-decoration:none;color:var(--navoff);font-size:12px;font-weight:800;padding:4px 0;border-radius:12px}
 nav a span{display:block;font-size:22px;line-height:1.3;filter:grayscale(1);opacity:.6}
@@ -80,19 +95,24 @@ nav a.on{color:var(--link);background:var(--soft)}nav a.on span{filter:none;opac
     <div class="when">Sundays · 4:00 PM</div>
     <div class="sub">In person · Brampton Community Baptist Church<br>Urdu, Punjabi &amp; English</div>
     <div class="pill" id="sun-next"></div>
+    <div class="btns"><details class="cal"><summary class="btn line">📅 Add to Calendar</summary><div class="calmenu"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=LEAF%20Canada%20Sunday%20Worship&amp;dates=20261220T160000/20261220T180000&amp;ctz=America/Toronto&amp;location=Brampton%20Community%20Baptist%20Church%2C%201989%20North%20Park%20Dr.%2C%20Brampton%2C%20ON%20L6S%205X5&amp;details=Weekly%20worship%20in%20Urdu%2C%20Punjabi%20and%20English.%0Ahttps%3A//www.leafcanada.org/&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DSU" target="_blank" rel="noopener">Google Calendar</a><a href="../../assets/cal/weekly-sunday-service.ics" download>Apple / Phone Calendar</a></div></details></div>
   </div>
   <div class="card">
     <h3>Prayer Meeting</h3>
     <div class="when">Thursdays · 8:00 PM</div>
     <div class="sub">Online on Zoom · Worship, devotional &amp; prayer</div>
     <div class="pill" id="thu-next"></div>
+    <div class="btns"><details class="cal"><summary class="btn line">📅 Add to Calendar</summary><div class="calmenu"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=LEAF%20Canada%20Prayer%20Meeting%20%28Zoom%29&amp;dates=20261217T200000/20261217T210000&amp;ctz=America/Toronto&amp;location=Online%20%28Zoom%29&amp;details=Weekly%20prayer%20meeting%20on%20Zoom.%20Message%20us%20on%20WhatsApp%20at%20647-708-6815%20for%20the%20link.%0Ahttps%3A//www.leafcanada.org/&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DTH" target="_blank" rel="noopener">Google Calendar</a><a href="../../assets/cal/weekly-prayer-meeting.ics" download>Apple / Phone Calendar</a></div></details></div>
   </div>
   <div class="quick">
     <a href="https://www.google.com/maps/search/?api=1&amp;query=Brampton%20Community%20Baptist%20Church%2C%201989%20North%20Park%20Dr.%20Brampton%20ON%20L6S%205X5" target="_blank" rel="noopener"><span>📍</span>Directions</a>
     <a href="#zoom"><span>💻</span>Zoom</a>
     <a href="tel:6477086815"><span>📞</span>Call</a>
-    <a href="#contact"><span>🙏</span>Give</a>
+    <a href="#contact"><span>💚</span>Give</a>
+    <a href="../../prayer-request/"><span>🙏</span>Prayer Request</a>
+    <a href="https://g.page/r/CT5xg1egYN2jEBM/review" target="_blank" rel="noopener"><span>⭐</span>Review Us</a>
   </div>
+  <div class="verse" id="verse"><div class="vl" id="vl">Verse of the Week</div><q id="vt"></q><div class="vr"><span id="vr"></span> · ESV</div></div>
   <h2>Next event</h2>
   <div id="next-ev"></div>
 </section>
@@ -118,6 +138,11 @@ nav a.on{color:var(--link);background:var(--soft)}nav a.on span{filter:none;opac
     <div class="btns"><a class="btn wa" href="https://wa.me/16477086815?text=Hello%20LEAF%20Canada%21%20I%20would%20like%20to%20join%20the%20Sunday%20Worship%20Service%20%284%3A00%20PM%29%20on%20Zoom.%20Could%20you%20please%20send%20me%20the%20Zoom%20link%3F%20Thank%20you%20and%20God%20bless%21" target="_blank" rel="noopener">Request Zoom link</a></div>
   </div>
   <p class="sub" style="padding:0 4px">Tap the button to send us a WhatsApp message, and we'll reply with the Zoom link.</p>
+  <div class="card">
+    <h3>Need Prayer?</h3>
+    <div class="sub">Send a private prayer request to our pastors.</div>
+    <div class="btns"><a class="btn" href="../../prayer-request/">🙏 Send a Prayer Request</a></div>
+  </div>
 </section>
 
 <section class="tab" data-tab="contact">
@@ -133,6 +158,7 @@ nav a.on{color:var(--link);background:var(--soft)}nav a.on span{filter:none;opac
     <div class="row"><div><b>Pastor Robin Wasti</b><span class="sub">Church office</span></div><a href="tel:6477086815">📞 647-708-6815</a></div>
     <div class="row"><div><b>WhatsApp</b><span class="sub">Message us anytime</span></div><a href="https://wa.me/16477086815" target="_blank" rel="noopener">💬 Chat</a></div>
     <div class="row"><div><b>Email</b></div><a href="mailto:robinwasti@leafcanada.org">✉️ Email us</a></div>
+    <div class="row"><div><b>Google</b><span class="sub">Visited us? Tell others</span></div><a href="https://g.page/r/CT5xg1egYN2jEBM/review" target="_blank" rel="noopener">⭐ Leave a review</a></div>
     <div class="row"><div><b>Facebook</b></div><a href="https://www.facebook.com/people/LEAF-Canada/100076973430224/" target="_blank" rel="noopener">LEAF Canada</a></div>
   </div>
   <h2>Give</h2>
@@ -142,7 +168,7 @@ nav a.on{color:var(--link);background:var(--soft)}nav a.on span{filter:none;opac
     <div class="sub">Autodeposit is on, so no security question is needed.</div>
     <div class="btns"><button class="btn line" id="copy">Copy Email</button></div>
   </div>
-  <p class="foot"><a href="../../">Open the full LEAF Canada website</a></p>
+  <p class="foot"><a href="../../">Open the full LEAF Canada website</a> · <a href="../../ur/" lang="ur">اردو ویب سائٹ</a></p>
 </section>
 
 </main>
@@ -154,8 +180,9 @@ nav a.on{color:var(--link);background:var(--soft)}nav a.on span{filter:none;opac
 </nav>
 <script>
 {
-const R="../../", EVENTS=[{"date": "2027-01-01", "time": "4:00 PM", "title": "New Year's Day Service", "place": "Brampton Community Baptist Church, 1989 North Park Dr., Brampton, ON L6S 5X5", "text": "Start the new year in worship and prayer! Join us as we thank God for His faithfulness and trust Him for the year ahead. Everyone is welcome, so bring your family and friends.", "contacts": [["Pastor Robin Wasti", "647-708-6815"]], "poster": "assets/events/2027-new-years-day-service.jpg"}, {"date": "2026-12-25", "time": "4:00 PM", "title": "Christmas Day Service", "place": "Brampton Community Baptist Church, 1989 North Park Dr., Brampton, ON L6S 5X5", "text": "Celebrate the birth of our Saviour with us! Join us for worship, carols and the Christmas message. Everyone is welcome, so bring your family and friends.", "contacts": [["Pastor Robin Wasti", "647-708-6815"]], "poster": "assets/events/2026-christmas-day-service.jpg"}, {"date": "2026-12-13", "time": "6:30 PM", "title": "Christmas Outreach Dinner", "place": "Gore Meadows Community Centre, 10150 The Gore Rd, Brampton, ON L6P 0A6", "text": "Celebrate the joy, hope and love of Christmas! Dinner, games, carols, a Christmas play and more. Everyone is welcome, so bring your family and friends.", "badge": "Sold Out", "contacts": [["Pastor Robin Wasti", "647-708-6815"], ["Shamas Pervez", "647-628-1740"]], "poster": "assets/events/2026-christmas-outreach-dinner.jpg"}, {"date": "2024-03-31", "time": "4:00 – 7:00 PM", "title": "Easter Worship Service", "place": "1989 North Park Dr., Brampton", "text": "Holy Week services: Palm Sunday, Good Friday and Easter."}, {"date": "2024-03-29", "time": "2:00 – 5:00 PM", "title": "Good Friday Worship Service", "place": "1989 North Park Dr., Brampton", "text": "Part of our Holy Week services."}, {"date": "2024-03-24", "time": "4:00 – 7:00 PM", "title": "Palm Sunday Worship Service", "place": "1989 North Park Dr., Brampton", "text": "Part of our Holy Week services."}, {"date": "2023-12-02", "time": "6:30 PM", "title": "2023 Outreach Christmas Dinner", "place": "Galaxy Grand Convention Centre, 200 Advance Blvd, Brampton", "text": "A community outreach dinner full of joy, happiness, games and fun."}, {"date": "2023-01-01", "time": "4:00 – 7:00 PM", "title": "New Year's Service", "place": "1989 North Park Dr., Brampton", "text": ""}, {"date": "2022-12-25", "time": "4:00 – 7:00 PM", "title": "Christmas Service", "place": "1989 North Park Dr., Brampton", "text": "Combined Christmas and New Year's services."}, {"date": "2022-12-10", "time": "6:30 PM", "title": "Christmas Outreach Dinner", "place": "Galaxy Grand Convention Centre, 200 Advance Blvd, Brampton", "text": "Carol singing, Santa Claus, a festive dinner, entertainment, games and gifts."}, {"date": "2022-10-16", "time": "4:00 – 6:30 PM", "title": "Guest Speaker: Professor Nazirullah", "place": "Brampton Community Baptist Church, 1989 North Park Dr.", "text": ""}];
+const R="../../", EVENTS=[{"date": "2027-01-01", "time": "4:00 PM", "title": "New Year's Day Service", "place": "Brampton Community Baptist Church, 1989 North Park Dr., Brampton, ON L6S 5X5", "text": "Start the new year in worship and prayer! Join us as we thank God for His faithfulness and trust Him for the year ahead. Everyone is welcome, so bring your family and friends.", "contacts": [["Pastor Robin Wasti", "647-708-6815"]], "poster": "assets/events/2027-new-years-day-service.jpg", "ics": "assets/cal/2027-01-01-new-year-s-day-service.ics", "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=New%20Year%27s%20Day%20Service&dates=20270101T160000/20270101T180000&ctz=America/Toronto&location=Brampton%20Community%20Baptist%20Church%2C%201989%20North%20Park%20Dr.%2C%20Brampton%2C%20ON%20L6S%205X5&details=Start%20the%20new%20year%20in%20worship%20and%20prayer%21%20Join%20us%20as%20we%20thank%20God%20for%20His%20faithfulness%20and%20trust%20Him%20for%20the%20year%20ahead.%20Everyone%20is%20welcome%2C%20so%20bring%20your%20family%20and%20friends.%0Ahttps%3A//www.leafcanada.org/"}, {"date": "2026-12-25", "time": "4:00 PM", "title": "Christmas Day Service", "place": "Brampton Community Baptist Church, 1989 North Park Dr., Brampton, ON L6S 5X5", "text": "Celebrate the birth of our Saviour with us! Join us for worship, carols and the Christmas message. Everyone is welcome, so bring your family and friends.", "contacts": [["Pastor Robin Wasti", "647-708-6815"]], "poster": "assets/events/2026-christmas-day-service.jpg", "ics": "assets/cal/2026-12-25-christmas-day-service.ics", "gcal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Christmas%20Day%20Service&dates=20261225T160000/20261225T180000&ctz=America/Toronto&location=Brampton%20Community%20Baptist%20Church%2C%201989%20North%20Park%20Dr.%2C%20Brampton%2C%20ON%20L6S%205X5&details=Celebrate%20the%20birth%20of%20our%20Saviour%20with%20us%21%20Join%20us%20for%20worship%2C%20carols%20and%20the%20Christmas%20message.%20Everyone%20is%20welcome%2C%20so%20bring%20your%20family%20and%20friends.%0Ahttps%3A//www.leafcanada.org/"}, {"date": "2026-12-13", "time": "6:30 PM", "title": "Christmas Outreach Dinner", "place": "Gore Meadows Community Centre, 10150 The Gore Rd, Brampton, ON L6P 0A6", "text": "Celebrate the joy, hope and love of Christmas! Dinner, games, carols, a Christmas play and more. Everyone is welcome, so bring your family and friends.", "badge": "Sold Out", "contacts": [["Pastor Robin Wasti", "647-708-6815"], ["Shamas Pervez", "647-628-1740"]], "poster": "assets/events/2026-christmas-outreach-dinner.jpg"}, {"date": "2024-03-31", "time": "4:00 – 7:00 PM", "title": "Easter Worship Service", "place": "1989 North Park Dr., Brampton", "text": "Holy Week services: Palm Sunday, Good Friday and Easter."}, {"date": "2024-03-29", "time": "2:00 – 5:00 PM", "title": "Good Friday Worship Service", "place": "1989 North Park Dr., Brampton", "text": "Part of our Holy Week services."}, {"date": "2024-03-24", "time": "4:00 – 7:00 PM", "title": "Palm Sunday Worship Service", "place": "1989 North Park Dr., Brampton", "text": "Part of our Holy Week services."}, {"date": "2023-12-02", "time": "6:30 PM", "title": "2023 Outreach Christmas Dinner", "place": "Galaxy Grand Convention Centre, 200 Advance Blvd, Brampton", "text": "A community outreach dinner full of joy, happiness, games and fun."}, {"date": "2023-01-01", "time": "4:00 – 7:00 PM", "title": "New Year's Service", "place": "1989 North Park Dr., Brampton", "text": ""}, {"date": "2022-12-25", "time": "4:00 – 7:00 PM", "title": "Christmas Service", "place": "1989 North Park Dr., Brampton", "text": "Combined Christmas and New Year's services."}, {"date": "2022-12-10", "time": "6:30 PM", "title": "Christmas Outreach Dinner", "place": "Galaxy Grand Convention Centre, 200 Advance Blvd, Brampton", "text": "Carol singing, Santa Claus, a festive dinner, entertainment, games and gifts."}, {"date": "2022-10-16", "time": "4:00 – 6:30 PM", "title": "Guest Speaker: Professor Nazirullah", "place": "Brampton Community Baptist Church, 1989 North Park Dr.", "text": ""}];
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const calMenu=(ics,g)=>`<details class="cal"><summary class="btn line">📅 Add to Calendar</summary><div class="calmenu"><a href="${esc(g)}" target="_blank" rel="noopener">Google Calendar</a><a href="${R+esc(ics)}" download>Apple / Phone Calendar</a></div></details>`;
 const MON="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), DAY="Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" ");
 // Tabs
 function show(){const id=(location.hash||"#home").slice(1);const t=document.querySelector(`[data-tab="${id}"]`)?id:"home";
@@ -178,10 +205,25 @@ const card=(e,full)=>{const[y,m,d]=e.date.split("-").map(Number);const dow=DAY[n
   ${full&&e.text?`<p style="margin:10px 0 0">${esc(e.text)}</p>`:""}
   ${full&&e.poster?`<a href="${R+esc(e.poster)}" target="_blank" rel="noopener"><img class="poster" src="${R+esc(e.poster)}" alt="${esc(e.title)} poster" loading="lazy"></a>`:""}
   ${full&&e.contacts?e.contacts.map(([nm,t])=>`<div class="row"><div><b>${esc(nm)}</b></div><a href="tel:${t.replace(/\D/g,"")}">📞 ${esc(t)}</a></div>`).join(""):""}
-  <div class="btns"><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place)}" target="_blank" rel="noopener">📍 Directions</a>${full?"":`<a class="btn" href="#events">More events</a>`}</div></div>`};
+  <div class="btns"><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place)}" target="_blank" rel="noopener">📍 Directions</a>${e.ics?calMenu(e.ics,e.gcal):""}${full?"":`<a class="btn" href="#events">More events</a>`}</div></div>`};
 const none=`<div class="card empty">No special events right now.<br>Join us any Sunday at 4:00 PM!</div>`;
 $("#next-ev").innerHTML=up.length?card(up[0],false):none;
 $("#ev-list").innerHTML=up.length?up.map(e=>card(e,true)).join(""):none;
+// Seasonal verse of the week (same rules as the website)
+{const V={"weekly": [["For God so loved the world, that he gave his only Son, that whoever believes in him should not perish but have eternal life.", "John 3:16"], ["The LORD is my shepherd; I shall not want.", "Psalm 23:1"], ["Come to me, all who labor and are heavy laden, and I will give you rest.", "Matthew 11:28"], ["Trust in the LORD with all your heart, and do not lean on your own understanding. In all your ways acknowledge him, and he will make straight your paths.", "Proverbs 3:5–6"], ["Fear not, for I am with you; be not dismayed, for I am your God; I will strengthen you, I will help you, I will uphold you with my righteous right hand.", "Isaiah 41:10"], ["For I know the plans I have for you, declares the LORD, plans for welfare and not for evil, to give you a future and a hope.", "Jeremiah 29:11"], ["And we know that for those who love God all things work together for good, for those who are called according to his purpose.", "Romans 8:28"], ["Be strong and courageous. Do not be frightened, and do not be dismayed, for the LORD your God is with you wherever you go.", "Joshua 1:9"], ["God is our refuge and strength, a very present help in trouble.", "Psalm 46:1"], ["For where two or three are gathered in my name, there am I among them.", "Matthew 18:20"], ["Whoever is generous to the poor lends to the LORD, and he will repay him for his deed.", "Proverbs 19:17"], ["This is the day that the LORD has made; let us rejoice and be glad in it.", "Psalm 118:24"]], "seasons": {"newyear": {"label": "Happy New Year", "eyebrow": "Happy New Year from", "text": "The steadfast love of the LORD never ceases; his mercies never come to an end; they are new every morning; great is your faithfulness.", "ref": "Lamentations 3:22–23", "btn": ["Plan Your Visit", "#visit"]}, "christmas": {"label": "Merry Christmas", "eyebrow": "Merry Christmas from", "text": "Fear not, for behold, I bring you good news of great joy that will be for all the people. For unto you is born this day in the city of David a Savior, who is Christ the Lord.", "ref": "Luke 2:10–11", "btn": ["Christmas Services", "#events"]}, "holyweek": {"label": "Holy Week", "eyebrow": "Holy Week at", "text": "But he was pierced for our transgressions; he was crushed for our iniquities; upon him was the chastisement that brought us peace, and with his wounds we are healed.", "ref": "Isaiah 53:5", "btn": ["Easter Services", "#events"]}, "easter": {"label": "He Is Risen!", "eyebrow": "Happy Easter from", "text": "He is not here, for he has risen, as he said.", "ref": "Matthew 28:6", "btn": ["Easter Services", "#events"]}, "thanksgiving": {"label": "Happy Thanksgiving", "eyebrow": "Happy Thanksgiving from", "text": "Oh give thanks to the LORD, for he is good, for his steadfast love endures forever!", "ref": "Psalm 107:1", "btn": ["Plan Your Visit", "#visit"]}}};const now=new Date(),y=now.getFullYear(),md=(now.getMonth()+1)*100+now.getDate(),day=d=>Math.floor(d/864e5);
+const easter=yr=>{const a=yr%19,b=Math.floor(yr/100),c=yr%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(yr,mo-1,da)};
+const diff=Math.round((new Date(y,now.getMonth(),now.getDate())-easter(y))/864e5);
+const oct1=new Date(y,9,1),tg=new Date(y,9,1+((8-oct1.getDay())%7)+7),tdiff=Math.round((new Date(y,now.getMonth(),now.getDate())-tg)/864e5);
+let s=null;if(md>=1231||md<=106)s="newyear";else if(md>=1201)s="christmas";else if(diff>=-7&&diff<0)s="holyweek";else if(diff>=0&&diff<=7)s="easter";else if(tdiff>=-3&&tdiff<=1)s="thanksgiving";
+let v;if(s&&V.seasons&&V.seasons[s]){document.documentElement.classList.add("season-"+s);const S=V.seasons[s];v=[S.text,S.ref];$("#vl").textContent=S.label}
+else if(V.weekly){const jan1=new Date(y,0,1),wk=Math.floor((day(now)-day(jan1)+jan1.getDay())/7);v=V.weekly[(y*53+wk)%V.weekly.length]}
+if(v){$("#vt").textContent=v[0];$("#vr").textContent=v[1]}else $("#verse").remove()}
+// Count taps (Google Analytics)
+const track=(n,p)=>{try{gtag("event",n,Object.assign({source:"app"},p||{}))}catch(e){}};
+document.addEventListener("click",ev=>{const a=ev.target.closest("a,button,summary");if(!a)return;const h=a.getAttribute("href")||"";
+  if(/google\.com\/maps/.test(h))track("get_directions");else if(/wa\.me\/\d+\?text/.test(h))track("zoom_link_request");else if(/wa\.me/.test(h))track("whatsapp_click");
+  else if(h.startsWith("tel:"))track("phone_call");else if(h.startsWith("mailto:"))track("email_click");else if(/g\.page/.test(h))track("google_review_click");
+  else if(/prayer-request/.test(h))track("prayer_request_open");else if(a.id==="copy")track("copy_donation_email");else if(/calendar\.google|\.ics$/.test(h))track("add_to_calendar",{type:/\.ics$/.test(h)?"ics":"google"});},true);
 // Give
 $("#copy").addEventListener("click",async()=>{const b=$("#copy");try{await navigator.clipboard.writeText("leafcanadas@gmail.com");b.textContent="Copied!"}catch(e){b.textContent="Press and hold the email to copy"}setTimeout(()=>b.textContent="Copy Email",2500)});
 // Offline support

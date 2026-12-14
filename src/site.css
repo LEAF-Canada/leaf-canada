@@ -175,9 +175,9 @@ nav a.cta:hover,nav a.cta[aria-current]{background:#fff;color:var(--g)}
 }
 
 /* add to calendar */
-.evbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}.evbtns .btn,.evbtns .cal{margin-top:12px}
-.cal{position:relative;border:0;background:none;margin:0}
-.cal>summary{list-style:none;cursor:pointer;justify-content:center}.cal>summary::-webkit-details-marker{display:none}
+.evbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.evbtns .btn{margin-top:0}
+details.cal{position:relative;border:0;background:none;margin:0;border-radius:0;box-shadow:none}
+details.cal>summary.btn{list-style:none;cursor:pointer;justify-content:center;margin:0}details.cal>summary.btn.sm{min-height:40px;padding:0 18px;font-size:15px}details.cal>summary.btn:not(.sm){min-height:46px;padding:0 24px}.cal>summary::-webkit-details-marker{display:none}
 .cal>summary::after{content:" ▾";white-space:pre}
 .calmenu{position:absolute;z-index:5;top:calc(100% + 6px);left:0;min-width:220px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;display:flex;flex-direction:column}
 .calmenu a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:700}.calmenu a:hover{background:var(--soft)}

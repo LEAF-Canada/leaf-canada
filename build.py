@@ -106,11 +106,16 @@ def write_ics(name, title, start, end, place, desc, rrule=None):
     return f"assets/cal/{name}.ics"
 
 
-def cal_buttons(name, title, start, end, place, desc, rrule=None, cls="btn line sm"):
+def cal_links(name, title, start, end, place, desc, rrule=None):
     ics = write_ics(name, title, start, end, place, desc, rrule)
     f = lambda dt: dt.strftime("%Y%m%dT%H%M%S")
     g = ("https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + quote(title) + "&dates=" + f(start) + "/" + f(end)
          + "&ctz=America/Toronto&location=" + quote(place) + "&details=" + quote(desc + "\n" + SITE + "/") + (("&recur=" + quote("RRULE:" + rrule)) if rrule else ""))
+    return ics, g
+
+
+def cal_buttons(name, title, start, end, place, desc, rrule=None, cls="btn line sm"):
+    ics, g = cal_links(name, title, start, end, place, desc, rrule)
     return (f'<details class="cal"><summary class="{cls}">Add to Calendar</summary><div class="calmenu">'
             f'<a href="{e(g)}" target="_blank" rel="noopener" data-cal="google">Google Calendar</a>'
             f'<a href="{{R}}{ics}" download data-cal="ics">Apple / Outlook / Phone</a></div></details>')
@@ -334,11 +339,28 @@ def build_app_home():
     """The simplified phone app screen (src/app.html) -> app/home/. The installed app opens here."""
     R = "../../"
     maps = "https://www.google.com/maps/search/?api=1&query=" + quote(f'Brampton Community Baptist Church, {ADDR["street"]} {ADDR["city"]} {ADDR["prov"]} {ADDR["postal"]}')
-    evs = [{k: v for k, v in ev.items() if k in ("date", "time", "title", "place", "text", "badge", "contacts", "poster")} for ev in data["EVENTS"]]
+    evs = []
+    for ev in data["EVENTS"]:
+        x = {k: v for k, v in ev.items() if k in ("date", "time", "title", "place", "text", "badge", "contacts", "poster")}
+        if ev["date"] >= today:
+            st, en = _parse_times(ev["date"], ev["time"])
+            x["ics"], x["gcal"] = cal_links(ev["date"] + "-" + slug(ev["title"]), ev["title"], st, en, ev["place"], ev.get("text", ""))
+        evs.append(x)
+    nd = lambda wd: datetime.date.today() + datetime.timedelta(days=(wd - datetime.date.today().weekday()) % 7)
+    su, th = nd(6), nd(3)
+    sun_ics, sun_g = cal_links("weekly-sunday-service", "LEAF Canada Sunday Worship", datetime.datetime(su.year, su.month, su.day, 16),
+        datetime.datetime(su.year, su.month, su.day, 18), "Brampton Community Baptist Church, 1989 North Park Dr., Brampton, ON L6S 5X5",
+        "Weekly worship in Urdu, Punjabi and English.", "FREQ=WEEKLY;BYDAY=SU")
+    thu_ics, thu_g = cal_links("weekly-prayer-meeting", "LEAF Canada Prayer Meeting (Zoom)", datetime.datetime(th.year, th.month, th.day, 20),
+        datetime.datetime(th.year, th.month, th.day, 21), "Online (Zoom)",
+        "Weekly prayer meeting on Zoom. Message us on WhatsApp at 647-708-6815 for the link.", "FREQ=WEEKLY;BYDAY=TH")
     page = (read("app.html").replace("{R}", R).replace("{MAPS}", e(maps))
             .replace("{WA_SUNDAY}", e(f'https://wa.me/{data["WHATSAPP"]}?text={quote(data["ZOOM_MSG"]["sunday"])}'))
             .replace("{WA_PRAYER}", e(f'https://wa.me/{data["WHATSAPP"]}?text={quote(data["ZOOM_MSG"]["prayer"])}'))
-            .replace("{EVENTS}", json.dumps(evs, ensure_ascii=False).replace("</", "<\\/")))
+            .replace("{EVENTS}", json.dumps(evs, ensure_ascii=False).replace("</", "<\\/"))
+            .replace("{VERSES}", json.dumps(data.get("VERSES", {}), ensure_ascii=False).replace("</", "<\\/"))
+            .replace("{SUN_ICS}", R + sun_ics).replace("{SUN_G}", e(sun_g)).replace("{THU_ICS}", R + thu_ics).replace("{THU_G}", e(thu_g))
+            .replace("{REVIEW_URL}", REVIEW_URL).replace("{GA}", GA_ID))
     os.makedirs(os.path.join(ROOT, "app", "home"), exist_ok=True)
     open(os.path.join(ROOT, "app", "home", "index.html"), "w").write(page)
 
