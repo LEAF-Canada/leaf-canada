@@ -213,9 +213,9 @@ nav a.cta:hover,nav a.cta[aria-current]{background:#fff;color:var(--g)}
 /* language switch + Urdu (right-to-left) */
 .lang{order:2;color:#fff;text-decoration:none;font-weight:700;border:1.5px solid rgba(219,239,194,.6);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}
 .lang:hover{background:rgba(219,239,194,.18)}
-.lang[lang=ur]{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;padding:2px 14px 8px;line-height:1.6}
+.lang[lang=ur]{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-weight:700;font-size:17px;padding:0 16px 6px;line-height:1.7}
 @media(min-width:901px){.bar .lang{order:3;margin-inline-start:6px}}
-@media(max-width:900px){.bar .lang{margin-inline-start:auto}}
+@media(max-width:900px){.bar .lang{margin-inline-start:auto}#menu{order:3}}
 [lang=ur] body,html[lang=ur] body{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic","Nunito Sans",serif;line-height:2.1}
 html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3,html[lang=ur] .eyebrow,html[lang=ur] .verse .vlabel{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;text-transform:none;font-weight:700;line-height:1.9;letter-spacing:0}
 html[lang=ur] h1{font-size:clamp(30px,5vw,54px)}html[lang=ur] h2{font-size:clamp(22px,3vw,32px)}

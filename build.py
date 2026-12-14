@@ -253,6 +253,7 @@ LAYOUT = """<!DOCTYPE html>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{ga}");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Nunito+Sans:wght@300;400;700;800{urfont}&display=swap">
+{langfont}
 <link rel="stylesheet" href="{R}assets/site.css?v={cssv}">
 {schema}
 </head>
@@ -363,7 +364,7 @@ def build():
         page = LAYOUT.format(ga=GA_ID, cssv=CSSV, title=e(title), desc=e(desc), url=SITE + "/" + folder, site=SITE, R=R, pid=pid,
                              schema=schema(pid), header=(ur_header if ur else header).replace("{{LANG_LINK}}", lang_link), body=body, footer=(ur_footer if ur else footer),
                              lang="ur" if ur else "en-CA", dir="rtl" if ur else "ltr", locale="ur_PK" if ur else "en_CA", alts=alts,
-                             urfont="&family=Noto+Nastaliq+Urdu:wght@400;700" if ur else "",
+                             urfont="&family=Noto+Nastaliq+Urdu:wght@400;700" if ur else "", langfont="" if ur else '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@700&text=%D8%A7%D8%B1%D8%AF%D9%88&display=swap">',
                              extra=HASH_FWD if pid == "home" else "")
         page = links(page, R)
         out = os.path.join(ROOT, folder, "index.html")
