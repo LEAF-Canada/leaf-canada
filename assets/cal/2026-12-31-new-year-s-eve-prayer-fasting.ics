@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//LEAF Canada//Website//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2026-12-31-new-year-s-eve-prayer-fasting@leafcanada.org
+DTSTAMP:20261231T220000Z
+DTSTART;TZID=America/Toronto:20261231T220000
+DTEND;TZID=America/Toronto:20270101T000000
+SUMMARY:New Year's Eve Prayer & Fasting
+LOCATION:47 Roulette Cres.\, Brampton\, ON L7A 4R6
+DESCRIPTION:As we come to the end of 2026\, let us gather in prayer and fasting to thank God and enter the New Year with hearts full of gratitude\, faith and expectation for what He will do. Please send us your prayer requests and thanksgiving so we can remember them together before the Lord.
+URL:https://www.leafcanada.org/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:New Year's Eve Prayer & Fasting
+END:VALARM
+END:VEVENT
+END:VCALENDAR

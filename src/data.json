@@ -1,6 +1,21 @@
 {
  "EVENTS": [
   {
+   "date": "2026-12-31",
+   "time": "10:00 PM – 12:00 AM",
+   "title": "New Year's Eve Prayer & Fasting",
+   "place": "47 Roulette Cres., Brampton, ON L7A 4R6",
+   "text": "As we come to the end of 2026, let us gather in prayer and fasting to thank God and enter the New Year with hearts full of gratitude, faith and expectation for what He will do. Please send us your prayer requests and thanksgiving so we can remember them together before the Lord.",
+   "contacts": [
+    [
+     "Pastor Robin Wasti",
+     "647-708-6815"
+    ]
+   ],
+   "poster": "assets/events/2026-prayer-and-fasting.jpg",
+   "iso": "2026-12-31T22:00:00-05:00"
+  },
+  {
    "date": "2027-01-01",
    "time": "4:00 PM",
    "title": "New Year's Day Service",

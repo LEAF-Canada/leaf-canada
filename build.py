@@ -104,6 +104,8 @@ def _parse_times(date, tstr, default_hours=2):
         return start, start + datetime.timedelta(hours=default_hours)
     start = to_dt(*parts[0])
     end = to_dt(*parts[1]) if len(parts) > 1 else start + datetime.timedelta(hours=default_hours)
+    if end <= start:
+        end += datetime.timedelta(days=1)  # e.g. 10:00 PM – 12:00 AM
     return start, end
 
 
