@@ -86,6 +86,8 @@ html[lang=ur] .card h3{font-size:19px;line-height:1.9}html[lang=ur] .when{font-s
 html[lang=ur] .btn{line-height:1.6;padding-block:4px}
 html[lang=ur] header h1{font-family:"Krona One",sans-serif}
 .ltr{direction:ltr;unicode-bidi:isolate}
+.notice{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff4e5;color:#8a4b00;font-weight:700;font-size:14px;line-height:1.4;border:1px solid #f3c98b}
+@media (prefers-color-scheme:dark){.notice{background:#3a2a12;color:#ffcf8a;border-color:#6b4a1c}}
 </style>
 </head>
 <body>
@@ -109,6 +111,7 @@ html[lang=ur] header h1{font-family:"Krona One",sans-serif}
     <div class="when" data-t="thuWhen">Thursdays · 8:00 PM</div>
     <div class="sub" data-t="thuWhere">Online on Zoom · Worship, devotional &amp; prayer</div>
     <div class="pill" id="thu-next"></div>
+    <div class="notice" id="thu-note" hidden></div>
     <div class="btns"><a class="btn wa" href="https://wa.me/16477086815?text=Hello%20LEAF%20Canada%21%20I%20would%20like%20to%20join%20the%20Thursday%20Prayer%20Meeting%20%288%3A00%20PM%29%20on%20Zoom.%20Could%20you%20please%20send%20me%20the%20Zoom%20link%3F%20Thank%20you%20and%20God%20bless%21" target="_blank" rel="noopener" data-t="zoom">Request Zoom Link</a><a class="btn" href="../../prayer-request/">🙏 <span data-t="prayReq">Prayer Request</span></a></div>
     <div class="sub" style="margin-top:8px" data-t="prayNote">Can't join? Send us a prayer request and our pastors will pray for you.</div>
     <div class="btns"><details class="cal"><summary class="btn line">📅 <span data-t="addcal">Add to Calendar</span></summary><div class="calmenu"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=LEAF%20Canada%20Prayer%20Meeting%20%28Zoom%29&amp;dates=20261231T200000/20261231T210000&amp;ctz=America/Toronto&amp;location=Online%20%28Zoom%29&amp;details=Weekly%20prayer%20meeting%20on%20Zoom.%20Message%20us%20on%20WhatsApp%20at%20647-708-6815%20for%20the%20link.%0Ahttps%3A//www.leafcanada.org/&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DTH" target="_blank" rel="noopener">Google Calendar</a><a href="../../assets/cal/weekly-prayer-meeting.ics" download data-t="applecal">Apple / Phone Calendar</a></div></details></div>
@@ -203,12 +206,19 @@ function show(){const id=(location.hash||"#home").slice(1);const t=document.quer
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.hash==="#"+t));scrollTo(0,0);if(t==="live")loadVideo()}
 addEventListener("hashchange",show);
 // ---- Next Sunday service / Thursday prayer meeting ----
-function next(day,h,m,len){const n=new Date(),d=new Date(n);d.setHours(h,m,0,0);d.setDate(d.getDate()+((day-n.getDay()+7)%7));
-  if(n-d>len*60000)d.setDate(d.getDate()+7);if(n>=d)return[T("now"),"now"];
+const CANCELLED=[{"day": "thursday", "date": "2026-12-31", "en": "No Zoom prayer meeting on Thursday, Dec 31. Join us instead for New Year's Eve Prayer & Fasting at 10:00 PM.", "ur": "جمعرات، 31 دسمبر کو زوم پر دعائیہ اجلاس نہیں ہوگا۔ اس کے بجائے رات 10 بجے نئے سال کی شام کی دعا اور روزے میں شامل ہوں۔"}];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+function next(day,h,m,len,skip){const n=new Date(),d=new Date(n);d.setHours(h,m,0,0);d.setDate(d.getDate()+((day-n.getDay()+7)%7));
+  if(n-d>len*60000)d.setDate(d.getDate()+7);
+  while((skip||[]).includes(ymd(d)))d.setDate(d.getDate()+7);
+  if(n>=d)return[T("now"),"now"];
   const days=Math.round((new Date(d).setHours(0,0,0,0)-new Date(n).setHours(0,0,0,0))/864e5);
   return[days===0?T("today"):days===1?T("tomorrow"):L==="ur"?`${UR.next}: ${DAY.ur[d.getDay()]}، ${d.getDate()} ${MON.ur[d.getMonth()]}`:`Next: ${DAY.en[d.getDay()]}, ${MON.en[d.getMonth()]} ${d.getDate()}`,""]}
 function pill(id,[t,c]){const p=document.getElementById(id);if(p){p.textContent=t;p.className="pill "+c}}
-const tick=()=>{pill("sun-next",next(0,16,0,120));pill("thu-next",next(4,20,0,90))};
+const skips=w=>CANCELLED.filter(c=>c.day===w).map(c=>c.date);
+const tick=()=>{pill("sun-next",next(0,16,0,120,skips("sunday")));pill("thu-next",next(4,20,0,90,skips("thursday")));
+  const t=ymd(new Date()),c=CANCELLED.find(c=>c.day==="thursday"&&c.date>=t),el=document.getElementById("thu-note");
+  if(el){el.hidden=!c;if(c)el.textContent=(L==="ur"&&c.ur)?c.ur:c.en}};
 // ---- Events (past ones hide themselves) ----
 const calMenu=(ics,g)=>`<details class="cal"><summary class="btn line">📅 ${T("addcal")}</summary><div class="calmenu"><a href="${esc(g)}" target="_blank" rel="noopener">Google Calendar</a><a href="${R+esc(ics)}" download>${T("applecal")}</a></div></details>`;
 function render(){const n=new Date(),today=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`;

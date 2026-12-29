@@ -425,5 +425,13 @@
     ]
    }
   }
- }
+ },
+ "CANCELLED": [
+  {
+   "day": "thursday",
+   "date": "2026-12-31",
+   "en": "No Zoom prayer meeting on Thursday, Dec 31. Join us instead for New Year's Eve Prayer & Fasting at 10:00 PM.",
+   "ur": "جمعرات، 31 دسمبر کو زوم پر دعائیہ اجلاس نہیں ہوگا۔ اس کے بجائے رات 10 بجے نئے سال کی شام کی دعا اور روزے میں شامل ہوں۔"
+  }
+ ]
 }

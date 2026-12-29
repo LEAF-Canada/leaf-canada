@@ -176,6 +176,11 @@ def event_html(ev, past):
 
 
 def render_dynamic(body):
+    for c in data.get("CANCELLED", []):
+        if c["date"] >= today and c["day"] == "thursday" and "<h1>Prayer Meetings</h1>" in body:
+            note = (f'<div class="wrap" style="padding:0 clamp(16px,4vw,50px)"><div class="notice" data-until="{c["date"]}">⚠️ {e(c["en"])}</div></div>'
+                    '<script>document.querySelectorAll(".notice[data-until]").forEach(n=>{const d=new Date(),t=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(n.dataset.until<t)n.parentNode.remove()})</script>')
+            body = body.replace('<div class="band">', note + '\n  <div class="band">', 1)
     evs = data["EVENTS"]
     up = sorted([x for x in evs if x["date"] >= today], key=lambda x: x["date"])
     past = sorted([x for x in evs if x["date"] < today], key=lambda x: x["date"], reverse=True)
@@ -398,6 +403,7 @@ def build_app_home():
             .replace("{WA_SUNDAY}", e(f'https://wa.me/{data["WHATSAPP"]}?text={quote(data["ZOOM_MSG"]["sunday"])}'))
             .replace("{WA_PRAYER}", e(f'https://wa.me/{data["WHATSAPP"]}?text={quote(data["ZOOM_MSG"]["prayer"])}'))
             .replace("{EVENTS}", json.dumps(evs, ensure_ascii=False).replace("</", "<\\/"))
+            .replace("{CANCELLED}", json.dumps(data.get("CANCELLED", []), ensure_ascii=False).replace("</", "<\\/"))
             .replace("{VERSES}", json.dumps(data.get("VERSES", {}), ensure_ascii=False).replace("</", "<\\/"))
             .replace("{SUN_ICS}", R + sun_ics).replace("{SUN_G}", e(sun_g)).replace("{THU_ICS}", R + thu_ics).replace("{THU_G}", e(thu_g))
             .replace("{REVIEW_URL}", REVIEW_URL).replace("{GA}", GA_ID).replace("{EMBED}", html.escape(CHURCH_EMBED)).replace("{YT}", YT_CHANNEL))
