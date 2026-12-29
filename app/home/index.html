@@ -109,7 +109,8 @@ html[lang=ur] header h1{font-family:"Krona One",sans-serif}
     <div class="when" data-t="thuWhen">Thursdays · 8:00 PM</div>
     <div class="sub" data-t="thuWhere">Online on Zoom · Worship, devotional &amp; prayer</div>
     <div class="pill" id="thu-next"></div>
-    <div class="btns"><a class="btn wa" href="https://wa.me/16477086815?text=Hello%20LEAF%20Canada%21%20I%20would%20like%20to%20join%20the%20Thursday%20Prayer%20Meeting%20%288%3A00%20PM%29%20on%20Zoom.%20Could%20you%20please%20send%20me%20the%20Zoom%20link%3F%20Thank%20you%20and%20God%20bless%21" target="_blank" rel="noopener" data-t="zoom">Request Zoom Link</a></div>
+    <div class="btns"><a class="btn wa" href="https://wa.me/16477086815?text=Hello%20LEAF%20Canada%21%20I%20would%20like%20to%20join%20the%20Thursday%20Prayer%20Meeting%20%288%3A00%20PM%29%20on%20Zoom.%20Could%20you%20please%20send%20me%20the%20Zoom%20link%3F%20Thank%20you%20and%20God%20bless%21" target="_blank" rel="noopener" data-t="zoom">Request Zoom Link</a><a class="btn" href="../../prayer-request/">🙏 <span data-t="prayReq">Prayer Request</span></a></div>
+    <div class="sub" style="margin-top:8px" data-t="prayNote">Can't join? Send us a prayer request and our pastors will pray for you.</div>
     <div class="btns"><details class="cal"><summary class="btn line">📅 <span data-t="addcal">Add to Calendar</span></summary><div class="calmenu"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=LEAF%20Canada%20Prayer%20Meeting%20%28Zoom%29&amp;dates=20261231T200000/20261231T210000&amp;ctz=America/Toronto&amp;location=Online%20%28Zoom%29&amp;details=Weekly%20prayer%20meeting%20on%20Zoom.%20Message%20us%20on%20WhatsApp%20at%20647-708-6815%20for%20the%20link.%0Ahttps%3A//www.leafcanada.org/&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DTH" target="_blank" rel="noopener">Google Calendar</a><a href="../../assets/cal/weekly-prayer-meeting.ics" download data-t="applecal">Apple / Phone Calendar</a></div></details></div>
   </div>
   <h2 data-t="nextEv">Next Event</h2>
@@ -179,7 +180,8 @@ const UR={tagline:"لائف ایٹرنل ایشین فیلوشپ",offline:"آپ 
  giveSub:"اپنا دہ یکی اور ہدیہ Interac e-Transfer کے ذریعے اس ای میل پر بھیجیں:",auto:"آٹو ڈپازٹ فعال ہے، اس لیے کسی سکیورٹی سوال کی ضرورت نہیں۔",
  copy:"ای میل کاپی کریں",copied:"کاپی ہو گیا!",site:"مکمل ویب سائٹ کھولیں",navHome:"ہوم",navEvents:"پروگرام",navLive:"براہِ راست",navContact:"رابطہ",
  now:"ابھی جاری ہے",today:"آج",tomorrow:"کل",next:"اگلی",more:"مزید پروگرام",none:"اس وقت کوئی خاص پروگرام نہیں۔<br>ہر اتوار شام 4:00 بجے ہمارے ساتھ شامل ہوں!",
- liveNow:"ابھی براہِ راست — خوش آمدید!",recent:"حالیہ عبادات · اگلی براہِ راست عبادت اتوار شام 4:00 بجے",copyHold:"ای میل کو دبا کر رکھیں اور کاپی کریں"};
+ liveNow:"ابھی براہِ راست — خوش آمدید!",recent:"حالیہ عبادات · اگلی براہِ راست عبادت اتوار شام 4:00 بجے",copyHold:"ای میل کو دبا کر رکھیں اور کاپی کریں",
+ prayReq:"دعا کی درخواست",prayNote:"شامل نہیں ہو سکتے؟ ہمیں دعا کی درخواست بھیجیں، ہمارے پاسٹرز آپ کے لیے دعا کریں گے۔"};
 const EN={now:"Happening now",today:"Today",tomorrow:"Tomorrow",more:"More Events",none:"No special events right now.<br>Join us any Sunday at 4:00 PM!",
  liveNow:"We're live now — welcome!",recent:"Recent services · Next live: Sunday 4:00 PM",copy:"Copy Email",copied:"Copied!",copyHold:"Press and hold the email to copy",
  addcal:"Add to Calendar",applecal:"Apple / Phone Calendar",dir:"Directions"};
@@ -234,7 +236,7 @@ const track=(n,p)=>{try{gtag("event",n,Object.assign({source:"app"},p||{}))}catc
 document.addEventListener("click",ev=>{const a=ev.target.closest("a,button,summary");if(!a)return;const h=a.getAttribute("href")||"";
   if(/google\.com\/maps/.test(h))track("get_directions");else if(/wa\.me\/\d+\?text/.test(h))track("zoom_link_request");else if(/wa\.me/.test(h))track("whatsapp_click");
   else if(h.startsWith("tel:"))track("phone_call");else if(h.startsWith("mailto:"))track("email_click");
-  else if(a.id==="copy")track("copy_donation_email");else if(/calendar\.google|\.ics$/.test(h))track("add_to_calendar",{type:/\.ics$/.test(h)?"ics":"google"});},true);
+  else if(/prayer-request/.test(h))track("prayer_request_open");else if(a.id==="copy")track("copy_donation_email");else if(/calendar\.google|\.ics$/.test(h))track("add_to_calendar",{type:/\.ics$/.test(h)?"ics":"google"});},true);
 // ---- Poster pop-up ----
 document.addEventListener("click",ev=>{const t=ev.target.closest("a.thumb");if(!t)return;ev.preventDefault();let d=$("#lb");
   if(!d){d=document.createElement("dialog");d.id="lb";d.innerHTML='<button type="button" aria-label="Close">✕</button><img alt="">';document.body.appendChild(d);d.addEventListener("click",e=>{if(e.target===d||e.target.tagName==="BUTTON")d.close()})}
