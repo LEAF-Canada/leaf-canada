@@ -150,7 +150,7 @@ nav a.on{color:var(--link);background:var(--soft)}nav a.on span{filter:none;opac
 
 <section class="tab" data-tab="contact">
   <h2>Find us</h2>
-  <div class="map"><iframe title="Map to Brampton Community Baptist Church" src="https://www.google.com/maps?q=1989+North+Park+Dr,+Brampton,+ON+L6S+5X5&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  <div class="map"><iframe title="Map to Life Eternal Asian Fellowship of Canada" src="{EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   <div class="card">
     <h3>Brampton Community Baptist Church</h3>
     <div class="sub">1989 North Park Dr., Brampton, ON L6S 5X5<br>Main Sanctuary</div>
@@ -207,7 +207,7 @@ const card=(e,full)=>{const[y,m,d]=e.date.split("-").map(Number);const dow=DAY[n
   ${e.poster?`<a class="thumb" href="${R+esc(e.poster)}" aria-label="View poster"><img src="${R+esc(e.poster)}" alt="${esc(e.title)} poster" loading="lazy"></a>`:""}</div>
   ${full&&e.text?`<p style="margin:10px 0 0">${esc(e.text)}</p>`:""}
   ${full&&e.contacts?e.contacts.map(([nm,t])=>`<div class="row"><div><b>${esc(nm)}</b></div><a href="tel:${t.replace(/\D/g,"")}">📞 ${esc(t)}</a></div>`).join(""):""}
-  <div class="btns"><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place)}" target="_blank" rel="noopener">📍 Directions</a>${e.ics?calMenu(e.ics,e.gcal):""}${full?"":`<a class="btn" href="#events">More Events</a>`}</div></div>`};
+  <div class="btns"><a class="btn line" href="${esc(e.dir)}" target="_blank" rel="noopener">📍 Directions</a>${e.ics?calMenu(e.ics,e.gcal):""}${full?"":`<a class="btn" href="#events">More Events</a>`}</div></div>`};
 const none=`<div class="card empty">No special events right now.<br>Join us any Sunday at 4:00 PM!</div>`;
 $("#next-ev").innerHTML=up.length?card(up[0],false):none;
 $("#ev-list").innerHTML=up.length?up.map(e=>card(e,true)).join(""):none;

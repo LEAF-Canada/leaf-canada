@@ -51,6 +51,22 @@ PAGES["ur-visit"] = ("ur/visit-us/", "تشریف لائیں | LEAF Canada – 19
 UR_PAIR = {"home": "ur-home", "sunday-service": "ur-sunday-service", "visit": "ur-visit"}
 EN_PAIR = {v: k for k, v in UR_PAIR.items()}
 GA_ID = "G-CK186SBEZ9"
+# Google Business Profile ("Life Eternal Asian Fellowship of Canada" on Google Maps)
+PLACE_ID = "ChIJaxXJesY9K4gRPnGDV6Bg3aM"
+CHURCH_DIRECTIONS = "https://www.google.com/maps/dir/?api=1&destination=" + quote("Life Eternal Asian Fellowship of Canada") + "&destination_place_id=" + PLACE_ID
+CHURCH_MAP = "https://www.google.com/maps/search/?api=1&query=" + quote("Life Eternal Asian Fellowship of Canada") + "&query_place_id=" + PLACE_ID
+CHURCH_EMBED = "https://www.google.com/maps?q=" + quote("Life Eternal Asian Fellowship of Canada, 1989 N Park Dr, Brampton, ON") + "&output=embed"
+
+
+def church_links(text):
+    """Point every directions link / map for the church address at the Google Business Profile."""
+    text = re.sub(r'https://www\.google\.com/maps/search/\?api=1&(?:amp;)?query=1989(?:\+|%20)North(?:\+|%20)Park[^"\']*', html.escape(CHURCH_DIRECTIONS), text)
+    text = re.sub(r'https://www\.google\.com/maps\?q=1989\+North\+Park[^"\']*?output=embed', html.escape(CHURCH_EMBED), text)
+    return text
+
+
+def directions_for(place):
+    return CHURCH_DIRECTIONS if "1989 North Park" in place or "1989 N Park" in place else "https://www.google.com/maps/search/?api=1&query=" + quote(place)
 YT_CHANNEL = "UCfeJwE07gi8BBLKZIKp2q4w"          # LEAF Canada YouTube channel ID
 YT_URL = "https://www.youtube.com/@LeafCanada-371/streams"
 PAGES["live"] = ("live/", "Watch Live | LEAF Canada Sunday Service Live Stream",
@@ -154,7 +170,7 @@ def event_html(ev, past):
             f'<div class="meta">{day} · {e(ev["time"])}<span class="place"><span class="sep"> · </span>{e(ev["place"])}</span></div></div>'
             f'{poster}'
             f'<div class="body">{text}<div class="up-only">{contacts}'
-            f'<div class="evbtns"><a class="btn line sm" href="https://www.google.com/maps/search/?api=1&amp;query={quote(ev["place"])}" target="_blank" rel="noopener">Get Directions</a>{calb}</div></div></div></div>')
+            f'<div class="evbtns"><a class="btn line sm" href="{e(directions_for(ev["place"]))}" target="_blank" rel="noopener">Get Directions</a>{calb}</div></div></div></div>')
 
 
 def render_dynamic(body):
@@ -207,7 +223,7 @@ def schema(pid):
         "@context": "https://schema.org", "@type": "Church", "@id": SITE + "/#church",
         "name": NAME, "alternateName": ["LEAF Canada", "Life Eternal Asian Fellowship Canada"],
         "description": PAGES["home"][2], "url": SITE + "/", "logo": SITE + "/assets/logo.png", "image": SITE + "/assets/share.png",
-        "telephone": PHONE, "email": "robinwasti@leafcanada.org",
+        "hasMap": CHURCH_MAP, "telephone": PHONE, "email": "robinwasti@leafcanada.org",
         "address": {"@type": "PostalAddress", "streetAddress": ADDR["street"], "addressLocality": ADDR["city"],
                     "addressRegion": ADDR["prov"], "postalCode": ADDR["postal"], "addressCountry": "CA"},
         "areaServed": ["Brampton", "Peel Region", "Greater Toronto Area"],
@@ -359,10 +375,11 @@ HASH_FWD = "const old={" + ",".join(f'"{k}":"{v[0]}"' for k, v in PAGES.items() 
 def build_app_home():
     """The simplified phone app screen (src/app.html) -> app/home/. The installed app opens here."""
     R = "../../"
-    maps = "https://www.google.com/maps/search/?api=1&query=" + quote(f'Brampton Community Baptist Church, {ADDR["street"]} {ADDR["city"]} {ADDR["prov"]} {ADDR["postal"]}')
+    maps = CHURCH_DIRECTIONS
     evs = []
     for ev in data["EVENTS"]:
         x = {k: v for k, v in ev.items() if k in ("date", "time", "title", "place", "text", "badge", "contacts", "poster")}
+        x["dir"] = directions_for(ev["place"])
         if ev["date"] >= today:
             st, en = _parse_times(ev["date"], ev["time"])
             x["ics"], x["gcal"] = cal_links(ev["date"] + "-" + slug(ev["title"]), ev["title"], st, en, ev["place"], ev.get("text", ""))
@@ -381,7 +398,7 @@ def build_app_home():
             .replace("{EVENTS}", json.dumps(evs, ensure_ascii=False).replace("</", "<\\/"))
             .replace("{VERSES}", json.dumps(data.get("VERSES", {}), ensure_ascii=False).replace("</", "<\\/"))
             .replace("{SUN_ICS}", R + sun_ics).replace("{SUN_G}", e(sun_g)).replace("{THU_ICS}", R + thu_ics).replace("{THU_G}", e(thu_g))
-            .replace("{REVIEW_URL}", REVIEW_URL).replace("{GA}", GA_ID))
+            .replace("{REVIEW_URL}", REVIEW_URL).replace("{GA}", GA_ID).replace("{EMBED}", html.escape(CHURCH_EMBED)))
     os.makedirs(os.path.join(ROOT, "app", "home"), exist_ok=True)
     open(os.path.join(ROOT, "app", "home", "index.html"), "w").write(page)
 
@@ -409,7 +426,7 @@ def build():
                              lang="ur" if ur else "en-CA", dir="rtl" if ur else "ltr", locale="ur_PK" if ur else "en_CA", alts=alts,
                              urfont="&family=Noto+Nastaliq+Urdu:wght@400;700" if ur else "", langfont="" if ur else '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@700&text=%D8%A7%D8%B1%D8%AF%D9%88&display=swap">',
                              extra=HASH_FWD if pid == "home" else "")
-        page = links(page, R)
+        page = church_links(links(page, R))
         out = os.path.join(ROOT, folder, "index.html")
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, "w").write(page)
