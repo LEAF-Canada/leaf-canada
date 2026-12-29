@@ -36,6 +36,10 @@ Give this file to Claude (upload it to a Claude Project) so any Claude account c
 - The installed app opens a **simplified phone screen at /app/home/** with four tabs: Home (service times + next event), Events, Zoom (WhatsApp link requests), Contact (map, phone numbers, e-Transfer). Its layout is in **`src/app.html`**; events come from `src/data.json` automatically. A link at the bottom opens the full website.
 - When you change which pages the app saves for offline use in `sw.js`, raise the version in `const CACHE = "leaf-v4"` so phones pick it up.
 
+## App screen (src/app.html → /app/home/)
+- Four tabs: Home (service times + next event), Events, Live (embedded YouTube: live stream Sundays 3:45–6:30 PM, recent services otherwise), Contact (map, contacts, give).
+- English/اردو switch in the header; the choice is remembered on each phone. Urdu wording lives in the `UR` list inside src/app.html. Event titles and descriptions stay in English.
+
 ## How to make a change (works with a free Claude account)
 1. Ask Claude for the change, e.g. "Add an Easter service on April 5, 2027 at 4 PM to the events."
 2. Claude gives you the full new version of **one file in `src/`** (usually `src/data.json` or one page in `src/pages/`).
