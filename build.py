@@ -398,7 +398,7 @@ def build_app_home():
             .replace("{EVENTS}", json.dumps(evs, ensure_ascii=False).replace("</", "<\\/"))
             .replace("{VERSES}", json.dumps(data.get("VERSES", {}), ensure_ascii=False).replace("</", "<\\/"))
             .replace("{SUN_ICS}", R + sun_ics).replace("{SUN_G}", e(sun_g)).replace("{THU_ICS}", R + thu_ics).replace("{THU_G}", e(thu_g))
-            .replace("{REVIEW_URL}", REVIEW_URL).replace("{GA}", GA_ID).replace("{EMBED}", html.escape(CHURCH_EMBED)))
+            .replace("{REVIEW_URL}", REVIEW_URL).replace("{GA}", GA_ID).replace("{EMBED}", html.escape(CHURCH_EMBED)).replace("{YT}", YT_CHANNEL))
     os.makedirs(os.path.join(ROOT, "app", "home"), exist_ok=True)
     open(os.path.join(ROOT, "app", "home", "index.html"), "w").write(page)
 
