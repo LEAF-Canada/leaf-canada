@@ -88,6 +88,12 @@ html[lang=ur] header h1{font-family:"Krona One",sans-serif}
 .ltr{direction:ltr;unicode-bidi:isolate}
 .notice{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff4e5;color:#8a4b00;font-weight:700;font-size:14px;line-height:1.4;border:1px solid #f3c98b}
 @media (prefers-color-scheme:dark){.notice{background:#3a2a12;color:#ffcf8a;border-color:#6b4a1c}}
+#rem-sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,0);display:flex;align-items:flex-end;justify-content:center;transition:background .3s}
+#rem-sheet.in{background:rgba(0,0,0,.45)}
+#rem-sheet .rs-box{background:var(--card,#fff);color:var(--tx,#1b1b1b);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));text-align:center;transform:translateY(100%);transition:transform .3s}
+#rem-sheet.in .rs-box{transform:none}
+#rem-sheet .rs-ic{font-size:34px}#rem-sheet b{display:block;font-size:20px;margin:6px 0}#rem-sheet p{margin:0 0 14px;opacity:.8;line-height:1.45}
+#rem-sheet .btn{display:block;width:100%;margin-top:8px}
 </style>
 </head>
 <body>
@@ -179,7 +185,7 @@ html[lang=ur] header h1{font-family:"Krona One",sans-serif}
 const R="{R}", EVENTS={EVENTS}, YT="{YT}";
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // ---- English / Urdu ----
-const UR={remErr:"یاد دہانیاں ابھی دستیاب نہیں ہیں۔ براہ کرم بعد میں دوبارہ کوشش کریں۔",remAsk:"یاد دہانیاں حاصل کرنے کے لیے، جب فون پوچھے تو Allow پر ٹیپ کریں۔",remTitle:"یاد دہانیاں",remText:"دن میں صبح 11 بجے، اور اتوار کی عبادت، جمعرات کی دعا اور تقریبات سے 15 منٹ پہلے یاد دہانی حاصل کریں۔",remOn:"یاد دہانیاں آن کریں",remIsOn:"✓ یاد دہانیاں آن ہیں",remOff:"بند کریں",remIos:"آئی فون پر، پہلے ایپ کو ہوم اسکرین میں شامل کریں، پھر وہاں سے کھول کر یاد دہانیاں آن کریں۔",remBlocked:"اطلاعات بند ہیں۔ انہیں اپنے فون کی سیٹنگز میں اس ایپ کے لیے آن کریں۔",tagline:"لائف ایٹرنل ایشین فیلوشپ",offline:"آپ آف لائن ہیں۔ محفوظ معلومات دکھائی جا رہی ہیں۔",times:"عبادت کے اوقات",
+const UR={remAskTitle:"یاد دہانیاں حاصل کریں؟",remLater:"ابھی نہیں",remErr:"یاد دہانیاں ابھی دستیاب نہیں ہیں۔ براہ کرم بعد میں دوبارہ کوشش کریں۔",remAsk:"یاد دہانیاں حاصل کرنے کے لیے، جب فون پوچھے تو Allow پر ٹیپ کریں۔",remTitle:"یاد دہانیاں",remText:"دن میں صبح 11 بجے، اور اتوار کی عبادت، جمعرات کی دعا اور تقریبات سے 15 منٹ پہلے یاد دہانی حاصل کریں۔",remOn:"یاد دہانیاں آن کریں",remIsOn:"✓ یاد دہانیاں آن ہیں",remOff:"بند کریں",remIos:"آئی فون پر، پہلے ایپ کو ہوم اسکرین میں شامل کریں، پھر وہاں سے کھول کر یاد دہانیاں آن کریں۔",remBlocked:"اطلاعات بند ہیں۔ انہیں اپنے فون کی سیٹنگز میں اس ایپ کے لیے آن کریں۔",tagline:"لائف ایٹرنل ایشین فیلوشپ",offline:"آپ آف لائن ہیں۔ محفوظ معلومات دکھائی جا رہی ہیں۔",times:"عبادت کے اوقات",
  sunTitle:"اتوار کی عبادت",sunWhen:"ہر اتوار · شام 4:00 بجے",sunWhere:"برامپٹن کمیونٹی بیپٹسٹ چرچ میں",langs:"اردو، پنجابی اور انگریزی",
  watch:"براہِ راست دیکھیں",dir:"راستہ",addcal:"کیلنڈر میں شامل کریں",applecal:"ایپل / فون کیلنڈر",thuTitle:"دعائیہ اجلاس",thuWhen:"ہر جمعرات · رات 8:00 بجے",
  thuWhere:"زوم پر آن لائن · حمد، مختصر پیغام اور دعا",zoom:"زوم لنک کی درخواست کریں",nextEv:"اگلا پروگرام",upcoming:"آنے والے پروگرام",
@@ -191,7 +197,7 @@ const UR={remErr:"یاد دہانیاں ابھی دستیاب نہیں ہیں۔ 
  now:"ابھی جاری ہے",today:"آج",tomorrow:"کل",next:"اگلی",more:"مزید پروگرام",none:"اس وقت کوئی خاص پروگرام نہیں۔<br>ہر اتوار شام 4:00 بجے ہمارے ساتھ شامل ہوں!",
  liveNow:"ابھی براہِ راست — خوش آمدید!",recent:"حالیہ عبادات · اگلی براہِ راست عبادت اتوار شام 4:00 بجے",copyHold:"ای میل کو دبا کر رکھیں اور کاپی کریں",
  prayReq:"دعا کی درخواست",prayNote:"شامل نہیں ہو سکتے؟ ہمیں دعا کی درخواست بھیجیں، ہمارے پاسٹرز آپ کے لیے دعا کریں گے۔"};
-const EN={remOn:"Turn On Reminders",remErr:"Reminders aren’t available right now. Please try again later.",remAsk:"Tap Allow when your phone asks, to get reminders.",remIsOn:"✓ Reminders are on",remOff:"Turn off",remIos:"On iPhone, first add the app to your Home Screen (Share → Add to Home Screen), then open it from there to turn on reminders.",remBlocked:"Notifications are blocked. Turn them on for this app in your phone’s settings.",now:"Happening now",today:"Today",tomorrow:"Tomorrow",more:"More Events",none:"No special events right now.<br>Join us any Sunday at 4:00 PM!",
+const EN={remAskTitle:"Get reminders?",remLater:"Not Now",remOn:"Turn On Reminders",remErr:"Reminders aren’t available right now. Please try again later.",remAsk:"Tap Allow when your phone asks, to get reminders.",remIsOn:"✓ Reminders are on",remOff:"Turn off",remIos:"On iPhone, first add the app to your Home Screen (Share → Add to Home Screen), then open it from there to turn on reminders.",remBlocked:"Notifications are blocked. Turn them on for this app in your phone’s settings.",now:"Happening now",today:"Today",tomorrow:"Tomorrow",more:"More Events",none:"No special events right now.<br>Join us any Sunday at 4:00 PM!",
  liveNow:"We're live now — welcome!",recent:"Recent services · Next live: Sunday 4:00 PM",copy:"Copy Email",copied:"Copied!",copyHold:"Press and hold the email to copy",
  addcal:"Add to Calendar",applecal:"Apple / Phone Calendar",dir:"Directions"};
 document.querySelectorAll("[data-t]").forEach(el=>el.dataset.en=el.innerHTML);
@@ -285,7 +291,18 @@ const PUSH_ID="{PUSH_APP_ID}";
       try{if(Notification.permission!=="granted")await OS.Notifications.requestPermission();
         if(Notification.permission==="granted")await OS.User.PushSubscription.optIn();else if(Notification.permission==="default")say("remAsk")}
       catch(e){console.error(e);say("remErr")}btn.textContent=T("remOn");show()};
-    OS.User.PushSubscription.addEventListener("change",show);show()});
+    OS.User.PushSubscription.addEventListener("change",show);show();
+    // Ask once on open (again after 14 days if they tap "Not now")
+    let last=0;try{last=+localStorage.getItem("leaf-rem-ask")||0}catch(e){}
+    if(!(OS.User.PushSubscription.optedIn&&Notification.permission==="granted")&&Notification.permission!=="denied"&&Date.now()-last>14*864e5){
+      const sh=document.createElement("div");sh.id="rem-sheet";
+      sh.innerHTML='<div class="rs-box"><div class="rs-ic">🔔</div><b>'+T("remAskTitle")+'</b><p>'+T("remText")+'</p><button class="btn" id="rs-yes" type="button">'+T("remOn")+'</button><button class="btn line" id="rs-no" type="button">'+T("remLater")+'</button></div>';
+      document.body.appendChild(sh);setTimeout(()=>sh.classList.add("in"),600);
+      const close=()=>{sh.classList.remove("in");setTimeout(()=>sh.remove(),300);try{localStorage.setItem("leaf-rem-ask",Date.now())}catch(e){}};
+      sh.querySelector("#rs-no").onclick=()=>{track("reminders_later");close()};
+      sh.querySelector("#rs-yes").onclick=()=>{close();btn.onclick()};
+      sh.onclick=e=>{if(e.target===sh)close()}}
+  });
 })();
 
 }
