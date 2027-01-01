@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 import uuid
 from zoneinfo import ZoneInfo
@@ -88,10 +89,21 @@ def send(heading, text, url, when=None, key=None):
         body["send_after"] = when.isoformat()
     if key:
         body["idempotency_key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, "leafcanada2:" + APP_ID + ":" + key))
-    req = urllib.request.Request("https://api.onesignal.com/notifications?c=push", data=json.dumps(body).encode(),
-                                 headers={"Authorization": "Key " + KEY, "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        print(" ", r.status, heading, "|", text, "|", when or "now", "|", r.read().decode()[:160])
+    # Try OneSignal's standard "everyone" segments in turn (names differ between accounts)
+    for seg in ("Total Subscriptions", "Subscribed Users", "Active Subscriptions"):
+        body["included_segments"] = [seg]
+        if key:
+            body["idempotency_key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, "leafcanada3:" + APP_ID + ":" + seg + ":" + key))
+        req = urllib.request.Request("https://api.onesignal.com/notifications?c=push", data=json.dumps(body).encode(),
+                                     headers={"Authorization": "Key " + KEY, "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                out = r.read().decode()
+        except urllib.error.HTTPError as err:
+            out = err.read().decode()
+        print(" ", seg, "|", heading, "|", when or "now", "|", out[:200])
+        if json.loads(out or "{}").get("id"):
+            return
 
 
 def main():
