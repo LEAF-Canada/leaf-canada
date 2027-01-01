@@ -77,8 +77,8 @@ def todays_items(day):
 def send(heading, text, url, when=None, key=None):
     body = {
         "app_id": APP_ID,
-        "included_segments": ["Total Subscriptions"],
-        "target_channel": "push",
+        "included_segments": ["All"],
+        "isAnyWeb": True,
         "headings": {"en": heading},
         "contents": {"en": text},
         "url": url,
@@ -90,10 +90,7 @@ def send(heading, text, url, when=None, key=None):
     if key:
         body["idempotency_key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, "leafcanada2:" + APP_ID + ":" + key))
     # Try OneSignal's standard "everyone" segments in turn (names differ between accounts)
-    variants = [("Key", "Total Subscriptions", {}), ("Key", "Subscribed Users", {"target_channel": None}),
-                ("Key", "Subscribed Users", {"target_channel": None, "isAnyWeb": True}),
-                ("Key", "All", {"target_channel": None, "isAnyWeb": True})]
-    for auth, seg, tweak in variants:
+    for auth, seg, tweak in [("Key", "All", {})]:
         body["included_segments"] = [seg]
         for k, v in tweak.items():
             if v is None: body.pop(k, None)
@@ -118,7 +115,7 @@ def main():
         return
     now = dt.datetime.now(TZ)
     if "--test" in sys.argv:
-        send("LEAF Canada", "Reminders are working! You'll get a reminder on the day of each service and event.", APP)
+        send("Reminders are on ✓", "You'll get a reminder on the day of each service and event.", APP)
         return
     day = now.date()
     items = todays_items(day)
