@@ -77,3 +77,12 @@ Only `date`, `time`, `title` and `place` are required. Events move from Upcoming
 ## Ideas for later
 - CanadaHelps donation form (LEAF is a registered charity) as a "Give by card" option
 - Replace stock photos with real church photos
+
+## App reminders (push notifications)
+- The app's Home tab has a **🔔 Turn On Reminders** card. It stays hidden until `PUSH.app_id` in `src/data.json` holds the OneSignal App ID.
+- `.github/workflows/reminders.yml` runs every morning (~7–8 AM Toronto) and runs `scripts/push_reminders.py`, which books today's notifications with OneSignal:
+  an 11:00 AM reminder, plus one 15 minutes before Sunday Worship (4 PM), Thursday Prayer (8 PM) and every event in `EVENTS`.
+  Dates in `CANCELLED` are skipped. Change the times in `PUSH.morning` / `PUSH.minutes_before`.
+- The OneSignal API key lives only in the repository secret `ONESIGNAL_API_KEY` (GitHub → Settings → Secrets and variables → Actions).
+- To send a test: GitHub → Actions → App reminders → Run workflow → tick "Send a test notification".
+- OneSignal's worker file is `push/onesignal/OneSignalSDKWorker.js` (scope `/push/onesignal/`), separate from the app's own `sw.js`.

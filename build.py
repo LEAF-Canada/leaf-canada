@@ -403,6 +403,7 @@ def build_app_home():
             .replace("{WA_SUNDAY}", e(f'https://wa.me/{data["WHATSAPP"]}?text={quote(data["ZOOM_MSG"]["sunday"])}'))
             .replace("{WA_PRAYER}", e(f'https://wa.me/{data["WHATSAPP"]}?text={quote(data["ZOOM_MSG"]["prayer"])}'))
             .replace("{EVENTS}", json.dumps(evs, ensure_ascii=False).replace("</", "<\\/"))
+            .replace("{PUSH_APP_ID}", data.get("PUSH", {}).get("app_id", ""))
             .replace("{CANCELLED}", json.dumps(data.get("CANCELLED", []), ensure_ascii=False).replace("</", "<\\/"))
             .replace("{VERSES}", json.dumps(data.get("VERSES", {}), ensure_ascii=False).replace("</", "<\\/"))
             .replace("{SUN_ICS}", R + sun_ics).replace("{SUN_G}", e(sun_g)).replace("{THU_ICS}", R + thu_ics).replace("{THU_G}", e(thu_g))

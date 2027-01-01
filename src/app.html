@@ -116,6 +116,12 @@ html[lang=ur] header h1{font-family:"Krona One",sans-serif}
     <div class="sub" style="margin-top:8px" data-t="prayNote">Can't join? Send us a prayer request and our pastors will pray for you.</div>
     <div class="btns"><details class="cal"><summary class="btn line">📅 <span data-t="addcal">Add to Calendar</span></summary><div class="calmenu"><a href="{THU_G}" target="_blank" rel="noopener">Google Calendar</a><a href="{THU_ICS}" download data-t="applecal">Apple / Phone Calendar</a></div></details></div>
   </div>
+  <div class="card" id="rem" hidden>
+    <h3>🔔 <span data-t="remTitle">Reminders</span></h3>
+    <div class="sub" data-t="remText">Get a reminder at 11 AM on the day, and 15 minutes before Sunday worship, Thursday prayer and events.</div>
+    <div class="btns"><button class="btn" id="rem-on" type="button" data-t="remOn">Turn On Reminders</button></div>
+    <div class="sub" id="rem-state" hidden></div>
+  </div>
   <h2 data-t="nextEv">Next Event</h2>
   <div id="next-ev"></div>
 </section>
@@ -173,7 +179,7 @@ html[lang=ur] header h1{font-family:"Krona One",sans-serif}
 const R="{R}", EVENTS={EVENTS}, YT="{YT}";
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // ---- English / Urdu ----
-const UR={tagline:"لائف ایٹرنل ایشین فیلوشپ",offline:"آپ آف لائن ہیں۔ محفوظ معلومات دکھائی جا رہی ہیں۔",times:"عبادت کے اوقات",
+const UR={remTitle:"یاد دہانیاں",remText:"دن میں صبح 11 بجے، اور اتوار کی عبادت، جمعرات کی دعا اور تقریبات سے 15 منٹ پہلے یاد دہانی حاصل کریں۔",remOn:"یاد دہانیاں آن کریں",remIsOn:"✓ یاد دہانیاں آن ہیں",remOff:"بند کریں",remIos:"آئی فون پر، پہلے ایپ کو ہوم اسکرین میں شامل کریں، پھر وہاں سے کھول کر یاد دہانیاں آن کریں۔",remBlocked:"اطلاعات بند ہیں۔ انہیں اپنے فون کی سیٹنگز میں اس ایپ کے لیے آن کریں۔",tagline:"لائف ایٹرنل ایشین فیلوشپ",offline:"آپ آف لائن ہیں۔ محفوظ معلومات دکھائی جا رہی ہیں۔",times:"عبادت کے اوقات",
  sunTitle:"اتوار کی عبادت",sunWhen:"ہر اتوار · شام 4:00 بجے",sunWhere:"برامپٹن کمیونٹی بیپٹسٹ چرچ میں",langs:"اردو، پنجابی اور انگریزی",
  watch:"براہِ راست دیکھیں",dir:"راستہ",addcal:"کیلنڈر میں شامل کریں",applecal:"ایپل / فون کیلنڈر",thuTitle:"دعائیہ اجلاس",thuWhen:"ہر جمعرات · رات 8:00 بجے",
  thuWhere:"زوم پر آن لائن · حمد، مختصر پیغام اور دعا",zoom:"زوم لنک کی درخواست کریں",nextEv:"اگلا پروگرام",upcoming:"آنے والے پروگرام",
@@ -185,7 +191,7 @@ const UR={tagline:"لائف ایٹرنل ایشین فیلوشپ",offline:"آپ 
  now:"ابھی جاری ہے",today:"آج",tomorrow:"کل",next:"اگلی",more:"مزید پروگرام",none:"اس وقت کوئی خاص پروگرام نہیں۔<br>ہر اتوار شام 4:00 بجے ہمارے ساتھ شامل ہوں!",
  liveNow:"ابھی براہِ راست — خوش آمدید!",recent:"حالیہ عبادات · اگلی براہِ راست عبادت اتوار شام 4:00 بجے",copyHold:"ای میل کو دبا کر رکھیں اور کاپی کریں",
  prayReq:"دعا کی درخواست",prayNote:"شامل نہیں ہو سکتے؟ ہمیں دعا کی درخواست بھیجیں، ہمارے پاسٹرز آپ کے لیے دعا کریں گے۔"};
-const EN={now:"Happening now",today:"Today",tomorrow:"Tomorrow",more:"More Events",none:"No special events right now.<br>Join us any Sunday at 4:00 PM!",
+const EN={remIsOn:"✓ Reminders are on",remOff:"Turn off",remIos:"On iPhone, first add the app to your Home Screen (Share → Add to Home Screen), then open it from there to turn on reminders.",remBlocked:"Notifications are blocked. Turn them on for this app in your phone’s settings.",now:"Happening now",today:"Today",tomorrow:"Tomorrow",more:"More Events",none:"No special events right now.<br>Join us any Sunday at 4:00 PM!",
  liveNow:"We're live now — welcome!",recent:"Recent services · Next live: Sunday 4:00 PM",copy:"Copy Email",copied:"Copied!",copyHold:"Press and hold the email to copy",
  addcal:"Add to Calendar",applecal:"Apple / Phone Calendar",dir:"Directions"};
 document.querySelectorAll("[data-t]").forEach(el=>el.dataset.en=el.innerHTML);
@@ -258,6 +264,28 @@ const o=()=>document.body.classList.toggle("offline",!navigator.onLine);addEvent
 if("serviceWorker" in navigator)navigator.serviceWorker.register(R+"sw.js").catch(()=>{});
 setLang(L);show();
 }
+
+// ---- Push reminders (OneSignal) ----
+const PUSH_ID="{PUSH_APP_ID}";
+(function(){const card=document.getElementById("rem");if(!PUSH_ID||!card||!("serviceWorker" in navigator))return;
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),standalone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+  const btn=document.getElementById("rem-on"),st=document.getElementById("rem-state");card.hidden=false;
+  const say=(k,html)=>{st.hidden=false;st.innerHTML=html||T(k)};
+  if(ios&&!standalone){btn.hidden=true;say("remIos");return}
+  if(!("Notification" in window)){card.hidden=true;return}
+  const s=document.createElement("script");s.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";s.defer=true;document.head.appendChild(s);
+  window.OneSignalDeferred=window.OneSignalDeferred||[];
+  OneSignalDeferred.push(async OS=>{
+    await OS.init({appId:PUSH_ID,serviceWorkerPath:"push/onesignal/OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/push/onesignal/"},notifyButton:{enable:false},autoResubscribe:true});
+    const show=()=>{const on=OS.User.PushSubscription.optedIn&&Notification.permission==="granted";
+      btn.hidden=on;if(on)say(0,T("remIsOn")+' · <a href="#" id="rem-off">'+T("remOff")+"</a>");
+      else if(Notification.permission==="denied")say("remBlocked");else st.hidden=true;
+      const off=document.getElementById("rem-off");if(off)off.onclick=async e=>{e.preventDefault();await OS.User.PushSubscription.optOut();track("reminders_off");show()}};
+    btn.onclick=async()=>{track("reminders_on_tap");
+      if(Notification.permission!=="granted")await OS.Notifications.requestPermission();
+      if(Notification.permission==="granted")await OS.User.PushSubscription.optIn();show()};
+    OS.User.PushSubscription.addEventListener("change",show);show()});
+})();
 </script>
 </body>
 </html>
