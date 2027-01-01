@@ -87,7 +87,7 @@ def send(heading, text, url, when=None, key=None):
     if when:
         body["send_after"] = when.isoformat()
     if key:
-        body["idempotency_key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, "leafcanada:" + APP_ID + ":" + key))
+        body["idempotency_key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, "leafcanada2:" + APP_ID + ":" + key))
     req = urllib.request.Request("https://api.onesignal.com/notifications?c=push", data=json.dumps(body).encode(),
                                  headers={"Authorization": "Key " + KEY, "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=30) as r:
