@@ -289,7 +289,7 @@ const PUSH_ID="{PUSH_APP_ID}";
       const off=document.getElementById("rem-off");if(off)off.onclick=async e=>{e.preventDefault();await OS.User.PushSubscription.optOut();track("reminders_off");show()}};
     btn.onclick=async()=>{track("reminders_on_tap");btn.textContent="…";
       try{if(Notification.permission!=="granted")await OS.Notifications.requestPermission();
-        if(Notification.permission==="granted")await OS.User.PushSubscription.optIn();else if(Notification.permission==="default")say("remAsk")}
+        if(Notification.permission==="granted"){await new Promise(r=>setTimeout(r,1500));if(!OS.User.PushSubscription.optedIn)await OS.User.PushSubscription.optIn()}else if(Notification.permission==="default")say("remAsk")}
       catch(e){console.error(e);say("remErr")}btn.textContent=T("remOn");show()};
     OS.User.PushSubscription.addEventListener("change",show);show();
     // Ask once on open (again after 14 days if they tap "Not now")
