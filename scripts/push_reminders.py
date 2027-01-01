@@ -90,18 +90,18 @@ def send(heading, text, url, when=None, key=None):
     if key:
         body["idempotency_key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, "leafcanada2:" + APP_ID + ":" + key))
     # Try OneSignal's standard "everyone" segments in turn (names differ between accounts)
-    for seg in ("Total Subscriptions", "Subscribed Users", "Active Subscriptions"):
+    for auth, seg in [(a, g) for a in ("Key", "Basic") for g in ("Total Subscriptions", "Subscribed Users")]:
         body["included_segments"] = [seg]
         if key:
-            body["idempotency_key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, "leafcanada4:" + APP_ID + ":" + seg + ":" + key))
+            body["idempotency_key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, "leafcanada5:" + APP_ID + ":" + auth + seg + ":" + key))
         req = urllib.request.Request("https://api.onesignal.com/notifications?c=push", data=json.dumps(body).encode(),
-                                     headers={"Authorization": "Key " + KEY, "Content-Type": "application/json"})
+                                     headers={"Authorization": auth + " " + KEY, "Content-Type": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 out = r.read().decode()
         except urllib.error.HTTPError as err:
             out = err.read().decode()
-        print(" ", seg, "|", heading, "|", when or "now", "|", out[:200])
+        print(" ", auth, seg, "|", heading, "|", when or "now", "|", out[:200])
         if json.loads(out or "{}").get("id"):
             return
 
