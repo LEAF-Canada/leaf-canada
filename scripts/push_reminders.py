@@ -93,7 +93,7 @@ def send(heading, text, url, when=None, key=None):
     for seg in ("Total Subscriptions", "Subscribed Users", "Active Subscriptions"):
         body["included_segments"] = [seg]
         if key:
-            body["idempotency_key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, "leafcanada3:" + APP_ID + ":" + seg + ":" + key))
+            body["idempotency_key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, "leafcanada4:" + APP_ID + ":" + seg + ":" + key))
         req = urllib.request.Request("https://api.onesignal.com/notifications?c=push", data=json.dumps(body).encode(),
                                      headers={"Authorization": "Key " + KEY, "Content-Type": "application/json"})
         try:
