@@ -263,8 +263,6 @@ $("#copy").addEventListener("click",async()=>{const b=$("#copy");try{await navig
 const o=()=>document.body.classList.toggle("offline",!navigator.onLine);addEventListener("online",o);addEventListener("offline",o);o();
 if("serviceWorker" in navigator)navigator.serviceWorker.register(R+"sw.js").catch(()=>{});
 setLang(L);show();
-}
-
 // ---- Push reminders (OneSignal) ----
 const PUSH_ID="{PUSH_APP_ID}";
 (function(){const card=document.getElementById("rem");if(!PUSH_ID||!card||!("serviceWorker" in navigator))return;
@@ -289,6 +287,8 @@ const PUSH_ID="{PUSH_APP_ID}";
       catch(e){console.error(e);say("remErr")}btn.textContent=T("remOn");show()};
     OS.User.PushSubscription.addEventListener("change",show);show()});
 })();
+
+}
 </script>
 </body>
 </html>
