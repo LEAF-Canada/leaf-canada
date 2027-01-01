@@ -90,18 +90,24 @@ def send(heading, text, url, when=None, key=None):
     if key:
         body["idempotency_key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, "leafcanada2:" + APP_ID + ":" + key))
     # Try OneSignal's standard "everyone" segments in turn (names differ between accounts)
-    for auth, seg in [(a, g) for a in ("Key", "Basic") for g in ("Total Subscriptions", "Subscribed Users")]:
+    variants = [("Key", "Total Subscriptions", {}), ("Key", "Subscribed Users", {"target_channel": None}),
+                ("Key", "Subscribed Users", {"target_channel": None, "isAnyWeb": True}),
+                ("Key", "All", {"target_channel": None, "isAnyWeb": True})]
+    for auth, seg, tweak in variants:
         body["included_segments"] = [seg]
+        for k, v in tweak.items():
+            if v is None: body.pop(k, None)
+            else: body[k] = v
         if key:
-            body["idempotency_key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, "leafcanada5:" + APP_ID + ":" + auth + seg + ":" + key))
-        req = urllib.request.Request("https://api.onesignal.com/notifications?c=push", data=json.dumps(body).encode(),
+            body["idempotency_key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, "leafcanada6:" + APP_ID + ":" + seg + str(sorted(tweak)) + ":" + key))
+        req = urllib.request.Request("https://api.onesignal.com/notifications", data=json.dumps(body).encode(),
                                      headers={"Authorization": auth + " " + KEY, "Content-Type": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 out = r.read().decode()
         except urllib.error.HTTPError as err:
             out = err.read().decode()
-        print(" ", auth, seg, "|", heading, "|", when or "now", "|", out[:200])
+        print(" ", seg, tweak, "|", heading, "|", when or "now", "|", out[:200])
         if json.loads(out or "{}").get("id"):
             return
 
